@@ -186,9 +186,15 @@
                         <h2 id="passport-title" data-i18n="passport_title" class="font-serif text-2xl sm:text-3xl font-bold text-[#0D3322] mt-2">Hộ chiếu Trải nghiệm HueLocal Pass</h2>
                         <p id="passport-subtitle" data-i18n="passport_subtitle" class="text-xs sm:text-sm text-black/80 mt-1">Lưu giữ hành trình, dấu mốc văn hóa và đổi ưu đãi từ đối tác địa phương.</p>
                     </div>
-                    <button onclick="openPassportSetupModal()" class="bg-cream hover:bg-[#0D3322]/10 text-[#0D3322] border border-[#0D3322]/20 px-4 py-2 rounded-xl text-xs font-bold transition">
-                        <i class="fa-solid fa-user-pen mr-1"></i> <span data-i18n="passport_edit_btn">Cập nhật tên du khách</span>
-                    </button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="downloadPassportToPhotos()" class="bg-[#0D3322] text-[#F3C68F] hover:opacity-95 px-4 py-2 rounded-xl text-xs font-bold transition shadow inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-download"></i>
+                            <span data-i18n="passport_download_btn">Tải hộ chiếu về kho ảnh</span>
+                        </button>
+                        <button type="button" onclick="openPassportSetupModal()" class="bg-cream hover:bg-[#0D3322]/10 text-[#0D3322] border border-[#0D3322]/20 px-4 py-2 rounded-xl text-xs font-bold transition">
+                            <i class="fa-solid fa-user-pen mr-1"></i> <span data-i18n="passport_edit_btn">Cập nhật tên du khách</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -230,7 +236,7 @@
                                 <div id="passport-progress-bar" class="bg-[#F3C68F] h-full transition-all duration-500" style="width: 0%;"></div>
                             </div>
                             <p data-i18n="passport_legal_mini" class="text-[10px] text-cream/70 leading-snug pt-1">
-* Hộ chiếu trải nghiệm điện tử, không phải hộ chiếu/giấy tờ xuất nhập cảnh do Nhà nước cấp.
+- Hộ chiếu trải nghiệm điện tử, không phải hộ chiếu/giấy tờ xuất nhập cảnh do Nhà nước cấp.
                             </p>
                         </div>
                     </div>
@@ -260,6 +266,19 @@
                             <div id="rewards-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Bản xem trước ảnh Hộ chiếu số 2 mặt trên App/Web -->
+                <div id="passport-preview-wrap" class="bg-cream/80 rounded-2xl p-4 sm:p-5 border border-[#0D3322]/15 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-[#0D3322]">
+                            <i class="fa-solid fa-image mr-1.5"></i> <span data-i18n="passport_preview_heading">Bản xem trước ảnh Hộ chiếu số (2 mặt)</span>
+                        </span>
+                        <button type="button" onclick="downloadPassportToPhotos()" class="text-xs font-bold text-[#0D3322] underline hover:opacity-80">
+                            <span data-i18n="passport_save_now">Lưu ảnh ngay</span>
+                        </button>
+                    </div>
+                    <img id="passport-preview-img" alt="Xem trước Hộ chiếu HueLocal Pass" class="w-full max-h-[460px] object-contain rounded-2xl border border-[#0D3322]/20 bg-[#EAE2D3] mx-auto">
                 </div>
             </div>
         </div>
@@ -437,7 +456,7 @@
             </form>
 
             <p data-i18n="ai_disclaimer" class="text-[11px] text-cream/75 leading-snug">
-* Nội dung do AI tạo ra nhằm hỗ trợ tham khảo trải nghiệm; giờ mở cửa, giá vé hoặc lịch trình thực tế tại từng điểm đến có thể thay đổi theo mùa/thời tiết.
+- Nội dung do AI tạo ra nhằm hỗ trợ tham khảo trải nghiệm; giờ mở cửa, giá vé hoặc lịch trình thực tế tại từng điểm đến có thể thay đổi theo mùa/thời tiết.
             </p>
         </div>
     </section>
@@ -562,7 +581,8 @@
             </form>
         </div>
     </section>
-        <!-- Team Members Section -->
+
+    <!-- Team Members Section -->
     <section id="team" class="py-20 px-4 bg-white/80 backdrop-blur-md border-t border-[#0D3322]/10 relative z-10">
         <div class="container mx-auto">
             <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
@@ -607,7 +627,8 @@
             </div>
         </div>
     </section>
-<!-- Ảnh căn giữa sau phần giới thiệu thành viên -->
+
+    <!-- Ảnh căn giữa sau phần giới thiệu thành viên -->
     <section class="py-12 px-4 flex justify-center items-center relative z-10">
         <div class="w-full max-w-3xl flex justify-center">
             <img src="anhemlocal.jpg" alt="HueLocal Centered Image" class="w-full h-auto object-cover rounded-3xl shadow-2xl border border-[#0D3322]/20">
@@ -678,6 +699,14 @@
                     <span class="text-xs font-black uppercase text-[#0D3322]"><i class="fa-solid fa-qrcode mr-1.5"></i> <span data-i18n="modal_quest_heading">Nhiệm vụ QR tại điểm</span></span>
                     <span id="placeQrCodeText" class="text-[11px] font-mono bg-white px-2 py-0.5 rounded border border-[#0D3322]/20">HL-QR-01</span>
                 </div>
+                <div id="placeInviteBox" class="space-y-2.5">
+                    <p id="placeInviteText" class="text-xs font-semibold text-[#0D3322] leading-relaxed">
+                        Mời bạn trải nghiệm địa điểm và quét mã QR tại địa điểm để tham gia. Sau khi tới địa điểm đó quét mã QR thì sẽ hiện lên câu hỏi, trả lời đúng sẽ được tích điểm.
+                    </p>
+                    <button type="button" onclick="goToQrScanner()" class="w-full bg-[#0D3322] text-[#F3C68F] py-3 rounded-xl text-xs font-extrabold hover:opacity-95 transition shadow flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-camera"></i> <span data-i18n="modal_scan_qr_btn">Mở camera quét mã QR tại địa điểm</span>
+                    </button>
+                </div>
                 <p id="placeQuestQuestion" class="text-xs font-semibold text-black"></p>
                 <div id="placeQuestOptions" class="space-y-2"></div>
                 <div id="placeQuestFeedback" class="text-xs font-bold hidden"></div>
@@ -695,14 +724,12 @@
             <button onclick="closeModal('qrScannerModal')" class="absolute top-5 right-5 text-black/40 hover:text-black text-xl"><i class="fa-solid fa-xmark"></i></button>
             <div>
                 <span class="text-[11px] font-extrabold uppercase bg-[#0D3322]/10 text-[#0D3322] px-3 py-1 rounded-full">QR Checkpoint</span>
-                <h3 data-i18n="qr_modal_title" class="font-serif text-2xl font-bold text-[#0D3322] mt-2">Quét / Chọn mã QR điểm đến</h3>
-                <p data-i18n="qr_modal_desc" class="text-xs text-black/75 mt-1">Chọn điểm bạn đang có mặt để mở câu hỏi thử thách và đóng dấu vào hộ chiếu số.</p>
+                <h3 data-i18n="qr_modal_title" class="font-serif text-2xl font-bold text-[#0D3322] mt-2">Quét mã QR tại địa điểm</h3>
+                <p data-i18n="qr_modal_desc" class="text-xs text-black/75 mt-1">Mời bạn trải nghiệm địa điểm và quét mã QR tại địa điểm để tham gia. Sau khi quét mã QR tại điểm, câu hỏi thử thách sẽ hiện lên để bạn trả lời và tích điểm.</p>
             </div>
             <div class="space-y-3">
-                <label data-i18n="qr_modal_label" class="block text-xs font-bold text-[#0D3322] uppercase">Điểm trải nghiệm</label>
-                <select id="qrSpotSelect" class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-4 py-3 text-xs font-bold text-black"></select>
-                <button onclick="launchSelectedQrQuest()" class="w-full bg-[#0D3322] text-cream py-3.5 rounded-xl text-xs font-bold hover:bg-[#0D3322]/90 transition shadow">
-                    <i class="fa-solid fa-qrcode mr-1.5 text-[#F3C68F]"></i> <span data-i18n="qr_modal_btn">Mở nhiệm vụ QR & Đóng dấu hộ chiếu</span>
+                <button type="button" onclick="goToQrScanner()" class="w-full bg-[#0D3322] text-cream py-3.5 rounded-xl text-xs font-bold hover:bg-[#0D3322]/90 transition shadow">
+                    <i class="fa-solid fa-camera mr-1.5 text-[#F3C68F]"></i> <span data-i18n="qr_modal_btn">Mở camera quét mã QR</span>
                 </button>
             </div>
         </div>
@@ -840,6 +867,7 @@
     <script>
         const HUELOCAL_GAS_URL = 'https://script.google.com/macros/s/AKfycbxFK9x2pwir1xUUfj9Rr73WA6bpA_foyRVQyu1fKtwdzb4PRkMg2OXWpM9QKNXC67rsPQ/exec';
         const HUELOCAL_AI_MODEL = 'gemini-3.5-flash';
+        const PASSPORT_QR_IMAGE_SRC = 'ins.PNG'; // <-- Đổi thành tên file ảnh QR riêng của bạn
 
         const i18n = {
             vi: {
@@ -865,7 +893,10 @@
                 passport_badge: 'Digital Passport MVP',
                 passport_title: 'Hộ chiếu Trải nghiệm HueLocal Pass',
                 passport_subtitle: 'Lưu giữ hành trình, dấu mốc văn hóa và đổi ưu đãi từ đối tác địa phương.',
+                passport_download_btn: 'Tải hộ chiếu về kho ảnh',
                 passport_edit_btn: 'Cập nhật tên du khách',
+                passport_preview_heading: 'Bản xem trước ảnh Hộ chiếu số (2 mặt)',
+                passport_save_now: 'Lưu ảnh ngay',
                 lbl_holder: 'Chủ hộ chiếu / Traveler',
                 lbl_points: 'Tích lũy',
                 lbl_stamps: 'Dấu mốc',
@@ -958,12 +989,12 @@
                 footer_team: 'Nhóm phát triển: Nguyễn Phan Hoài Bảo, Phạm Gia Hiếu, Ngô Hoàng Minh Đạt (Cố vấn: Dương Thị Hồng Phúc).',
                 admin_portal_btn: 'Quản trị viên (CMS Portal)',
                 modal_quest_heading: 'Nhiệm vụ QR tại điểm',
+                modal_scan_qr_btn: 'Mở camera quét mã QR tại địa điểm',
                 modal_book_here: 'Đặt trải nghiệm tại điểm này →',
                 btn_close: 'Đóng',
-                qr_modal_title: 'Quét / Chọn mã QR điểm đến',
-                qr_modal_desc: 'Chọn điểm bạn đang có mặt để mở câu hỏi thử thách và đóng dấu vào hộ chiếu số.',
-                qr_modal_label: 'Điểm trải nghiệm',
-                qr_modal_btn: 'Mở nhiệm vụ QR & Đóng dấu hộ chiếu',
+                qr_modal_title: 'Quét mã QR tại địa điểm',
+                qr_modal_desc: 'Mời bạn trải nghiệm địa điểm và quét mã QR tại địa điểm để tham gia. Sau khi quét mã QR tại điểm, câu hỏi thử thách sẽ hiện lên để bạn trả lời và tích điểm.',
+                qr_modal_btn: 'Mở camera quét mã QR',
                 setup_modal_title: 'Cá nhân hóa Hộ chiếu số',
                 setup_modal_name: 'Tên hiển thị trên hộ chiếu',
                 setup_modal_origin: 'Quốc tịch / Thành phố (tùy chọn)',
@@ -999,7 +1030,10 @@
                 passport_badge: 'Digital Passport MVP',
                 passport_title: 'HueLocal Pass Experience Passport',
                 passport_subtitle: 'Collect cultural stamps, track your HuePoints, and unlock local partner rewards.',
+                passport_download_btn: 'Save Passport to Photos',
                 passport_edit_btn: 'Edit Traveler Name',
+                passport_preview_heading: 'Digital Passport Preview (2-Page Spread)',
+                passport_save_now: 'Download Image',
                 lbl_holder: 'Passport Holder / Traveler',
                 lbl_points: 'Balance',
                 lbl_stamps: 'Stamps',
@@ -1092,12 +1126,12 @@
                 footer_team: 'Core Team: Nguyen Phan Hoai Bao, Pham Gia Hieu, Ngo Hoang Minh Dat (Advisor: Duong Thi Hong Phuc).',
                 admin_portal_btn: 'CMS Admin Portal',
                 modal_quest_heading: 'Checkpoint QR Quest',
+                modal_scan_qr_btn: 'Open Camera to Scan On-Site QR',
                 modal_book_here: 'Book an experience here →',
                 btn_close: 'Close',
-                qr_modal_title: 'Scan / Select Destination QR',
-                qr_modal_desc: 'Select the checkpoint you are visiting to unlock its cultural quiz and stamp your passport.',
-                qr_modal_label: 'Experience Checkpoint',
-                qr_modal_btn: 'Launch QR Quest & Stamp Passport',
+                qr_modal_title: 'Scan On-Site Destination QR',
+                qr_modal_desc: 'Please experience the destination and scan the on-site QR code to join. Once scanned, the challenge question will appear for you to answer and earn points.',
+                qr_modal_btn: 'Open QR Scanner Camera',
                 setup_modal_title: 'Personalize Digital Passport',
                 setup_modal_name: 'Display Name on Passport',
                 setup_modal_origin: 'Nationality / City (optional)',
@@ -1284,6 +1318,22 @@
             }
         ];
 
+        const QR_CODE_ALIAS = {
+            'HL-QR-01': 'dainoi',
+            'HL-QR-02': 'nonla',
+            'HL-QR-03': 'huong',
+            'HL-QR-04': 'khaidinh',
+            'HL-QR-05': 'tamgiang',
+            'HL-QR-06': 'vongcanh',
+            'HL-QR-07': 'thienmu',
+            'HL-QR-08': 'minhmang',
+            'HL-QR-09': 'andinh',
+            'HL-QR-10': 'hoagiay',
+            'HL-QR-11': 'colau',
+            'HL-QR-12': 'aodai',
+            'HL-QR-13': 'thuytien'
+        };
+
         const badgesConfig = [
             { id: 'b1', icon: '🏯', nameVi: 'Người yêu Di sản', nameEn: 'Heritage Lover', reqVi: 'Hoàn thành 2 điểm Di tích', reqEn: 'Complete 2 Heritage spots', check: (done) => done.filter(id => ['dainoi','khaidinh','thienmu','minhmang','andinh'].includes(id)).length >= 2 },
             { id: 'b2', icon: '🎨', nameVi: 'Bạn của Nghệ nhân', nameEn: 'Artisan Friend', reqVi: 'Hoàn thành 2 điểm Làng nghề', reqEn: 'Complete 2 Craft spots', check: (done) => done.filter(id => ['nonla','huong','hoagiay'].includes(id)).length >= 2 },
@@ -1367,6 +1417,18 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
             localStorage.setItem('huelocal_bookings', JSON.stringify(db.bookings));
             localStorage.setItem('huelocal_partners', JSON.stringify(db.partners));
             localStorage.setItem('huelocal_passport', JSON.stringify(db.passport));
+        }
+
+        function resolveSpotFromParam(qrParam) {
+            if (!qrParam) return null;
+            const upper = String(qrParam).trim().toUpperCase();
+            if (QR_CODE_ALIAS[upper]) return QR_CODE_ALIAS[upper];
+            const lower = String(qrParam).trim().toLowerCase();
+            return spotsData.some(s => s.id === lower) ? lower : null;
+        }
+
+        function goToQrScanner() {
+            window.location.href = `qr-scan.html?lang=${currentLang}`;
         }
 
         /* ================= AUTO AI COMPANION ================= */
@@ -1490,21 +1552,12 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
         function renderExploreGrid(filter = currentExploreFilter) {
             currentExploreFilter = filter;
             const grid = document.getElementById('explore-grid');
-            const select = document.getElementById('qrSpotSelect');
             grid.innerHTML = '';
-            if (select) select.innerHTML = '';
 
             spotsData.forEach(spot => {
                 const title = currentLang === 'en' ? spot.titleEn : spot.titleVi;
                 const desc = currentLang === 'en' ? spot.descEn : spot.descVi;
                 const catLabel = currentLang === 'en' ? spot.catLabelEn : spot.catLabelVi;
-
-                if (select) {
-                    const opt = document.createElement('option');
-                    opt.value = spot.id;
-                    opt.textContent = `[${spot.qrCode}] ${title} (+${spot.points} pts)`;
-                    select.appendChild(opt);
-                }
 
                 if (filter !== 'all' && spot.category !== filter) return;
 
@@ -1512,11 +1565,11 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
                 const doneBadgeText = currentLang === 'en' ? 'Stamped' : 'Đã đóng dấu';
                 const actionText = isDone
                     ? (currentLang === 'en' ? 'Review →' : 'Xem lại →')
-                    : (currentLang === 'en' ? 'Start Quest →' : 'Làm nhiệm vụ →');
+                    : (currentLang === 'en' ? 'Scan QR on-site →' : 'Quét QR tại điểm →');
 
                 const card = document.createElement('div');
                 card.className = `explore-card ${spot.category} bg-white/10 border ${isDone ? 'border-[#F3C68F]' : 'border-white/20'} rounded-3xl p-5 hover:border-[#F3C68F] transition cursor-pointer group flex flex-col justify-between`;
-                card.onclick = () => openPlaceDetail(spot.id);
+                card.onclick = () => openPlaceDetail(spot.id, false);
                 card.innerHTML = `
                     <div>
                         <div class="h-44 rounded-2xl bg-cover bg-center mb-4 relative overflow-hidden group-hover:scale-[1.02] transition-transform duration-300" style="background-image: url('${spot.img}');">
@@ -1549,7 +1602,451 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
             renderExploreGrid(category);
         }
 
-        /* ================= PASSPORT ================= */
+        /* ================= PASSPORT & IMAGE EXPORT ================= */
+        function getPassportRankLabel(points) {
+            if (currentLang === 'en') {
+                if (points >= 150) return 'Hue Insider';
+                if (points >= 60) return 'Cultural Explorer';
+                return 'Hue Newcomer';
+            }
+            if (points >= 150) return 'Thổ địa Cố đô (Hue Insider)';
+            if (points >= 60) return 'Nhà thám hiểm Văn hóa';
+            return 'Người mới đến Huế';
+        }
+
+        function drawPassportRoundedRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+        }
+
+        function loadImageForCanvas(src) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => resolve(img);
+                img.onerror = () => resolve(null);
+                img.src = src;
+            });
+        }
+
+        function drawCornerFret(ctx, x, y, sx, sy, color) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(sx, sy);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3;
+            ctx.strokeRect(0, 0, 34, 34);
+            ctx.strokeRect(10, 10, 34, 34);
+            ctx.restore();
+        }
+
+        function drawCloudMotif(ctx, cx, cy, scale, color, alpha = 0.22) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.scale(scale, scale);
+            ctx.strokeStyle = color;
+            ctx.globalAlpha = alpha;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(-28, 8, 18, Math.PI * 0.5, Math.PI * 1.6);
+            ctx.arc(0, -6, 24, Math.PI * 1.1, Math.PI * 1.95);
+            ctx.arc(28, 6, 18, Math.PI * 1.4, Math.PI * 0.5);
+            ctx.closePath();
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawHuePostmark(ctx, cx, cy) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(-0.18);
+            ctx.strokeStyle = 'rgba(138, 106, 62, 0.55)';
+            ctx.fillStyle = 'rgba(138, 106, 62, 0.65)';
+            ctx.lineWidth = 3;
+
+            ctx.beginPath();
+            ctx.arc(0, 0, 78, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(0, 0, 66, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.font = 'bold 18px "Merriweather", serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('• HUE •', 0, -36);
+            ctx.fillText('VIETNAM', 0, 50);
+
+            ctx.strokeRect(-32, -6, 64, 22);
+            ctx.beginPath();
+            ctx.moveTo(-40, -6);
+            ctx.lineTo(0, -24);
+            ctx.lineTo(40, -6);
+            ctx.stroke();
+
+            for (let i = 0; i < 4; i++) {
+                const wy = -22 + i * 14;
+                ctx.beginPath();
+                ctx.moveTo(74, wy);
+                ctx.bezierCurveTo(105, wy - 10, 130, wy + 10, 165, wy);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function drawLotusWatermark(ctx, cx, cy) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.strokeStyle = 'rgba(181, 142, 86, 0.32)';
+            ctx.lineWidth = 2.5;
+            const angles = [-0.65, -0.32, 0, 0.32, 0.65];
+            angles.forEach((ang) => {
+                ctx.save();
+                ctx.rotate(ang);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(-24, -48, 0, -92);
+                ctx.quadraticCurveTo(24, -48, 0, 0);
+                ctx.stroke();
+                ctx.restore();
+            });
+            ctx.restore();
+        }
+
+        function drawQrPatternBox(ctx, x, y, size, seedText) {
+            ctx.save();
+            ctx.fillStyle = '#FFFFFF';
+            drawPassportRoundedRect(ctx, x - 14, y - 14, size + 28, size + 28, 18);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(13, 51, 34, 0.2)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            const grid = 21;
+            const cell = size / grid;
+            ctx.fillStyle = '#0D3322';
+
+            const drawFinder = (gx, gy) => {
+                ctx.fillRect(x + gx * cell, y + gy * cell, 7 * cell, 7 * cell);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(x + (gx + 1) * cell, y + (gy + 1) * cell, 5 * cell, 5 * cell);
+                ctx.fillStyle = '#0D3322';
+                ctx.fillRect(x + (gx + 2) * cell, y + (gy + 2) * cell, 3 * cell, 3 * cell);
+            };
+
+            drawFinder(0, 0);
+            drawFinder(grid - 7, 0);
+            drawFinder(0, grid - 7);
+
+            let hash = 0;
+            for (let i = 0; i < seedText.length; i++) {
+                hash = ((hash << 5) - hash + seedText.charCodeAt(i)) | 0;
+            }
+
+            for (let r = 0; r < grid; r++) {
+                for (let c = 0; c < grid; c++) {
+                    const inTopLeft = r < 8 && c < 8;
+                    const inTopRight = r < 8 && c >= grid - 8;
+                    const inBottomLeft = r >= grid - 8 && c < 8;
+                    const inCenter = r >= 8 && r <= 12 && c >= 8 && c <= 12;
+                    if (inTopLeft || inTopRight || inBottomLeft || inCenter) continue;
+
+                    const bit = ((hash ^ (r * 31 + c * 17)) & 3) === 0 || ((r + c) % 3 === 0 && (r * c) % 2 === 0);
+                    if (bit) {
+                        ctx.fillRect(x + c * cell + 1, y + r * cell + 1, cell - 1.5, cell - 1.5);
+                    }
+                }
+            }
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(x + size / 2, y + size / 2, cell * 2.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#0D3322';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(x + size / 2 - cell * 1.2, y + size / 2 - cell * 1.2, cell * 2.4, cell * 2.4);
+            ctx.beginPath();
+            ctx.arc(x + size / 2, y + size / 2, cell * 0.55, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        async function renderPassportCanvas() {
+            const p = db.passport;
+            const rank = getPassportRankLabel(p.points);
+            const stampsText = currentLang === 'en'
+                ? `${p.completedSpots.length} / ${spotsData.length} stamps`
+                : `${p.completedSpots.length} / ${spotsData.length} cột mốc`;
+            const pointsText = `${p.points} HuePoints`;
+
+            const [logoImg, citadelImg, customQrImg] = await Promise.all([
+                loadImageForCanvas('avthuelocal.jpg'),
+                loadImageForCanvas('dainoi.jpg'),
+                loadImageForCanvas(PASSPORT_QR_IMAGE_SRC)
+            ]);
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 1600;
+            canvas.height = 1120;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#EAE2D3';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const pad = 28;
+            const gap = 16;
+            const pageW = (canvas.width - pad * 2 - gap) / 2;
+            const pageH = canvas.height - pad * 2;
+            const leftX = pad;
+            const rightX = pad + pageW + gap;
+
+            /* TRANG TRÁI: BÌA HỘ CHIẾU XANH LÁ CỐ ĐÔ */
+            ctx.save();
+            drawPassportRoundedRect(ctx, leftX, pad, pageW, pageH, 34);
+            ctx.clip();
+
+            const leftGrad = ctx.createLinearGradient(leftX, pad, leftX + pageW, pad + pageH);
+            leftGrad.addColorStop(0, '#12422D');
+            leftGrad.addColorStop(1, '#092418');
+            ctx.fillStyle = leftGrad;
+            ctx.fillRect(leftX, pad, pageW, pageH);
+
+            drawCloudMotif(ctx, leftX + 120, pad + 260, 1.3, '#E8C589', 0.22);
+            drawCloudMotif(ctx, leftX + pageW - 120, pad + 330, 1.2, '#E8C589', 0.22);
+            drawCloudMotif(ctx, leftX + 110, pad + 640, 1.35, '#E8C589', 0.22);
+            drawCloudMotif(ctx, leftX + pageW - 110, pad + 610, 1.25, '#E8C589', 0.22);
+
+            if (citadelImg) {
+                const imgH = 310;
+                const imgY = pad + pageH - imgH - 22;
+                ctx.drawImage(citadelImg, leftX + 22, imgY, pageW - 44, imgH);
+                const fadeGrad = ctx.createLinearGradient(0, imgY, 0, imgY + 110);
+                fadeGrad.addColorStop(0, '#0B2B1D');
+                fadeGrad.addColorStop(1, 'rgba(11, 43, 29, 0)');
+                ctx.fillStyle = fadeGrad;
+                ctx.fillRect(leftX + 22, imgY, pageW - 44, 110);
+            }
+
+            ctx.strokeStyle = '#E8C589';
+            ctx.lineWidth = 4;
+            drawPassportRoundedRect(ctx, leftX + 22, pad + 22, pageW - 44, pageH - 44, 24);
+            ctx.stroke();
+
+            drawCornerFret(ctx, leftX + 34, pad + 34, 1, 1, '#E8C589');
+            drawCornerFret(ctx, leftX + pageW - 34, pad + 34, -1, 1, '#E8C589');
+            drawCornerFret(ctx, leftX + 34, pad + pageH - 34, 1, -1, '#E8C589');
+            drawCornerFret(ctx, leftX + pageW - 34, pad + pageH - 34, -1, -1, '#E8C589');
+
+            const centerLeft = leftX + pageW / 2;
+            if (logoImg) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(centerLeft, pad + 145, 68, 0, Math.PI * 2);
+                ctx.closePath();
+                ctx.clip();
+                ctx.drawImage(logoImg, centerLeft - 68, pad + 77, 136, 136);
+                ctx.restore();
+
+                ctx.strokeStyle = '#E8C589';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.arc(centerLeft, pad + 145, 70, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '800 58px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('HUE LOCAL', centerLeft, pad + 290);
+
+            ctx.fillStyle = '#F5F0E6';
+            ctx.font = 'italic 24px "Merriweather", serif';
+            ctx.fillText('Come as a traveler.', centerLeft, pad + 338);
+            ctx.fillText('Leave as a friend.', centerLeft, pad + 370);
+
+            ctx.strokeStyle = '#E8C589';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(leftX + 110, pad + 425);
+            ctx.lineTo(centerLeft - 36, pad + 425);
+            ctx.moveTo(centerLeft + 36, pad + 425);
+            ctx.lineTo(leftX + pageW - 110, pad + 425);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(centerLeft, pad + 432);
+            ctx.quadraticCurveTo(centerLeft - 14, pad + 412, centerLeft, pad + 398);
+            ctx.quadraticCurveTo(centerLeft + 14, pad + 412, centerLeft, pad + 432);
+            ctx.stroke();
+
+            ctx.fillStyle = '#E8C589';
+            ctx.font = 'bold 42px "Merriweather", serif';
+            ctx.fillText('HUELOCAL PASS', centerLeft, pad + 492);
+
+            ctx.fillStyle = '#F5F0E6';
+            ctx.font = 'bold 19px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('DIGITAL TRAVEL PASSPORT', centerLeft, pad + 530);
+            ctx.restore();
+
+            /* TRANG PHẢI: GIẤY KEM & THÔNG TIN DU KHÁCH */
+            ctx.save();
+            drawPassportRoundedRect(ctx, rightX, pad, pageW, pageH, 34);
+            ctx.clip();
+
+            ctx.fillStyle = '#F7F1E3';
+            ctx.fillRect(rightX, pad, pageW, pageH);
+
+            drawCloudMotif(ctx, rightX + 90, pad + 110, 1.4, '#C8A977', 0.25);
+            drawCloudMotif(ctx, rightX + pageW - 95, pad + 130, 1.3, '#C8A977', 0.25);
+            drawCloudMotif(ctx, rightX + 95, pad + pageH - 120, 1.4, '#C8A977', 0.25);
+            drawLotusWatermark(ctx, rightX + pageW - 115, pad + pageH - 45);
+
+            ctx.strokeStyle = 'rgba(181, 142, 86, 0.35)';
+            ctx.lineWidth = 3;
+            drawPassportRoundedRect(ctx, rightX + 20, pad + 20, pageW - 40, pageH - 40, 24);
+            ctx.stroke();
+
+            if (logoImg) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(rightX + 135, pad + 125, 52, 0, Math.PI * 2);
+                ctx.closePath();
+                ctx.clip();
+                ctx.drawImage(logoImg, rightX + 83, pad + 73, 104, 104);
+                ctx.restore();
+            }
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#0D3322';
+            ctx.font = 'bold 34px "Merriweather", serif';
+            ctx.fillText('HUELOCAL PASS', rightX + 235, pad + 115);
+
+            ctx.fillStyle = '#3D352A';
+            ctx.font = 'bold 16px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('EXPLORE • CONNECT • EXPERIENCE', rightX + 235, pad + 150);
+
+            ctx.strokeStyle = 'rgba(181, 142, 86, 0.55)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(rightX + 56, pad + 215);
+            ctx.lineTo(rightX + pageW - 56, pad + 215);
+            ctx.stroke();
+
+            const qrX = rightX + 76;
+            const qrY = pad + 265;
+            const qrSize = 250;
+            if (customQrImg) {
+                ctx.save();
+                ctx.fillStyle = '#FFFFFF';
+                drawPassportRoundedRect(ctx, qrX - 14, qrY - 14, qrSize + 28, qrSize + 28, 18);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(13, 51, 34, 0.2)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.drawImage(customQrImg, qrX, qrY, qrSize, qrSize);
+                ctx.restore();
+            } else {
+                drawQrPatternBox(ctx, qrX, qrY, qrSize, p.code + p.holderName);
+            }
+
+            ctx.fillStyle = '#0D3322';
+            ctx.font = 'bold 21px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('@HUE.LOCAL', rightX + 201, pad + 565);
+
+            ctx.strokeStyle = 'rgba(13, 51, 34, 0.18)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(rightX + 372, pad + 250);
+            ctx.lineTo(rightX + 372, pad + 665);
+            ctx.stroke();
+
+            ctx.textAlign = 'left';
+            const infoX = rightX + 402;
+            const fields = [
+                { label: 'Traveler Name / Tên khách', value: String(p.holderName || 'Guest').slice(0, 22), color: '#0D3322', size: 'bold 24px' },
+                { label: 'Passport No. / Mã hộ chiếu', value: '#' + p.code, color: '#2B251D', size: 'bold 22px' },
+                { label: 'HuePoints / Điểm tích lũy', value: pointsText, color: '#0D3322', size: '800 25px' },
+                { label: 'Milestones / Cột mốc', value: stampsText, color: '#2B251D', size: 'bold 22px' },
+                { label: 'Rank / Danh hiệu', value: rank, color: '#8A5A19', size: 'bold 21px' }
+            ];
+
+            fields.forEach((f, idx) => {
+                const fy = pad + 275 + idx * 82;
+                ctx.fillStyle = '#6B5E4C';
+                ctx.font = '600 15px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(f.label, infoX, fy);
+
+                ctx.fillStyle = f.color;
+                ctx.font = `${f.size} "Plus Jakarta Sans", sans-serif`;
+                ctx.fillText(f.value, infoX, fy + 30);
+            });
+
+            ctx.fillStyle = 'rgba(227, 207, 173, 0.65)';
+            drawPassportRoundedRect(ctx, rightX + 56, pad + 705, pageW - 112, 86, 22);
+            ctx.fill();
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#0D3322';
+            ctx.font = 'italic bold 24px "Merriweather", serif';
+            ctx.fillText('Discover Hue,', rightX + pageW / 2, pad + 742);
+            ctx.fillText('Connect with Local Culture!', rightX + pageW / 2, pad + 774);
+
+            drawHuePostmark(ctx, rightX + 185, pad + 935);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = 'rgba(61, 53, 42, 0.72)';
+            ctx.font = '14px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('Digital travel experience passport.', rightX + pageW - 56, pad + 995);
+            ctx.fillText('Not an official government passport.', rightX + pageW - 56, pad + 1016);
+            ctx.restore();
+
+            try {
+                const dataUrl = canvas.toDataURL('image/png');
+                const previewImg = document.getElementById('passport-preview-img');
+                if (previewImg) previewImg.src = dataUrl;
+            } catch (_) {}
+
+            return canvas;
+        }
+
+        async function downloadPassportToPhotos() {
+            const p = db.passport;
+            const pointsText = `${p.points} HuePoints`;
+            const canvas = await renderPassportCanvas();
+
+            canvas.toBlob(async (blob) => {
+                if (!blob) return;
+                const fileName = `huelocal-passport-${p.code}.png`;
+                const file = new File([blob], fileName, { type: 'image/png' });
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({
+                            files: [file],
+                            title: 'HueLocal Pass',
+                            text: `Hộ chiếu HueLocal Pass của ${p.holderName} — ${pointsText}`
+                        });
+                        return;
+                    } catch (_) {}
+                }
+
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 3000);
+            }, 'image/png');
+        }
+
         function renderPassport() {
             const p = db.passport;
             document.getElementById('passport-holder-name').innerText = p.holderName;
@@ -1562,9 +2059,7 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
             const pct = Math.min(100, Math.round((p.completedSpots.length / spotsData.length) * 100));
             document.getElementById('passport-progress-bar').style.width = pct + '%';
 
-            let rank = currentLang === 'en' ? 'Hue Newcomer' : 'Người mới đến Huế';
-            if (p.points >= 150) rank = currentLang === 'en' ? 'Hue Insider' : 'Thổ địa Cố đô (Hue Insider)';
-            else if (p.points >= 60) rank = currentLang === 'en' ? 'Cultural Explorer' : 'Nhà thám hiểm Văn hóa';
+            const rank = getPassportRankLabel(p.points);
             document.getElementById('passport-rank-name').innerText = rank;
 
             const bContainer = document.getElementById('badges-container');
@@ -1586,8 +2081,8 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
             const sContainer = document.getElementById('stamps-list');
             if (p.completedSpots.length === 0) {
                 const emptyText = currentLang === 'en'
-                    ? 'No stamps collected yet. Click “Scan QR” or select any checkpoint below to start!'
-                    : 'Chưa có dấu mốc nào. Hãy bấm “Quét QR” hoặc chọn một điểm bên dưới để bắt đầu!';
+                    ? 'No stamps collected yet. Click “Scan QR” or visit any checkpoint below to scan its on-site QR code!'
+                    : 'Chưa có dấu mốc nào. Hãy bấm “Quét QR” hoặc tới một điểm bên dưới để quét mã QR tại địa điểm!';
                 sContainer.innerHTML = `<span class="text-black/60 italic">${emptyText}</span>`;
             } else {
                 sContainer.innerHTML = p.completedSpots.map(id => {
@@ -1620,6 +2115,8 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
                     </div>
                 `;
             }).join('');
+
+            renderPassportCanvas();
         }
 
         function applyRewardToBooking(code, title) {
@@ -1629,7 +2126,7 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
             document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
         }
 
-        function openPlaceDetail(spotId) {
+        function openPlaceDetail(spotId, unlockedByQr = false) {
             const spot = spotsData.find(s => s.id === spotId);
             if (!spot) return;
             activeSpot = spot;
@@ -1646,19 +2143,33 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
             document.getElementById('placeDesc').innerText = desc;
             document.querySelector('#placeAddress span').innerText = spot.address;
             document.getElementById('placeQrCodeText').innerText = spot.qrCode;
-            document.getElementById('placeQuestQuestion').innerText = questQ;
 
+            const inviteBox = document.getElementById('placeInviteBox');
+            const inviteText = document.getElementById('placeInviteText');
+            const qEl = document.getElementById('placeQuestQuestion');
             const isDone = db.passport.completedSpots.includes(spot.id);
             const feedback = document.getElementById('placeQuestFeedback');
             const optContainer = document.getElementById('placeQuestOptions');
 
             if (isDone) {
+                inviteBox.classList.add('hidden');
+                qEl.innerText = '';
                 optContainer.innerHTML = '';
                 feedback.className = 'text-xs font-bold text-emerald-700 block';
                 feedback.innerHTML = currentLang === 'en'
                     ? `<i class="fa-solid fa-circle-check mr-1"></i> You have already completed this quest and earned +${spot.points} HuePoints!`
                     : `<i class="fa-solid fa-circle-check mr-1"></i> Bạn đã hoàn thành nhiệm vụ này và nhận +${spot.points} HuePoints vào hộ chiếu!`;
+            } else if (!unlockedByQr) {
+                inviteBox.classList.remove('hidden');
+                inviteText.innerText = currentLang === 'en'
+                    ? 'Please experience this destination and scan the on-site QR code to join. Once you arrive and scan the QR code, the question will appear for you to answer and earn points.'
+                    : 'Mời bạn trải nghiệm địa điểm và quét mã QR tại địa điểm để tham gia. Sau khi tới địa điểm đó quét mã QR thì sẽ hiện lên câu hỏi, trả lời đúng sẽ được tích điểm.';
+                qEl.innerText = '';
+                optContainer.innerHTML = '';
+                feedback.className = 'text-xs font-bold hidden';
             } else {
+                inviteBox.classList.add('hidden');
+                qEl.innerText = questQ;
                 feedback.className = 'text-xs font-bold hidden';
                 optContainer.innerHTML = options.map((opt, idx) => `
                     <button onclick="submitQuestAnswer(${idx})" class="w-full text-left bg-white hover:bg-[#0D3322] hover:text-white border border-[#0D3322]/20 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition">
@@ -1706,13 +2217,7 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
         }
 
         function openQrScannerModal() {
-            document.getElementById('qrScannerModal').classList.remove('hidden');
-        }
-
-        function launchSelectedQrQuest() {
-            const spotId = document.getElementById('qrSpotSelect').value;
-            closeModal('qrScannerModal');
-            openPlaceDetail(spotId);
+            goToQrScanner();
         }
 
         function openPassportSetupModal() {
@@ -2095,9 +2600,9 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
         window.addEventListener('DOMContentLoaded', () => {
             switchLang('vi');
             const params = new URLSearchParams(window.location.search);
-            const qrParam = params.get('qr');
-            if (qrParam && spotsData.some(s => s.id === qrParam)) {
-                openPlaceDetail(qrParam);
+            const matchedSpotId = resolveSpotFromParam(params.get('qr'));
+            if (matchedSpotId) {
+                openPlaceDetail(matchedSpotId, true);
             }
         });
     </script>
