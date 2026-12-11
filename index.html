@@ -86,7 +86,8 @@
                 </div>
             </a>
 
-            <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium">
+            <nav class="hidden lg:flex items-center space-x-4 xl:space-x-5 text-sm font-medium">
+                <a href="#green-tourism" data-i18n="nav_green" class="hover:text-[#0D3322] font-bold text-emerald-800 transition flex items-center gap-1"><i class="fa-solid fa-leaf text-xs"></i> Du lịch xanh</a>
                 <a href="#passport" data-i18n="nav_passport" class="hover:text-[#0D3322] font-bold text-[#0D3322] transition">Hộ chiếu số</a>
                 <a href="#explore" data-i18n="nav_explore" class="hover:text-[#0D3322] font-semibold text-black transition">QR Quest & Điểm đến</a>
                 <a href="#map-section" data-i18n="nav_map" class="hover:text-[#0D3322] font-semibold text-black transition">Bản đồ trải nghiệm</a>
@@ -94,6 +95,7 @@
                 <a href="#stories" data-i18n="nav_stories" class="hover:text-[#0D3322] font-semibold text-black transition">Nhật ký</a>
                 <a href="#partners" data-i18n="nav_partners" class="hover:text-[#0D3322] font-semibold text-black transition">Đối tác</a>
                 <a href="#contact" data-i18n="nav_contact" class="hover:text-[#0D3322] font-semibold text-black transition">Đặt trải nghiệm</a>
+                <a href="#about-us" data-i18n="nav_aboutus" class="hover:text-[#0D3322] font-semibold text-black transition">Về chúng tôi</a>
             </nav>
 
             <div class="flex items-center gap-3 lg:hidden">
@@ -107,6 +109,7 @@
         </div>
 
         <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-[#0D3322]/10 px-6 py-4 space-y-3 text-sm font-semibold">
+            <a href="#green-tourism" onclick="toggleMobileMenu()" data-i18n="m_nav_green" class="block text-emerald-800 font-bold">Du lịch xanh (Green Tourism)</a>
             <a href="#passport" onclick="toggleMobileMenu()" data-i18n="m_nav_passport" class="block text-[#0D3322] font-bold">Hộ chiếu số (Digital Passport)</a>
             <a href="#explore" onclick="toggleMobileMenu()" data-i18n="m_nav_explore" class="block text-black">QR Quest & Điểm đến</a>
             <a href="#map-section" onclick="toggleMobileMenu()" data-i18n="m_nav_map" class="block text-black">Bản đồ trải nghiệm</a>
@@ -114,6 +117,7 @@
             <a href="#stories" onclick="toggleMobileMenu()" data-i18n="m_nav_stories" class="block text-black">Nhật ký bản địa</a>
             <a href="#partners" onclick="toggleMobileMenu()" data-i18n="m_nav_partners" class="block text-black">Đối tác & Ưu đãi</a>
             <a href="#contact" onclick="toggleMobileMenu()" data-i18n="m_nav_contact" class="block text-black">Liên hệ & Đặt trải nghiệm</a>
+            <a href="#about-us" onclick="toggleMobileMenu()" data-i18n="m_nav_aboutus" class="block text-black">Về chúng tôi (About Us)</a>
         </div>
     </header>
 
@@ -171,6 +175,125 @@
                     <video autoplay muted loop playsinline class="w-full h-full object-cover">
                         <source src="https://www.image2url.com/r2/default/videos/1794571156474-18403b42-fdde-459e-a8f3-1611d01943d7.mp4" type="video/mp4">
                     </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 0. DU LỊCH XANH (NGAY SAU VIDEO ĐẦU WEB) -->
+    <section id="green-tourism" class="py-16 px-4 relative z-10">
+        <div class="container mx-auto max-w-5xl">
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-[#0D3322]/20 space-y-8">
+                <!-- Header mục Du Lịch Xanh -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#0D3322]/10 pb-6">
+                    <div>
+                        <span data-i18n="green_badge" class="text-xs font-extrabold uppercase tracking-widest bg-[#0D3322] text-[#F3C68F] px-3 py-1 rounded-full">
+                            <i class="fa-solid fa-leaf mr-1"></i> Sustainable & Eco Travel
+                        </span>
+                        <h2 data-i18n="green_title" class="font-serif text-2xl sm:text-4xl font-bold text-[#0D3322] mt-2">Du Lịch Xanh</h2>
+                        <p data-i18n="green_subtitle" class="text-xs sm:text-sm text-black/80 mt-1">Khám phá Cố đô Huế theo cách chậm rãi, tử tế với môi trường và gắn kết sâu sắc cùng cộng đồng bản địa.</p>
+                    </div>
+                    <a href="#contact" onclick="prefillGreenTourBooking()" class="bg-[#0D3322] text-[#F3C68F] hover:opacity-95 px-5 py-3 rounded-xl text-xs font-extrabold transition shadow inline-flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-seedling"></i>
+                        <span data-i18n="green_top_cta">Đặt tour du lịch xanh ngay</span>
+                    </a>
+                </div>
+
+                <!-- 1. Du lịch xanh là gì? & 2. Huế đang làm gì? -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- 1. Du lịch xanh là gì? -->
+                    <div class="bg-cream/90 rounded-3xl p-6 sm:p-7 border border-[#0D3322]/15 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-[#0D3322] text-[#F3C68F] flex items-center justify-center font-black text-sm shadow">01</div>
+                            <h3 data-i18n="green_q1_title" class="font-serif text-xl font-bold text-[#0D3322]">Du lịch xanh là gì?</h3>
+                        </div>
+                        <p data-i18n="green_q1_p1" class="text-xs sm:text-sm text-black/85 leading-relaxed">
+                            <strong>Du lịch xanh (Green Tourism)</strong> là hình thức du lịch dựa vào thiên nhiên và văn hóa bản địa, chú trọng giảm thiểu rác thải nhựa, tiết kiệm năng lượng, bảo tồn đa dạng sinh học và tôn trọng nếp sống của người dân địa phương.
+                        </p>
+                        <div class="grid grid-cols-3 gap-2.5 pt-2">
+                            <div class="bg-white p-3 rounded-2xl border border-[#0D3322]/10 text-center space-y-1">
+                                <div class="text-lg">🚲</div>
+                                <div data-i18n="green_pillar_1" class="text-[11px] font-bold text-[#0D3322]">Giảm phát thải</div>
+                            </div>
+                            <div class="bg-white p-3 rounded-2xl border border-[#0D3322]/10 text-center space-y-1">
+                                <div class="text-lg">🌿</div>
+                                <div data-i18n="green_pillar_2" class="text-[11px] font-bold text-[#0D3322]">Bảo tồn di sản</div>
+                            </div>
+                            <div class="bg-white p-3 rounded-2xl border border-[#0D3322]/10 text-center space-y-1">
+                                <div class="text-lg">🤝</div>
+                                <div data-i18n="green_pillar_3" class="text-[11px] font-bold text-[#0D3322]">Sinh kế bản địa</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Huế đang làm gì trong hành trình phát triển du lịch xanh? -->
+                    <div class="bg-[#0D3322] text-cream rounded-3xl p-6 sm:p-7 border border-[#F3C68F]/30 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-[#F3C68F] text-[#0D3322] flex items-center justify-center font-black text-sm shadow">02</div>
+                            <h3 data-i18n="green_q2_title" class="font-serif text-xl font-bold text-white">Huế đang làm gì trong hành trình phát triển du lịch xanh?</h3>
+                        </div>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-cream/90 leading-relaxed">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-bicycle text-[#F3C68F] mt-1 shrink-0"></i>
+                                <span data-i18n="green_q2_1"><strong>Giao thông xanh & Thành phố xe đạp:</strong> Phát triển mạng lưới đường dạo ven sông Hương, tuyến xe đạp công cộng, xích lô và thuyền điện tham quan di sản.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-bottle-water text-[#F3C68F] mt-1 shrink-0"></i>
+                                <span data-i18n="green_q2_2"><strong>Giảm nhựa dùng một lần:</strong> Nhiều điểm di tích, homestay và quán cà phê tại Huế triển khai trạm tiếp nước (refill), dùng ống hút tre/cỏ bàng và túi vải tái sử dụng.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-tree text-[#F3C68F] mt-1 shrink-0"></i>
+                                <span data-i18n="green_q2_3"><strong>Du lịch cộng đồng & Sinh thái:</strong> Gắn bảo tồn hệ đầm phá Tam Giang – Cầu Hai, rừng ngập mặn Rú Chá với phục hưng các làng nghề thủ công 300 năm tuổi.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 4. Chương trình Tour (Trạm & Chặng giống bên bản đồ, không kèm bản đồ) -->
+                <div class="bg-cream/90 rounded-3xl p-6 sm:p-7 border border-[#0D3322]/15 space-y-5">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+                        <div>
+                            <span data-i18n="green_tour_badge" class="text-[11px] font-extrabold uppercase tracking-widest bg-[#0D3322]/10 text-[#0D3322] px-3 py-1 rounded-full">Green Itinerary • Trạm & Chặng</span>
+                            <h3 data-i18n="green_tour_title" class="font-serif text-xl sm:text-2xl font-bold text-[#0D3322] mt-2">Chương trình Tour Du Lịch Xanh Trải Nghiệm</h3>
+                            <p data-i18n="green_tour_subtitle" class="text-xs text-black/75 mt-1">Chọn hành trình bên dưới để xem chi tiết từng chặng dừng chân, hoạt động xanh và số HuePoints tích lũy.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="selectGreenTour('cycle')" id="btn-gtour-cycle" data-i18n="gtour_btn_cycle" class="gtour-btn bg-[#0D3322] text-cream px-3.5 py-2 rounded-xl text-xs font-bold transition shadow">Chặng 1: Đạp xe Di sản & Làng nghề</button>
+                            <button type="button" onclick="selectGreenTour('lagoon')" id="btn-gtour-lagoon" data-i18n="gtour_btn_lagoon" class="gtour-btn bg-white text-[#0D3322] border border-[#0D3322]/20 px-3.5 py-2 rounded-xl text-xs font-bold transition">Chặng 2: Sinh thái Đầm phá & Rừng thông</button>
+                            <button type="button" onclick="selectGreenTour('zero_waste')" id="btn-gtour-zero_waste" data-i18n="gtour_btn_zero" class="gtour-btn bg-white text-[#0D3322] border border-[#0D3322]/20 px-3.5 py-2 rounded-xl text-xs font-bold transition">Chặng 3: Sống chậm & Thủ công Xanh</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 border border-[#0D3322]/15 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#0D3322]/10 pb-3">
+                            <div>
+                                <h4 id="gtour-name" class="font-bold text-[#0D3322] text-base sm:text-lg">Chặng 1: Đạp xe Di sản & Làng nghề Xanh</h4>
+                                <p id="gtour-desc" class="text-xs text-black/75 mt-0.5">Hành trình xe đạp không khói bụi dọc bờ sông Hương, kết nối kinh thành cổ kính với các làng nghề thủ công 300 năm tuổi.</p>
+                            </div>
+                            <span id="gtour-meta" class="text-[11px] font-bold bg-[#0D3322]/10 text-[#0D3322] px-3 py-1.5 rounded-full shrink-0 self-start sm:self-center">
+                                <i class="fa-regular fa-clock mr-1"></i> Nửa ngày (07:30 – 11:30) • Xe đạp xanh
+                            </span>
+                        </div>
+
+                        <div id="gtour-stops" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+                    </div>
+                </div>
+
+                <!-- 3. Liên hệ đặt tour du lịch xanh trải nghiệm với chúng tôi -->
+                <div class="bg-[#0D3322] text-cream rounded-3xl p-6 sm:p-8 border border-[#F3C68F]/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <span data-i18n="green_cta_tag" class="text-[11px] font-extrabold uppercase tracking-widest bg-[#F3C68F] text-[#0D3322] px-3 py-1 rounded-full">Đặt trải nghiệm cùng HueLocal</span>
+                        <h3 data-i18n="green_cta_title" class="font-serif text-xl sm:text-2xl font-bold text-white">Liên hệ đặt tour du lịch xanh trải nghiệm với chúng tôi</h3>
+                        <p data-i18n="green_cta_desc" class="text-xs sm:text-sm text-cream/85 leading-relaxed">
+                            Bạn muốn thiết kế lịch trình du lịch xanh riêng cho nhóm bạn, gia đình hoặc đoàn sinh viên/khách quốc tế? Hãy gửi yêu cầu để đội ngũ Local Guide HueLocal tư vấn và đồng hành!
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
+                        <a href="#contact" onclick="prefillGreenTourBooking()" class="bg-[#F3C68F] text-[#0D3322] hover:opacity-95 px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition shadow-lg text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span data-i18n="green_cta_btn">Đặt tour du lịch xanh</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -236,7 +359,7 @@
                                 <div id="passport-progress-bar" class="bg-[#F3C68F] h-full transition-all duration-500" style="width: 0%;"></div>
                             </div>
                             <p data-i18n="passport_legal_mini" class="text-[10px] text-cream/70 leading-snug pt-1">
-- Hộ chiếu trải nghiệm điện tử, không phải hộ chiếu/giấy tờ xuất nhập cảnh do Nhà nước cấp.
+* Hộ chiếu trải nghiệm điện tử, không phải hộ chiếu/giấy tờ xuất nhập cảnh do Nhà nước cấp.
                             </p>
                         </div>
                     </div>
@@ -456,7 +579,7 @@
             </form>
 
             <p data-i18n="ai_disclaimer" class="text-[11px] text-cream/75 leading-snug">
-- Nội dung do AI tạo ra nhằm hỗ trợ tham khảo trải nghiệm; giờ mở cửa, giá vé hoặc lịch trình thực tế tại từng điểm đến có thể thay đổi theo mùa/thời tiết.
+* Nội dung do AI tạo ra nhằm hỗ trợ tham khảo trải nghiệm; giờ mở cửa, giá vé hoặc lịch trình thực tế tại từng điểm đến có thể thay đổi theo mùa/thời tiết.
             </p>
         </div>
     </section>
@@ -531,6 +654,7 @@
             <div class="space-y-4">
                 <span data-i18n="partner_sub_tag" class="text-xs text-[#0D3322] font-bold uppercase tracking-widest bg-[#0D3322]/10 px-3 py-1 rounded-full">Đối tác chiến lược</span>
                 <h3 class="text-2xl sm:text-3xl font-black text-[#0D3322]">Rồng Rắn Lên Mây</h3>
+                <p data-i18n="partner_desc" class="text-xs sm:text-sm text-black/80 leading-relaxed">Đơn vị đồng hành kết nối các hoạt động trải nghiệm văn hóa, tour làng nghề và giao lưu bản địa tại Huế. Du khách có HueLocal Pass được ưu tiên giữ chỗ và nhận quà lưu niệm bản địa.</p>
             </div>
         </div>
     </section>
@@ -569,7 +693,7 @@
 
                 <div>
                     <label data-i18n="label_msg" class="block text-xs font-bold text-[#0D3322] uppercase mb-2">Trải nghiệm quan tâm / Mã ưu đãi HueLocal Pass</label>
-                    <textarea id="contactMsg" data-i18n-placeholder="contact_msg_placeholder" rows="3" class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:border-[#0D3322] transition" placeholder="Ví dụ: Làm hoa giấy Thanh Tiên, thuê áo dài Cổ Lầu, mã ưu đãi Pass..."></textarea>
+                    <textarea id="contactMsg" data-i18n-placeholder="contact_msg_placeholder" rows="3" class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:border-[#0D3322] transition" placeholder="Ví dụ: Tour Du lịch xanh đạp xe làng nghề, làm hoa giấy Thanh Tiên, thuê áo dài Cổ Lầu..."></textarea>
                 </div>
 
                 <div class="flex items-start gap-2 text-xs text-black/80">
@@ -582,46 +706,96 @@
         </div>
     </section>
 
-    <!-- Team Members Section -->
-    <section id="team" class="py-20 px-4 bg-white/80 backdrop-blur-md border-t border-[#0D3322]/10 relative z-10">
-        <div class="container mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
-                <span id="team-badge" class="text-[#0D3322] font-bold uppercase text-xs tracking-widest bg-[#0D3322]/10 px-3 py-1 rounded-full">Đội ngũ sáng lập</span>
-                <h2 id="team-title" class="font-serif text-3xl sm:text-4xl font-bold text-[#0D3322]">Thành viên HueLocal</h2>
-                <p id="team-subtitle" class="text-black font-medium text-sm">Những bạn trẻ đam mê công nghệ và khát vọng quảng bá văn hóa Cố đô.</p>
+    <!-- 9. ABOUT US: Ý NGHĨA TÊN GỌI, MỤC ĐÍCH THÀNH LẬP & THÀNH VIÊN -->
+    <section id="about-us" class="py-20 px-4 bg-white/80 backdrop-blur-md border-t border-[#0D3322]/10 relative z-10">
+        <div class="container mx-auto space-y-16">
+            <!-- Phần 1: Câu chuyện thương hiệu, Ý nghĩa tên gọi & Mục đích thành lập -->
+            <div class="max-w-4xl mx-auto space-y-8">
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <span data-i18n="aboutus_badge" class="text-[#0D3322] font-bold uppercase text-xs tracking-widest bg-[#0D3322]/10 px-3 py-1 rounded-full">Về chúng tôi • About Us</span>
+                    <h2 data-i18n="aboutus_title" class="font-serif text-3xl sm:text-4xl font-bold text-[#0D3322]">Câu chuyện & Sứ mệnh của HueLocal</h2>
+                    <p data-i18n="aboutus_subtitle" class="text-black font-medium text-sm">Từ tình yêu mảnh đất Cố đô đến khát vọng số hóa trải nghiệm du lịch bản địa chân thực.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Ý nghĩa tên gọi HueLocal -->
+                    <div class="bg-cream/95 rounded-3xl p-7 border border-[#0D3322]/15 shadow-lg space-y-4">
+                        <div class="w-11 h-11 rounded-2xl bg-[#0D3322] text-[#F3C68F] flex items-center justify-center text-lg shadow">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <h3 data-i18n="aboutus_name_title" class="font-serif text-xl font-bold text-[#0D3322]">Ý nghĩa tên gọi “HueLocal”</h3>
+                        <p data-i18n="aboutus_name_p1" class="text-xs sm:text-sm text-black/85 leading-relaxed">
+                            <strong>“Hue”</strong> đại diện cho Cố đô Huế trầm mặc, giàu chiều sâu di sản, nghệ thuật cung đình và nét thơ bên dòng sông Hương. <strong>“Local”</strong> là nhịp sống đời thường của người Huế — từ đôi tay nghệ nhân làng nghề, quán cà phê góc phố đến những lời chào mộc mạc “chi mô răng rứa”.
+                        </p>
+                        <p data-i18n="aboutus_name_p2" class="text-xs sm:text-sm text-black/85 leading-relaxed">
+                            Ghép lại thành <strong>HueLocal</strong>, chúng tôi gửi gắm lời mời mỗi du khách không chỉ đi ngang qua Huế như một người ghé thăm, mà thực sự sống chậm, chạm vào văn hóa bản địa với tinh thần: <em>“Come as a traveler. Leave as a friend.”</em>
+                        </p>
+                    </div>
+
+                    <!-- Mục đích thành lập HueLocal -->
+                    <div class="bg-[#0D3322] text-cream rounded-3xl p-7 border border-[#F3C68F]/30 shadow-lg space-y-4">
+                        <div class="w-11 h-11 rounded-2xl bg-[#F3C68F] text-[#0D3322] flex items-center justify-center text-lg shadow">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h3 data-i18n="aboutus_purpose_title" class="font-serif text-xl font-bold text-white">Mục đích thành lập HueLocal</h3>
+                        <ul class="space-y-3 text-xs sm:text-sm text-cream/90 leading-relaxed">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-[#F3C68F] mt-1 shrink-0"></i>
+                                <span data-i18n="aboutus_purpose_1"><strong>Số hóa hành trình khám phá:</strong> Biến mỗi điểm đến di tích, làng nghề và không gian văn hóa thành một trạm tương tác sinh động qua Hộ chiếu số & QR Quest.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-[#F3C68F] mt-1 shrink-0"></i>
+                                <span data-i18n="aboutus_purpose_2"><strong>Kết nối du khách với giá trị bản địa:</strong> Đưa du khách đến gần hơn với nghệ nhân, ẩm thực truyền thống và những góc nhìn chân thật của người trẻ Huế.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-[#F3C68F] mt-1 shrink-0"></i>
+                                <span data-i18n="aboutus_purpose_3"><strong>Tạo hệ sinh thái du lịch bền vững:</strong> Hỗ trợ các cơ sở lưu trú, làng nghề thủ công và đối tác địa phương tiếp cận du khách trực tiếp, minh bạch và hiệu quả.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
-                    <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322]" style="background-image: url('anhbao.jpg');"></div>
-                    <div class="text-center sm:text-left space-y-2">
-                        <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider">Leader</span>
-                        <h3 class="text-xl font-bold text-[#0D3322]">Nguyễn Phan Hoài Bảo</h3>
-                        <p id="member-desc-1" class="text-xs text-black leading-relaxed">Định hướng chiến lược, điều phối hoạt động chung và dẫn dắt đội ngũ phát triển dự án HueLocal.</p>
-                    </div>
+            <!-- Phần 2: Đội ngũ sáng lập -->
+            <div id="team">
+                <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                    <span id="team-badge" data-i18n="team_badge" class="text-[#0D3322] font-bold uppercase text-xs tracking-widest bg-[#0D3322]/10 px-3 py-1 rounded-full">Đội ngũ sáng lập</span>
+                    <h2 id="team-title" data-i18n="team_title" class="font-serif text-3xl sm:text-4xl font-bold text-[#0D3322]">Thành viên HueLocal</h2>
+                    <p id="team-subtitle" data-i18n="team_subtitle" class="text-black font-medium text-sm">Những bạn trẻ đam mê công nghệ và khát vọng quảng bá văn hóa Cố đô.</p>
                 </div>
-                <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
-                    <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322]" style="background-image: url('anhhieu.jpg');"></div>
-                    <div class="text-center sm:text-left space-y-2">
-                        <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider">Profile picture</span>
-                        <h3 class="text-xl font-bold text-[#0D3322]">Phạm Gia Hiếu</h3>
-                        <p id="member-desc-2" class="text-xs text-black leading-relaxed">Thiết kế giao diện, hình ảnh thương hiệu và định hình phong cách thẩm mỹ mang đậm dấu ấn Cố đô.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
+                        <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322]" style="background-image: url('anhbao.jpg');"></div>
+                        <div class="text-center sm:text-left space-y-2">
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider">Leader</span>
+                            <h3 class="text-xl font-bold text-[#0D3322]">Nguyễn Phan Hoài Bảo</h3>
+                            <p id="member-desc-1" data-i18n="member_desc_1" class="text-xs text-black leading-relaxed">Định hướng chiến lược, điều phối hoạt động chung và dẫn dắt đội ngũ phát triển dự án HueLocal.</p>
+                        </div>
                     </div>
-                </div>
-                <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
-                    <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322]" style="background-image: url('hungho.jpg');"></div>
-                    <div class="text-center sm:text-left space-y-2">
-                        <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider">Manager</span>
-                        <h3 class="text-xl font-bold text-[#0D3322]">Hồ Hùng</h3>
-                        <p id="member-desc-3" class="text-xs text-black leading-relaxed">Quản lý vận hành, kế hoạch triển khai và kết nối các đối tác dịch vụ trong hệ sinh thái.</p>
+                    <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
+                        <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322]" style="background-image: url('anhhieu.jpg');"></div>
+                        <div class="text-center sm:text-left space-y-2">
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider">Profile picture</span>
+                            <h3 class="text-xl font-bold text-[#0D3322]">Phạm Gia Hiếu</h3>
+                            <p id="member-desc-2" data-i18n="member_desc_2" class="text-xs text-black leading-relaxed">Thiết kế giao diện, hình ảnh thương hiệu và định hình phong cách thẩm mỹ mang đậm dấu ấn Cố đô.</p>
+                        </div>
                     </div>
-                </div>
-                <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
-                    <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322]" style="background-image: url('minhdat.jpg');"></div>
-                    <div class="text-center sm:text-left space-y-2">
-                        <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider">Media leader</span>
-                        <h3 class="text-xl font-bold text-[#0D3322]">Ngô Hoàng Minh Đạt</h3>
-                        <p id="member-desc-4" class="text-xs text-black leading-relaxed">Dẫn dắt chiến lược truyền thông, kỹ thuật hệ thống web, lập trình CMS và tích hợp dữ liệu.</p>
+                    <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
+                        <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322]" style="background-image: url('hungho.jpg');"></div>
+                        <div class="text-center sm:text-left space-y-2">
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider">Manager</span>
+                            <h3 class="text-xl font-bold text-[#0D3322]">Hồ Hùng</h3>
+                            <p id="member-desc-3" data-i18n="member_desc_3" class="text-xs text-black leading-relaxed">Quản lý vận hành, kế hoạch triển khai và kết nối các đối tác dịch vụ trong hệ sinh thái.</p>
+                        </div>
+                    </div>
+                    <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
+                        <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322]" style="background-image: url('minhdat.jpg');"></div>
+                        <div class="text-center sm:text-left space-y-2">
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider">Media leader</span>
+                            <h3 class="text-xl font-bold text-[#0D3322]">Ngô Hoàng Minh Đạt</h3>
+                            <p id="member-desc-4" data-i18n="member_desc_4" class="text-xs text-black leading-relaxed">Dẫn dắt chiến lược truyền thông, kỹ thuật hệ thống web, lập trình CMS và tích hợp dữ liệu.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -654,10 +828,12 @@
             <div>
                 <h4 data-i18n="footer_col_1" class="font-bold text-white text-sm mb-4">Tính năng HueLocal Pass</h4>
                 <ul class="space-y-2.5 text-xs">
+                    <li><a href="#green-tourism" data-i18n="f_link_green" class="hover:text-white transition">Du lịch xanh (Green Tourism)</a></li>
                     <li><a href="#passport" data-i18n="f_link_1" class="hover:text-white transition">Hộ chiếu số (Digital Passport)</a></li>
                     <li><a href="#explore" data-i18n="f_link_2" class="hover:text-white transition">QR Quest & Điểm đến</a></li>
                     <li><a href="#map-section" data-i18n="f_link_3" class="hover:text-white transition">Bản đồ trải nghiệm</a></li>
                     <li><a href="#ai-companion" data-i18n="f_link_4" class="hover:text-white transition">AI Travel Companion</a></li>
+                    <li><a href="#about-us" data-i18n="f_link_5" class="hover:text-white transition">Về chúng tôi (About Us)</a></li>
                 </ul>
             </div>
             <div>
@@ -867,11 +1043,12 @@
     <script>
         const HUELOCAL_GAS_URL = 'https://script.google.com/macros/s/AKfycbxFK9x2pwir1xUUfj9Rr73WA6bpA_foyRVQyu1fKtwdzb4PRkMg2OXWpM9QKNXC67rsPQ/exec';
         const HUELOCAL_AI_MODEL = 'gemini-3.5-flash';
-        const PASSPORT_QR_IMAGE_SRC = 'ins.PNG'; // <-- Đổi thành tên file ảnh QR riêng của bạn
+        const PASSPORT_QR_IMAGE_SRC = 'ins.PNG';
 
         const i18n = {
             vi: {
                 top_qr_btn: 'Quét QR',
+                nav_green: 'Du lịch xanh',
                 nav_passport: 'Hộ chiếu số',
                 nav_explore: 'QR Quest & Điểm đến',
                 nav_map: 'Bản đồ trải nghiệm',
@@ -879,6 +1056,8 @@
                 nav_stories: 'Nhật ký',
                 nav_partners: 'Đối tác',
                 nav_contact: 'Đặt trải nghiệm',
+                nav_aboutus: 'Về chúng tôi',
+                m_nav_green: 'Du lịch xanh (Green Tourism)',
                 m_nav_passport: 'Hộ chiếu số (Digital Passport)',
                 m_nav_explore: 'QR Quest & Điểm đến',
                 m_nav_map: 'Bản đồ trải nghiệm',
@@ -886,10 +1065,34 @@
                 m_nav_stories: 'Nhật ký bản địa',
                 m_nav_partners: 'Đối tác & Ưu đãi',
                 m_nav_contact: 'Liên hệ & Đặt trải nghiệm',
+                m_nav_aboutus: 'Về chúng tôi (About Us)',
                 hero_title: 'Hộ chiếu số kết nối & khám phá văn hóa bản địa Huế.',
                 hero_desc: 'Quét mã QR tại điểm đến, hoàn thành thử thách văn hóa, tích lũy HuePoint, mở khóa huy hiệu và nhận ưu đãi trực tiếp từ các đối tác bản địa tại Cố đô.',
                 hero_btn_primary: 'Mở Hộ chiếu số của bạn',
                 hero_btn_qr: 'Quét mã QR điểm đến',
+                green_badge: 'Sustainable & Eco Travel',
+                green_title: 'Du Lịch Xanh',
+                green_subtitle: 'Khám phá Cố đô Huế theo cách chậm rãi, tử tế với môi trường và gắn kết sâu sắc cùng cộng đồng bản địa.',
+                green_top_cta: 'Đặt tour du lịch xanh ngay',
+                green_q1_title: 'Du lịch xanh là gì?',
+                green_q1_p1: '<strong>Du lịch xanh (Green Tourism)</strong> là hình thức du lịch dựa vào thiên nhiên và văn hóa bản địa, chú trọng giảm thiểu rác thải nhựa, tiết kiệm năng lượng, bảo tồn đa dạng sinh học và tôn trọng nếp sống của người dân địa phương.',
+                green_pillar_1: 'Giảm phát thải',
+                green_pillar_2: 'Bảo tồn di sản',
+                green_pillar_3: 'Sinh kế bản địa',
+                green_q2_title: 'Huế đang làm gì trong hành trình phát triển du lịch xanh?',
+                green_q2_1: '<strong>Giao thông xanh & Thành phố xe đạp:</strong> Phát triển mạng lưới đường dạo ven sông Hương, tuyến xe đạp công cộng, xích lô và thuyền điện tham quan di sản.',
+                green_q2_2: '<strong>Giảm nhựa dùng một lần:</strong> Nhiều điểm di tích, homestay và quán cà phê tại Huế triển khai trạm tiếp nước (refill), dùng ống hút tre/cỏ bàng và túi vải tái sử dụng.',
+                green_q2_3: '<strong>Du lịch cộng đồng & Sinh thái:</strong> Gắn bảo tồn hệ đầm phá Tam Giang – Cầu Hai, rừng ngập mặn Rú Chá với phục hưng các làng nghề thủ công 300 năm tuổi.',
+                green_tour_badge: 'Green Itinerary • Trạm & Chặng',
+                green_tour_title: 'Chương trình Tour Du Lịch Xanh Trải Nghiệm',
+                green_tour_subtitle: 'Chọn hành trình bên dưới để xem chi tiết từng chặng dừng chân, hoạt động xanh và số HuePoints tích lũy.',
+                gtour_btn_cycle: 'Chặng 1: Đạp xe Di sản & Làng nghề',
+                gtour_btn_lagoon: 'Chặng 2: Sinh thái Đầm phá & Rừng thông',
+                gtour_btn_zero: 'Chặng 3: Sống chậm & Thủ công Xanh',
+                green_cta_tag: 'Đặt trải nghiệm cùng HueLocal',
+                green_cta_title: 'Liên hệ đặt tour du lịch xanh trải nghiệm với chúng tôi',
+                green_cta_desc: 'Bạn muốn thiết kế lịch trình du lịch xanh riêng cho nhóm bạn, gia đình hoặc đoàn sinh viên/khách quốc tế? Hãy gửi yêu cầu để đội ngũ Local Guide HueLocal tư vấn và đồng hành!',
+                green_cta_btn: 'Đặt tour du lịch xanh',
                 passport_badge: 'Digital Passport MVP',
                 passport_title: 'Hộ chiếu Trải nghiệm HueLocal Pass',
                 passport_subtitle: 'Lưu giữ hành trình, dấu mốc văn hóa và đổi ưu đãi từ đối tác địa phương.',
@@ -972,15 +1175,34 @@
                 label_date: 'Ngày mong muốn đi',
                 label_guests: 'Số lượng khách',
                 label_msg: 'Trải nghiệm quan tâm / Mã ưu đãi HueLocal Pass',
-                contact_msg_placeholder: 'Ví dụ: Làm hoa giấy Thanh Tiên, thuê áo dài Cổ Lầu, mã ưu đãi Pass...',
+                contact_msg_placeholder: 'Ví dụ: Tour Du lịch xanh đạp xe làng nghề, làm hoa giấy Thanh Tiên, thuê áo dài Cổ Lầu...',
                 privacy_label: 'Tôi đồng ý để HueLocal sử dụng thông tin liên hệ này nhằm sắp xếp và xác nhận dịch vụ trải nghiệm theo Chính sách bảo vệ dữ liệu cá nhân.',
                 submit_contact_btn: 'Gửi yêu cầu đặt trải nghiệm',
+                aboutus_badge: 'Về chúng tôi • About Us',
+                aboutus_title: 'Câu chuyện & Sứ mệnh của HueLocal',
+                aboutus_subtitle: 'Từ tình yêu mảnh đất Cố đô đến khát vọng số hóa trải nghiệm du lịch bản địa chân thực.',
+                aboutus_name_title: 'Ý nghĩa tên gọi “HueLocal”',
+                aboutus_name_p1: '<strong>“Hue”</strong> đại diện cho Cố đô Huế trầm mặc, giàu chiều sâu di sản, nghệ thuật cung đình và nét thơ bên dòng sông Hương. <strong>“Local”</strong> là nhịp sống đời thường của người Huế — từ đôi tay nghệ nhân làng nghề, quán cà phê góc phố đến những lời chào mộc mạc “chi mô răng rứa”.',
+                aboutus_name_p2: 'Ghép lại thành <strong>HueLocal</strong>, chúng tôi gửi gắm lời mời mỗi du khách không chỉ đi ngang qua Huế như một người ghé thăm, mà thực sự sống chậm, chạm vào văn hóa bản địa với tinh thần: <em>“Come as a traveler. Leave as a friend.”</em>',
+                aboutus_purpose_title: 'Mục đích thành lập HueLocal',
+                aboutus_purpose_1: '<strong>Số hóa hành trình khám phá:</strong> Biến mỗi điểm đến di tích, làng nghề và không gian văn hóa thành một trạm tương tác sinh động qua Hộ chiếu số & QR Quest.',
+                aboutus_purpose_2: '<strong>Kết nối du khách với giá trị bản địa:</strong> Đưa du khách đến gần hơn với nghệ nhân, ẩm thực truyền thống và những góc nhìn chân thật của người trẻ Huế.',
+                aboutus_purpose_3: '<strong>Tạo hệ sinh thái du lịch bền vững:</strong> Hỗ trợ các cơ sở lưu trú, làng nghề thủ công và đối tác địa phương tiếp cận du khách trực tiếp, minh bạch và hiệu quả.',
+                team_badge: 'Đội ngũ sáng lập',
+                team_title: 'Thành viên HueLocal',
+                team_subtitle: 'Những bạn trẻ đam mê công nghệ và khát vọng quảng bá văn hóa Cố đô.',
+                member_desc_1: 'Định hướng chiến lược, điều phối hoạt động chung và dẫn dắt đội ngũ phát triển dự án HueLocal.',
+                member_desc_2: 'Thiết kế giao diện, hình ảnh thương hiệu và định hình phong cách thẩm mỹ mang đậm dấu ấn Cố đô.',
+                member_desc_3: 'Quản lý vận hành, kế hoạch triển khai và kết nối các đối tác dịch vụ trong hệ sinh thái.',
+                member_desc_4: 'Dẫn dắt chiến lược truyền thông, kỹ thuật hệ thống web, lập trình CMS và tích hợp dữ liệu.',
                 footer_desc: 'Explore Hue. Collect Experiences. Live Local. Nền tảng hộ chiếu số kết nối và khám phá văn hóa bản địa Huế.',
                 footer_col_1: 'Tính năng HueLocal Pass',
+                f_link_green: 'Du lịch xanh (Green Tourism)',
                 f_link_1: 'Hộ chiếu số (Digital Passport)',
                 f_link_2: 'QR Quest & Điểm đến',
                 f_link_3: 'Bản đồ trải nghiệm',
                 f_link_4: 'AI Travel Companion',
+                f_link_5: 'Về chúng tôi (About Us)',
                 footer_col_2: 'Pháp lý & Dữ liệu',
                 f_legal_1: 'Tuyên bố Hộ chiếu trải nghiệm',
                 f_legal_2: 'Chính sách bảo vệ dữ liệu cá nhân',
@@ -1009,6 +1231,7 @@
             },
             en: {
                 top_qr_btn: 'Scan QR',
+                nav_green: 'Green Tourism',
                 nav_passport: 'Digital Passport',
                 nav_explore: 'QR Quest & Spots',
                 nav_map: 'Experience Map',
@@ -1016,6 +1239,8 @@
                 nav_stories: 'Stories',
                 nav_partners: 'Partners',
                 nav_contact: 'Book Experience',
+                nav_aboutus: 'About Us',
+                m_nav_green: 'Green Tourism & Eco Routes',
                 m_nav_passport: 'Digital Experience Passport',
                 m_nav_explore: 'QR Quest & Destinations',
                 m_nav_map: 'Local Experience Map',
@@ -1023,10 +1248,34 @@
                 m_nav_stories: 'Local Stories',
                 m_nav_partners: 'Partners & Rewards',
                 m_nav_contact: 'Contact & Book Experience',
+                m_nav_aboutus: 'About Us & Team',
                 hero_title: 'Digital Experience Passport Connecting You with Local Hue Culture.',
                 hero_desc: 'Scan QR codes at local checkpoints, complete cultural quests, earn HuePoints, unlock badges, and redeem partner rewards across the Ancient Capital.',
                 hero_btn_primary: 'Open Your Digital Passport',
                 hero_btn_qr: 'Scan Destination QR',
+                green_badge: 'Sustainable & Eco Travel',
+                green_title: 'Green Tourism',
+                green_subtitle: 'Explore the Ancient Capital of Hue slowly, gently on the environment, and deeply connected with local communities.',
+                green_top_cta: 'Book Green Tour Now',
+                green_q1_title: 'What is Green Tourism?',
+                green_q1_p1: '<strong>Green Tourism</strong> is nature- and culture-based travel focused on minimizing single-use plastics, conserving energy, protecting biodiversity, and respecting local livelihoods.',
+                green_pillar_1: 'Low Emissions',
+                green_pillar_2: 'Heritage Care',
+                green_pillar_3: 'Local Livelihoods',
+                green_q2_title: 'What is Hue Doing on Its Green Tourism Journey?',
+                green_q2_1: '<strong>Green Mobility & Bicycle City:</strong> Expanding riverside pedestrian paths along the Perfume River, public bike-sharing routes, cyclos, and electric heritage boats.',
+                green_q2_2: '<strong>Reducing Single-Use Plastics:</strong> Heritage sites, homestays, and cafes across Hue offer water refill stations, bamboo/sedge straws, and reusable tote bags.',
+                green_q2_3: '<strong>Community & Eco-Tourism:</strong> Linking Tam Giang – Cau Hai Lagoon and Ru Cha Mangrove conservation with the revival of 300-year-old handicraft villages.',
+                green_tour_badge: 'Green Itinerary • Stations & Legs',
+                green_tour_title: 'Experiential Green Tour Programs',
+                green_tour_subtitle: 'Select a route below to inspect each station, eco-activity, and HuePoints earned along the way.',
+                gtour_btn_cycle: 'Leg 1: Heritage & Craft Cycling',
+                gtour_btn_lagoon: 'Leg 2: Lagoon & Pine Forest Eco-Tour',
+                gtour_btn_zero: 'Leg 3: Slow Living & Green Crafts',
+                green_cta_tag: 'Book with HueLocal',
+                green_cta_title: 'Contact Us to Book an Experiential Green Tour',
+                green_cta_desc: 'Want to tailor a private green itinerary for friends, family, students, or international travelers? Send your request so HueLocal’s local guides can accompany you!',
+                green_cta_btn: 'Book Green Tour',
                 passport_badge: 'Digital Passport MVP',
                 passport_title: 'HueLocal Pass Experience Passport',
                 passport_subtitle: 'Collect cultural stamps, track your HuePoints, and unlock local partner rewards.',
@@ -1109,15 +1358,34 @@
                 label_date: 'Preferred Date',
                 label_guests: 'Number of Guests',
                 label_msg: 'Interested Experience / HueLocal Pass Voucher Code',
-                contact_msg_placeholder: 'E.g., Thanh Tien paper flower workshop, Co Lau Ao Dai rental, Pass voucher...',
+                contact_msg_placeholder: 'E.g., Green Tourism cycling craft tour, Thanh Tien paper flower workshop, Co Lau Ao Dai rental...',
                 privacy_label: 'I consent to HueLocal using these contact details to arrange and confirm my experience under the Personal Data Protection Policy.',
                 submit_contact_btn: 'Submit Experience Request',
+                aboutus_badge: 'About Us',
+                aboutus_title: 'The Story & Mission of HueLocal',
+                aboutus_subtitle: 'Born from a love for the Ancient Capital and a vision to digitize authentic local travel experiences.',
+                aboutus_name_title: 'Meaning Behind “HueLocal”',
+                aboutus_name_p1: '<strong>“Hue”</strong> represents the serene Ancient Capital—rich in royal heritage, imperial art, and poetry along the Perfume River. <strong>“Local”</strong> embodies the everyday rhythm of Hue residents—from master artisans in craft villages to neighborhood cafes and warm dialect greetings.',
+                aboutus_name_p2: 'Together, <strong>HueLocal</strong> invites every traveler not merely to pass through Hue as a sightseer, but to slow down and connect deeply with local culture under the spirit: <em>“Come as a traveler. Leave as a friend.”</em>',
+                aboutus_purpose_title: 'Why HueLocal Was Founded',
+                aboutus_purpose_1: '<strong>Digitize Cultural Exploration:</strong> Turn heritage landmarks, craft villages, and cultural spaces into interactive checkpoints via Digital Passports & QR Quests.',
+                aboutus_purpose_2: '<strong>Connect Travelers with Authentic Roots:</strong> Bring visitors closer to local artisans, traditional cuisine, and genuine perspectives from Hue’s youth.',
+                aboutus_purpose_3: '<strong>Build a Sustainable Local Ecosystem:</strong> Empower homestays, craft workshops, and local businesses to reach travelers directly and transparently.',
+                team_badge: 'Founding Team',
+                team_title: 'HueLocal Team Members',
+                team_subtitle: 'Passionate young innovators dedicated to sharing the cultural heritage of Hue.',
+                member_desc_1: 'Leads strategic direction, coordinates overall operations, and guides the development of the HueLocal project.',
+                member_desc_2: 'Designs user interfaces, brand visuals, and crafts an aesthetic identity deeply rooted in Hue heritage.',
+                member_desc_3: 'Manages operations, implementation roadmaps, and connects service partners across the local ecosystem.',
+                member_desc_4: 'Leads media strategy, web engineering, CMS programming, and data integration.',
                 footer_desc: 'Explore Hue. Collect Experiences. Live Local. Digital experience passport connecting travelers with local Hue culture.',
                 footer_col_1: 'HueLocal Pass Features',
+                f_link_green: 'Green Tourism & Eco Routes',
                 f_link_1: 'Digital Experience Passport',
                 f_link_2: 'QR Quest & Destinations',
                 f_link_3: 'Local Experience Map',
                 f_link_4: 'AI Travel Companion',
+                f_link_5: 'About Us & Team',
                 footer_col_2: 'Legal & Privacy',
                 f_legal_1: 'Experience Passport Disclaimer',
                 f_legal_2: 'Personal Data Protection Policy',
@@ -1145,6 +1413,19 @@
                 btn_understood: 'Understood'
             }
         };
+
+        const HTML_I18N_KEYS = new Set([
+            'ai_welcome',
+            'aboutus_name_p1',
+            'aboutus_name_p2',
+            'aboutus_purpose_1',
+            'aboutus_purpose_2',
+            'aboutus_purpose_3',
+            'green_q1_p1',
+            'green_q2_1',
+            'green_q2_2',
+            'green_q2_3'
+        ]);
 
         const spotsData = [
             {
@@ -1346,6 +1627,120 @@
             { id: 'r2', pts: 100, titleVi: 'Tặng 1 cành Hoa giấy Thanh Tiên / Quà lưu niệm', titleEn: 'Free Thanh Tien Paper Lotus / local souvenir', code: 'HUECRAFT100' }
         ];
 
+        const greenToursData = {
+            cycle: {
+                nameVi: 'Chặng 1: Đạp xe Di sản & Làng nghề Xanh',
+                nameEn: 'Leg 1: Heritage & Green Craft Cycling',
+                descVi: 'Hành trình xe đạp không khói bụi dọc bờ sông Hương, kết nối kinh thành cổ kính với các làng nghề thủ công 300 năm tuổi.',
+                descEn: 'Zero-emission cycling journey along the Perfume River connecting imperial heritage with 300-year-old handicraft villages.',
+                metaVi: 'Nửa ngày (07:30 – 11:30) • Xe đạp xanh',
+                metaEn: 'Half Day (07:30 – 11:30) • Eco Bicycle',
+                stops: [
+                    {
+                        spotId: 'dainoi',
+                        time: '07:30',
+                        titleVi: 'Đại Nội Huế & Tuyến đường dạo ven sông',
+                        titleEn: 'Hue Imperial Citadel & Riverside Bike Path',
+                        activityVi: 'Nhận xe đạp & bình nước refill, đạp xe dưới hàng cây xanh quanh Hoàng Thành và check-in QR.',
+                        activityEn: 'Pick up eco-bikes & refill bottles, cycle along shaded citadel avenues, and scan QR.',
+                        points: 30
+                    },
+                    {
+                        spotId: 'hoagiay',
+                        time: '09:00',
+                        titleVi: 'Làng hoa giấy Thanh Tiên',
+                        titleEn: 'Thanh Tien Paper Flower Village',
+                        activityVi: 'Đạp xe qua cầu Đập Đá về làng Thanh Tiên, tự tay làm hoa sen giấy bằng phẩm màu tự nhiên.',
+                        activityEn: 'Cycle across Dap Da bridge to Thanh Tien and craft paper lotuses using natural plant dyes.',
+                        points: 35
+                    },
+                    {
+                        spotId: 'nonla',
+                        time: '10:30',
+                        titleVi: 'Làng Nón Lá Tây Hồ',
+                        titleEn: 'Tay Ho Conical Hat Village',
+                        activityVi: 'Giao lưu cùng nghệ nhân chằm nón bài thơ từ lá cọ và tre tự nhiên, thưởng thức trà thảo mộc bản địa.',
+                        activityEn: 'Meet local artisans weaving poetic conical hats from palm leaves and bamboo, enjoy herbal tea.',
+                        points: 30
+                    }
+                ]
+            },
+            lagoon: {
+                nameVi: 'Chặng 2: Sinh thái Đầm phá & Rừng thông',
+                nameEn: 'Leg 2: Lagoon & Pine Forest Eco-Tour',
+                descVi: 'Khám phá hệ sinh thái rừng thông Thiên An và trải nghiệm sinh kế bền vững cùng ngư dân đầm phá Tam Giang.',
+                descEn: 'Explore Thien An pine forest ecosystems and experience sustainable fishing life with Tam Giang Lagoon locals.',
+                metaVi: 'Chiều hoàng hôn (14:00 – 18:00) • Thuyền chèo tay',
+                metaEn: 'Sunset Tour (14:00 – 18:00) • Rowboat',
+                stops: [
+                    {
+                        spotId: 'vongcanh',
+                        time: '14:00',
+                        titleVi: 'Đồi Vọng Cảnh & Rừng thông Thiên An',
+                        titleEn: 'Vong Canh Hill & Thien An Pine Forest',
+                        activityVi: 'Đi bộ dưới tán thông xanh mát, ngắm khúc uốn sông Hương và tham gia thử thách “Không để lại dấu chân rác”.',
+                        activityEn: 'Walk beneath shaded pine trees overlooking the Perfume River bend with a Leave-No-Trace challenge.',
+                        points: 25
+                    },
+                    {
+                        spotId: 'thuytien',
+                        time: '15:15',
+                        titleVi: 'Hồ Thủy Tiên',
+                        titleEn: 'Thuy Tien Lake',
+                        activityVi: 'Khám phá không gian sinh thái tĩnh lặng giữa rừng thông và quét mã QR nhận huy hiệu Thợ săn Hoàng hôn.',
+                        activityEn: 'Explore the tranquil pine-surrounded lake and scan the checkpoint QR for the Sunset Chaser badge.',
+                        points: 25
+                    },
+                    {
+                        spotId: 'tamgiang',
+                        time: '16:30',
+                        titleVi: 'Đầm phá Tam Giang',
+                        titleEn: 'Tam Giang Lagoon',
+                        activityVi: 'Chèo thuyền trên đầm nước lợ lớn nhất Đông Nam Á, trải nghiệm đổ nò sáo cùng ngư dân và ngắm hoàng hôn.',
+                        activityEn: 'Paddle across Southeast Asia’s largest brackish lagoon, try traditional trap fishing, and watch sunset.',
+                        points: 35
+                    }
+                ]
+            },
+            zero_waste: {
+                nameVi: 'Chặng 3: Sống chậm & Thủ công Xanh',
+                nameEn: 'Leg 3: Slow Living & Green Crafts',
+                descVi: 'Trải nghiệm văn hóa mặc áo dài, thưởng trà không rác thải nhựa và tự tay làm hương trầm thảo mộc xứ Huế.',
+                descEn: 'Experience Ao Dai heritage, zero-waste tea culture, and handmade herbal incense crafting in Hue.',
+                metaVi: 'Linh hoạt (08:30 – 12:00) • Đi bộ / Xe điện',
+                metaEn: 'Flexible (08:30 – 12:00) • Walk / E-Cart',
+                stops: [
+                    {
+                        spotId: 'aodai',
+                        time: '08:30',
+                        titleVi: 'Tiệm Áo Dài Cổ Lầu',
+                        titleEn: 'Co Lau Traditional Ao Dai',
+                        activityVi: 'Trải nghiệm tà áo dài ngũ thân truyền thống chất liệu tự nhiên, dạo bước chụp ảnh xanh quanh phố cổ.',
+                        activityEn: 'Wear traditional natural-fabric five-panel Ao Dai and stroll through historic Hue streets.',
+                        points: 30
+                    },
+                    {
+                        spotId: 'colau',
+                        time: '09:45',
+                        titleVi: 'Cổ Lầu Cafe',
+                        titleEn: 'Co Lau Cafe',
+                        activityVi: 'Thưởng thức trà cung đình và cà phê pha phin trong không gian hoài cổ nói không với ly nhựa dùng một lần.',
+                        activityEn: 'Savor royal herbal tea and phin coffee in a nostalgic zero-single-use-plastic heritage cafe.',
+                        points: 25
+                    },
+                    {
+                        spotId: 'huong',
+                        time: '10:45',
+                        titleVi: 'Làng Hương Thủy Xuân',
+                        titleEn: 'Thuy Xuan Incense Village',
+                        activityVi: 'Tự tay se hương trầm từ bột quế, thảo quả tự nhiên cùng nghệ nhân làng Thủy Xuân và nhận dấu mốc HueLocal.',
+                        activityEn: 'Roll natural cinnamon and cardamom incense sticks with local artisans and stamp your HueLocal Pass.',
+                        points: 25
+                    }
+                ]
+            }
+        };
+
         const routesData = {
             imperial: {
                 nameVi: 'Tuyến Di sản & Sông Hương',
@@ -1390,12 +1785,13 @@
         };
 
         const AI_SYSTEM_PROMPT = `Bạn là Trợ lý AI Đồng hành của HueLocal Pass (Explore Hue. Collect Experiences. Live Local.).
-Hãy trả lời cùng ngôn ngữ với người dùng (Tiếng Việt hoặc Tiếng Anh). Tư vấn tự nhiên, hữu ích, rõ ràng về du lịch, di tích, làng nghề, quán cà phê/không gian trải nghiệm, phương ngữ/văn hóa Huế và cách tích điểm HuePoints trên HueLocal Pass.
+Hãy trả lời cùng ngôn ngữ với người dùng (Tiếng Việt hoặc Tiếng Anh). Tư vấn tự nhiên, hữu ích, rõ ràng về du lịch xanh, di tích, làng nghề, quán cà phê/không gian trải nghiệm, phương ngữ/văn hóa Huế và cách tích điểm HuePoints trên HueLocal Pass.
 Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tình trạng chỗ hiện tại, hãy nhắc ngắn gọn rằng họ nên xác nhận lại trực tiếp tại điểm đến hoặc đối tác.`;
 
         let currentLang = 'vi';
         let currentExploreFilter = 'all';
         let currentRouteKey = 'imperial';
+        let currentGreenTourKey = 'cycle';
         let activeSpot = null;
         let chatHistory = [];
         let isAiSending = false;
@@ -1429,6 +1825,59 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
 
         function goToQrScanner() {
             window.location.href = `qr-scan.html?lang=${currentLang}`;
+        }
+
+        /* ================= GREEN TOUR PROGRAM ================= */
+        function selectGreenTour(tourKey) {
+            currentGreenTourKey = tourKey;
+            const tour = greenToursData[tourKey];
+            if (!tour) return;
+
+            document.querySelectorAll('.gtour-btn').forEach(btn => {
+                btn.className = 'gtour-btn bg-white text-[#0D3322] border border-[#0D3322]/20 px-3.5 py-2 rounded-xl text-xs font-bold transition';
+            });
+            const activeBtn = document.getElementById('btn-gtour-' + tourKey);
+            if (activeBtn) {
+                activeBtn.className = 'gtour-btn bg-[#0D3322] text-cream px-3.5 py-2 rounded-xl text-xs font-bold transition shadow';
+            }
+
+            document.getElementById('gtour-name').innerText = currentLang === 'en' ? tour.nameEn : tour.nameVi;
+            document.getElementById('gtour-desc').innerText = currentLang === 'en' ? tour.descEn : tour.descVi;
+            const metaText = currentLang === 'en' ? tour.metaEn : tour.metaVi;
+            document.getElementById('gtour-meta').innerHTML = `<i class="fa-regular fa-clock mr-1"></i> ${metaText}`;
+
+            const stopsContainer = document.getElementById('gtour-stops');
+            stopsContainer.innerHTML = tour.stops.map((st, idx) => {
+                const sTitle = currentLang === 'en' ? st.titleEn : st.titleVi;
+                const sAct = currentLang === 'en' ? st.activityEn : st.activityVi;
+                const stopLabel = currentLang === 'en' ? `Station ${idx + 1}` : `Trạm ${idx + 1}`;
+                const detailLabel = currentLang === 'en' ? 'View checkpoint →' : 'Xem trạm QR →';
+                return `
+                    <div onclick="openPlaceDetail('${st.spotId}', false)" class="bg-cream/85 hover:bg-cream p-4 rounded-2xl border border-[#0D3322]/15 hover:border-[#0D3322] cursor-pointer transition flex flex-col justify-between gap-2.5">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider bg-[#0D3322] text-[#F3C68F] px-2.5 py-0.5 rounded-full">
+                                    ${stopLabel} • ${st.time}
+                                </span>
+                                <span class="bg-[#0D3322]/10 text-[#0D3322] font-bold px-2 py-0.5 rounded-lg text-[11px]">
+                                    +${st.points} HuePoints
+                                </span>
+                            </div>
+                            <h5 class="font-bold text-[#0D3322] text-sm pt-0.5">${sTitle}</h5>
+                            <p class="text-xs text-black/80 leading-relaxed">${sAct}</p>
+                        </div>
+                        <div class="text-[11px] font-bold text-[#0D3322] underline pt-1">${detailLabel}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function prefillGreenTourBooking() {
+            const tour = greenToursData[currentGreenTourKey];
+            const tourName = tour ? (currentLang === 'en' ? tour.nameEn : tour.nameVi) : 'Tour Du Lịch Xanh HueLocal';
+            document.getElementById('contactMsg').value = currentLang === 'en'
+                ? `Green Tourism Experience Booking: ${tourName}`
+                : `Đặt Tour Du Lịch Xanh Trải Nghiệm: ${tourName}`;
         }
 
         /* ================= AUTO AI COMPANION ================= */
@@ -2428,7 +2877,7 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (dict[key] !== undefined) {
-                    if (key === 'ai_welcome') {
+                    if (HTML_I18N_KEYS.has(key)) {
                         el.innerHTML = dict[key];
                     } else {
                         el.innerText = dict[key];
@@ -2448,6 +2897,7 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
                 statusPill.innerText = lang === 'en' ? 'Auto' : 'Tự động';
             }
 
+            selectGreenTour(currentGreenTourKey);
             renderExploreGrid(currentExploreFilter);
             renderPassport();
             selectRoute(currentRouteKey);
