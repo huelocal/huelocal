@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HueLocal Pass — Select Language / Chọn Ngôn Ngữ</title>
+    <link rel="icon" type="image/jpeg" href="avthuelocal.jpg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F5F0E6; }
+        .font-serif { font-family: 'Merriweather', serif; }
+    </style>
+</head>
+<body class="min-h-screen text-black flex flex-col justify-between relative">
+
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center opacity-100" style="background-image: url('hinhnen.png');"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 bg-[#0D3322] text-[#F5F0E6] py-4 px-6 shadow-md border-b border-[#F3C68F]/30">
+        <div class="container mx-auto max-w-5xl flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2.5 text-xl font-black tracking-wider">
+                <img src="avthuelocal.jpg" alt="HueLocal Pass" class="w-9 h-9 rounded-xl object-cover border border-[#F3C68F]">
+                <span>HUE<span class="text-[#F3C68F]">LOCAL</span> PASS</span>
+            </a>
+            <a href="index.html" class="bg-[#F3C68F] text-[#0D3322] px-4 py-2 rounded-xl text-xs font-extrabold hover:opacity-90 transition inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-arrow-left"></i> <span>Quay lại trang chủ (VI)</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Language Selector -->
+    <main class="relative z-10 container mx-auto max-w-4xl px-4 py-12">
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-[#0D3322]/20 space-y-8">
+            <div class="text-center space-y-2 max-w-2xl mx-auto">
+                <span class="text-xs font-extrabold uppercase tracking-widest bg-[#0D3322] text-[#F3C68F] px-3.5 py-1 rounded-full">
+                    <i class="fa-solid fa-globe mr-1"></i> International Language Portal
+                </span>
+                <h1 class="font-serif text-2xl sm:text-4xl font-bold text-[#0D3322] pt-2">
+                    Chọn ngôn ngữ trải nghiệm HueLocal Pass
+                </h1>
+                <p class="text-xs sm:text-sm text-black/75">
+                    Select your preferred language among the 10 most widely spoken languages to explore HueLocal Pass.
+                </p>
+            </div>
+
+            <!-- Grid 10 ngôn ngữ thông dụng nhất -->
+            <div id="lang-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4"></div>
+
+            <!-- Thanh Google Translate Widget dự phòng để dịch toàn bộ index.html sang đúng ngôn ngữ đã chọn -->
+            <div class="bg-[#0D3322] text-[#F5F0E6] rounded-2xl p-5 border border-[#F3C68F]/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="space-y-1 text-center sm:text-left">
+                    <div class="text-xs font-extrabold text-[#F3C68F] uppercase tracking-wider">
+                        <i class="fa-solid fa-language mr-1"></i> Tự động đồng bộ ngôn ngữ sang Trang chủ
+                    </div>
+                    <p class="text-xs text-[#F5F0E6]/85">
+                        Khi bấm vào một ngôn ngữ bất kỳ ở trên, hệ thống sẽ thiết lập ngôn ngữ đó và chuyển bạn về <strong>index.html</strong>.
+                    </p>
+                </div>
+                <div id="google_translate_element" class="shrink-0"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-[#0D3322] text-[#F5F0E6]/80 text-center text-xs py-5 px-4 border-t border-white/10">
+        &copy; 2026 HueLocal Pass — Explore Hue. Collect Experiences. Live Local.
+    </footer>
+
+    <script>
+        const TOP_10_LANGUAGES = [
+            {
+                code: 'vi',
+                flag: '🇻🇳',
+                nativeName: 'Tiếng Việt',
+                englishName: 'Vietnamese (Mặc định)',
+                badge: 'Bản gốc',
+                greeting: 'Khám phá Huế. Tích lũy trải nghiệm. Sống như người bản địa.'
+            },
+            {
+                code: 'en',
+                flag: '🇬🇧',
+                nativeName: 'English',
+                englishName: 'Tiếng Anh',
+                badge: 'Bắt buộc',
+                greeting: 'Explore Hue. Collect Experiences. Live Local.'
+            },
+            {
+                code: 'fr',
+                flag: '🇫🇷',
+                nativeName: 'Français',
+                englishName: 'Tiếng Pháp',
+                badge: 'Bắt buộc',
+                greeting: 'Explorez Hué. Collectionnez des expériences. Vivez local.'
+            },
+            {
+                code: 'zh-CN',
+                flag: '🇨🇳',
+                nativeName: '中文 (简体)',
+                englishName: 'Tiếng Trung',
+                badge: 'Bắt buộc',
+                greeting: '探索顺化，收集体验，融入当地生活。'
+            },
+            {
+                code: 'de',
+                flag: '🇩🇪',
+                nativeName: 'Deutsch',
+                englishName: 'Tiếng Đức',
+                badge: 'Bắt buộc',
+                greeting: 'Entdecke Huế. Sammle Erlebnisse. Lebe lokal.'
+            },
+            {
+                code: 'ja',
+                flag: '🇯🇵',
+                nativeName: '日本語',
+                englishName: 'Tiếng Nhật',
+                badge: 'Phổ biến',
+                greeting: 'フエを旅し、体験を集め、地元の暮らしを味わおう。'
+            },
+            {
+                code: 'ko',
+                flag: '🇰🇷',
+                nativeName: '한국어',
+                englishName: 'Tiếng Hàn',
+                badge: 'Phổ biến',
+                greeting: '후에를 탐험하고, 경험을 모으며, 현지인처럼 살아보세요.'
+            },
+            {
+                code: 'es',
+                flag: '🇪🇸',
+                nativeName: 'Español',
+                englishName: 'Tiếng Tây Ban Nha',
+                badge: 'Phổ biến',
+                greeting: 'Explora Huế. Colecciona experiencias. Vive como un local.'
+            },
+            {
+                code: 'pt',
+                flag: '🇵🇹',
+                nativeName: 'Português',
+                englishName: 'Tiếng Bồ Đào Nha',
+                badge: 'Phổ biến',
+                greeting: 'Explore Huế. Colecione experiências. Viva como um local.'
+            },
+            {
+                code: 'ru',
+                flag: '🇷🇺',
+                nativeName: 'Русский',
+                englishName: 'Tiếng Nga',
+                badge: 'Phổ biến',
+                greeting: 'Исследуйте Хюэ. Собирайте впечатления. Живите как местные.'
+            }
+        ];
+
+        function selectLanguageAndReturn(langCode) {
+            localStorage.setItem('huelocal_selected_lang', langCode);
+
+            if (langCode === 'vi') {
+                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Đặt cookie chuyển ngữ chuẩn để index.html hiển thị đúng ngôn ngữ đã chọn mà không đổi đường dẫn file
+            document.cookie = `googtrans=/vi/${langCode}; path=/`;
+            window.location.href = `index.html?lang=${encodeURIComponent(langCode)}`;
+        }
+
+        function renderLanguageCards() {
+            const grid = document.getElementById('lang-grid');
+            const currentSaved = localStorage.getItem('huelocal_selected_lang') || 'vi';
+
+            grid.innerHTML = TOP_10_LANGUAGES.map(lang => {
+                const isSelected = currentSaved === lang.code;
+                return `
+                    <button type="button" onclick="selectLanguageAndReturn('${lang.code}')"
+                        class="text-left p-5 rounded-2xl border-2 ${isSelected ? 'border-[#0D3322] bg-[#F5F0E6]' : 'border-[#0D3322]/15 bg-white hover:border-[#0D3322] hover:bg-[#F5F0E6]/60'} transition shadow-sm flex items-start justify-between gap-4 group">
+                        <div class="flex items-start gap-3.5">
+                            <span class="text-3xl leading-none mt-0.5">${lang.flag}</span>
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-extrabold text-base text-[#0D3322] group-hover:underline">${lang.nativeName}</span>
+                                    <span class="text-[11px] font-semibold text-black/60">(${lang.englishName})</span>
+                                </div>
+                                <p class="text-xs text-black/75 leading-relaxed">${lang.greeting}</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shrink-0 ${lang.code === 'vi' ? 'bg-[#0D3322] text-[#F3C68F]' : 'bg-[#0D3322]/10 text-[#0D3322]'}">
+                            ${lang.badge}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        window.addEventListener('DOMContentLoaded', renderLanguageCards);
+    </script>
+</body>
+</html>
