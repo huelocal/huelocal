@@ -77,6 +77,32 @@
     background-repeat: no-repeat, no-repeat !important;
   }
 }
+        /* Hiệu ứng nổi lên khi đưa chuột vào các mục trên thanh menu */
+header nav a,
+header nav button,
+.nav-link,
+.menu-item {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.22s ease,
+              color 0.22s ease,
+              box-shadow 0.22s ease;
+}
+
+header nav a:hover,
+header nav button:hover,
+.nav-link:hover,
+.menu-item:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 18px rgba(13, 51, 34, 0.16);
+}
+
+header nav a:active,
+header nav button:active,
+.nav-link:active,
+.menu-item:active {
+  transform: translateY(-1px) scale(0.99);
+}
+</style>
     </style>
 </head>
 <body class="bg-cream text-black font-sans antialiased selection:bg-terracotta selection:text-white relative">
