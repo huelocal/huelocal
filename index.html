@@ -102,8 +102,24 @@ header nav button:active,
 .menu-item:active {
   transform: translateY(-1px) scale(0.99);
 }
+        /* Dải viền xanh chuối bao quanh mục nổi bật */
+.lime-highlight-box {
+  border: 1.5px solid #A3E635; /* Màu xanh chuối (lime) */
+  background: rgba(163, 230, 53, 0.12); /* Nền xanh chuối mờ nhẹ */
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-left: -12px;
+  margin-right: -12px;
+  box-shadow: 0 0 12px rgba(163, 230, 53, 0.25);
+  transition: all 0.25s ease;
+}
+
+.lime-highlight-box:hover {
+  background: rgba(163, 230, 53, 0.18);
+  box-shadow: 0 0 16px rgba(163, 230, 53, 0.4);
+}
 </style>
-    </style>
+
 </head>
 <body class="bg-cream text-black font-sans antialiased selection:bg-terracotta selection:text-white relative">
 
@@ -898,10 +914,14 @@ header nav button:active,
                                 <i class="fa-solid fa-circle-check text-[#F3C68F] mt-1 shrink-0"></i>
                                 <span data-i18n="aboutPurpose2">Kết nối du khách với giá trị bản địa: Đưa du khách đến gần hơn với nghệ nhân, ẩm thực truyền thống và những góc nhìn chân thật của người trẻ Huế.</span>
                             </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-[#F3C68F] mt-1 shrink-0"></i>
-                                <span data-i18n="aboutPurpose3">Tạo hệ sinh thái du lịch bền vững: Hỗ trợ các cơ sở lưu trú, làng nghề thủ công và đối tác địa phương tiếp cận du khách trực tiếp, minh bạch và hiệu quả.</span>
-                            </li>
+                            <li class="lime-highlight-box flex items-start gap-3">
+    <span class="w-5 h-5 rounded-full bg-[#F3C68F] text-[#0D3322] flex items-center justify-center text-xs shrink-0 mt-0.5">
+        <i class="fa-solid fa-check"></i>
+    </span>
+    <span class="text-sm text-cream/95 leading-relaxed">
+        <strong class="text-white">Tạo hệ sinh thái du lịch bền vững:</strong> Hỗ trợ các cơ sở lưu trú, làng nghề thủ công và đối tác địa phương tiếp cận du khách trực tiếp, minh bạch và hiệu quả.
+    </span>
+</li>
                         </ul>
                     </div>
                 </div>
