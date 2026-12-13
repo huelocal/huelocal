@@ -1,330 +1,481 @@
-/* ==========================================================================
- * HueLocal Pass - Standalone Entitlements & CMS Plan Switcher
- * - Đọc: data-min-plan="free|plus|premium", data-min-cycle="monthly|yearly",
- *        data-lock-mode="blur|hide" (mặc định: "blur")
- * - Tự render 3 nút bấm Free / Plus / Premium vào #cms-entitlement-bar
- *   (hoặc tự chèn đầu #adminDashboardModal nếu không có #cms-entitlement-bar)
- * - Bấm nút nào -> cấp/chuyển quyền theo gói đó và áp dụng ngay lập tức.
- * ========================================================================== */
-(function (global) {
-    'use strict';
+/**
+ * HUELOCAL PASS - HỆ THỐNG PHÂN QUYỀN GÓI (FREE / PLUS / PREMIUM)
+ * Tương thích hoàn toàn với index.html hiện tại, không ghi đè mất dữ liệu cũ.
+ */
+(function () {
+    const FREE_DAILY_AI_LIMIT = 5;
+    // Các điểm cơ bản dành cho gói Free (các điểm còn lại mở ở Plus/Premium)
+    const FREE_ALLOWED_SPOTS = ['dainoi', 'nonla', 'huong', 'thienmu', 'colau', 'vongcanh'];
 
-    const PLANS = ['free', 'plus', 'premium'];
-    const PLAN_RANK = { free: 0, plus: 1, premium: 2 };
-    const CYCLE_RANK = { monthly: 0, yearly: 1 };
+    // Bộ nhiệm vụ đặc biệt chỉ dành riêng cho gói Premium
+    const PREMIUM_SPECIAL_MISSIONS = [
+        {
+            id: 'food_explorer',
+            icon: '🍜',
+            title: 'Food Explorer',
+            desc: 'Hành trình khám phá tinh hoa ẩm thực cung đình & dân gian Huế (Bún bò, Cơm hến, Chè hẻm).',
+            bonusPts: 40,
+            spots: ['colau', 'dainoi']
+        },
+        {
+            id: 'traditional_craft',
+            icon: '🪷',
+            title: 'Traditional Craft',
+            desc: 'Chạm tay vào di sản thủ công 300 năm: Hoa giấy Thanh Tiên, Nón bài thơ Tây Hồ & Hương Thủy Xuân.',
+            bonusPts: 50,
+            spots: ['hoagiay', 'nonla', 'huong']
+        },
+        {
+            id: 'cultural_journey',
+            icon: '🏯',
+            title: 'Cultural Journey',
+            desc: 'Giải mã kiến trúc triều Nguyễn qua Đại Nội, Lăng Khải Định, Lăng Minh Mạng & Cung An Định.',
+            bonusPts: 50,
+            spots: ['dainoi', 'khaidinh', 'minhmang', 'andinh']
+        },
+        {
+            id: 'hidden_hue',
+            icon: '🌅',
+            title: 'Hidden Hue',
+            desc: 'Săn hoàng hôn tại những tọa độ tĩnh lặng nhất: Phá Tam Giang, Đồi Vọng Cảnh & Hồ Thủy Tiên.',
+            bonusPts: 45,
+            spots: ['tamgiang', 'vongcanh', 'thuytien']
+        }
+    ];
 
     function getCurrentPlan() {
         try {
-            if (global.db && global.db.passport && global.db.passport.plan) {
-                const p = String(global.db.passport.plan).toLowerCase();
-                if (PLAN_RANK[p] !== undefined) return p;
-            }
-            const raw = global.localStorage.getItem('huelocal_passport');
-            if (raw) {
-                const parsed = JSON.parse(raw);
-                const p = parsed && parsed.plan ? String(parsed.plan).toLowerCase() : '';
-                if (PLAN_RANK[p] !== undefined) return p;
-            }
-        } catch (_) {}
-        return 'free';
+            const p = JSON.parse(localStorage.getItem('huelocal_passport') || '{}');
+            return p.plan || 'free';
+        } catch (_) {
+            return 'free';
+        }
     }
 
-    function setCurrentPlan(planId) {
-        const valid = PLAN_RANK[planId] !== undefined ? planId : 'free';
+    function getTodayKey() {
+        const d = new Date();
+        return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    }
+
+    function getAiUsageToday() {
         try {
-            if (global.db && global.db.passport) {
-                global.db.passport.plan = valid;
-                if (typeof global.saveDB === 'function') global.saveDB();
-            }
-            const raw = global.localStorage.getItem('huelocal_passport');
-            const parsed = raw ? JSON.parse(raw) : {};
-            parsed.plan = valid;
-            global.localStorage.setItem('huelocal_passport', JSON.stringify(parsed));
-        } catch (_) {}
-
-        if (typeof global.renderPlans === 'function') {
-            global.renderPlans();
-        }
-        applyEntitlements();
-        renderCmsBar();
-
-        if (typeof global.showNotice === 'function') {
-            global.showNotice('Đã cấp quyền gói ' + valid.toUpperCase() + '.');
+            const raw = JSON.parse(localStorage.getItem('huelocal_ai_usage') || '{}');
+            if (raw.date !== getTodayKey()) return 0;
+            return Number(raw.count || 0);
+        } catch (_) {
+            return 0;
         }
     }
 
-    function getCurrentCycle() {
-        if (global.__HUELOCAL_BILLING_CYCLE__ && CYCLE_RANK[global.__HUELOCAL_BILLING_CYCLE__] !== undefined) {
-            return global.__HUELOCAL_BILLING_CYCLE__;
-        }
-        const by = document.getElementById('bill-yearly');
-        if (by && (by.className.includes('text-[#F3C68F]') || by.getAttribute('aria-pressed') === 'true')) {
-            return 'yearly';
-        }
-        return 'monthly';
+    function incrementAiUsage() {
+        const count = getAiUsageToday() + 1;
+        localStorage.setItem('huelocal_ai_usage', JSON.stringify({
+            date: getTodayKey(),
+            count
+        }));
+        updateAiQuotaBadge();
     }
 
-    function isUnlocked(minPlan, minCycle, currentPlan, currentCycle) {
-        const reqPlan = PLAN_RANK[(minPlan || 'free').toLowerCase()] ?? 0;
-        const curPlan = PLAN_RANK[(currentPlan || 'free').toLowerCase()] ?? 0;
-        if (curPlan < reqPlan) return false;
-
-        if (minCycle && CYCLE_RANK[minCycle.toLowerCase()] !== undefined) {
-            const reqCycle = CYCLE_RANK[minCycle.toLowerCase()];
-            const curCycle = CYCLE_RANK[(currentCycle || 'monthly').toLowerCase()] ?? 0;
-            if (curCycle < reqCycle) return false;
+    function scrollToPlans(requiredPlanLabel) {
+        if (typeof showNotice === 'function') {
+            showNotice(`Tính năng này yêu cầu gói ${requiredPlanLabel}. Mời bạn nâng cấp gói HueLocal Pass bên dưới!`);
         }
-        return true;
+        const plansEl = document.getElementById('plans');
+        if (plansEl) plansEl.scrollIntoView({ behavior: 'smooth' });
     }
 
-    function ensureStyle() {
-        if (document.getElementById('hl-entitlement-style')) return;
-        const style = document.createElement('style');
-        style.id = 'hl-entitlement-style';
-        style.textContent = `
-            .hl-ent-hide { display: none !important; }
-            .hl-ent-blur {
-                filter: blur(5px);
-                opacity: 0.45;
-                pointer-events: none;
-                user-select: none;
-                transition: filter .2s ease, opacity .2s ease;
-            }
-            .hl-ent-gate-badge {
-                position: relative;
-                z-index: 10;
-                margin-bottom: 10px;
-                background: #0D3322;
-                color: #F5F0E6;
-                border: 1.5px solid #F3C68F;
-                border-radius: 14px;
-                padding: 10px 14px;
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                justify-content: space-between;
-                gap: 10px;
-                font-size: 12px;
-                box-shadow: 0 10px 24px rgba(13, 51, 34, 0.22);
-            }
-            .hl-ent-gate-badge strong { color: #F3C68F; }
-            .hl-ent-gate-btn {
-                background: #F3C68F;
-                color: #0D3322;
-                font-weight: 800;
-                font-size: 11px;
-                padding: 6px 12px;
-                border-radius: 9px;
-                text-decoration: none;
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
-            }
-            .hl-cms-ent-box {
-                background: #ffffff;
-                border: 1px solid rgba(13, 51, 34, 0.15);
-                border-radius: 24px;
-                padding: 20px 24px;
-                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                justify-content: space-between;
-                gap: 12px;
-            }
-            .hl-cms-ent-title {
-                font-weight: 700;
-                color: #0D3322;
-                font-size: 15px;
-            }
-            .hl-cms-ent-sub {
-                font-size: 12px;
-                color: rgba(0, 0, 0, 0.65);
-                margin-top: 2px;
-            }
-            .hl-cms-ent-btns {
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                flex-wrap: wrap;
-            }
-            .hl-cms-plan-btn {
-                padding: 8px 16px;
-                border-radius: 12px;
-                font-size: 12px;
-                font-weight: 800;
-                cursor: pointer;
-                border: 1px solid rgba(13, 51, 34, 0.25);
-                background: #F5F0E6;
-                color: #0D3322;
-                transition: all .18s ease;
-            }
-            .hl-cms-plan-btn:hover {
-                background: rgba(13, 51, 34, 0.1);
-            }
-            .hl-cms-plan-btn.is-active {
-                background: #0D3322;
-                color: #F3C68F;
-                border-color: #0D3322;
-                box-shadow: 0 6px 14px rgba(13, 51, 34, 0.22);
-            }
-        `;
-        document.head.appendChild(style);
-    }
+    /* ================= 1. PHÂN QUYỀN AI ĐỒNG HÀNH ================= */
+    function updateAiQuotaBadge() {
+        const plan = getCurrentPlan();
+        const pill = document.getElementById('ai-status-pill');
+        if (!pill) return;
 
-    function buildBadgeText(minPlan, minCycle) {
-        const planLabel = (minPlan || 'plus').toUpperCase();
-        const cycleLabel = minCycle === 'yearly' ? ' • Hàng năm (Yearly)' : '';
-        return 'Yêu cầu gói ' + planLabel + cycleLabel + ' để mở khóa';
-    }
-
-    function applyToElement(el, minPlan, minCycle, lockMode, unlocked) {
-        const mode = (lockMode || 'blur').toLowerCase();
-        const prev = el.previousElementSibling;
-        const existingBadge = prev && prev.classList && prev.classList.contains('hl-ent-gate-badge') ? prev : null;
-
-        if (unlocked) {
-            el.classList.remove('hl-ent-hide', 'hl-ent-blur');
-            if (existingBadge) existingBadge.remove();
-            return;
-        }
-
-        if (mode === 'hide') {
-            el.classList.remove('hl-ent-blur');
-            el.classList.add('hl-ent-hide');
-            if (existingBadge) existingBadge.remove();
-            return;
-        }
-
-        el.classList.remove('hl-ent-hide');
-        el.classList.add('hl-ent-blur');
-
-        if (!existingBadge && el.parentNode) {
-            const badge = document.createElement('div');
-            badge.className = 'hl-ent-gate-badge';
-            badge.innerHTML =
-                '<span><i class="fa-solid fa-lock" style="color:#F3C68F;margin-right:6px;"></i><strong>' +
-                buildBadgeText(minPlan, minCycle) +
-                '</strong></span>' +
-                '<a href="#plans" class="hl-ent-gate-btn"><i class="fa-solid fa-crown"></i> Nâng cấp gói</a>';
-            el.parentNode.insertBefore(badge, el);
-        } else if (existingBadge) {
-            existingBadge.querySelector('strong').textContent = buildBadgeText(minPlan, minCycle);
+        if (plan === 'free') {
+            const used = getAiUsageToday();
+            const left = Math.max(0, FREE_DAILY_AI_LIMIT - used);
+            pill.textContent = `Free: còn ${left}/${FREE_DAILY_AI_LIMIT} lượt hôm nay`;
+        } else if (plan === 'plus') {
+            pill.textContent = 'Plus • Không giới hạn AI';
+        } else {
+            pill.textContent = 'Premium • AI Lịch trình chuyên sâu';
         }
     }
 
-    function applyEntitlements() {
-        ensureStyle();
-        const curPlan = getCurrentPlan();
-        const curCycle = getCurrentCycle();
-        const nodes = document.querySelectorAll('[data-min-plan], [data-min-cycle]');
+    function injectPremiumAiPlannerBar() {
+        const aiSection = document.querySelector('#ai-companion .max-w-5xl > div');
+        if (!aiSection || document.getElementById('premium-ai-planner-box')) return;
 
-        nodes.forEach((el) => {
-            const minPlan = el.getAttribute('data-min-plan') || 'free';
-            const minCycle = el.getAttribute('data-min-cycle') || '';
-            const lockMode = el.getAttribute('data-lock-mode') || 'blur';
-            const ok = isUnlocked(minPlan, minCycle, curPlan, curCycle);
-            applyToElement(el, minPlan, minCycle, lockMode, ok);
-        });
+        const box = document.createElement('div');
+        box.id = 'premium-ai-planner-box';
+        box.className = 'bg-white/10 border border-[#F3C68F]/40 rounded-2xl p-4 space-y-3';
+        aiSection.insertBefore(box, document.getElementById('ai-chat-messages'));
+        renderPremiumAiPlannerBar();
     }
 
-    function ensureCmsContainer() {
-        let mount = document.getElementById('cms-entitlement-bar');
-        if (mount) return mount;
+    function renderPremiumAiPlannerBar() {
+        const box = document.getElementById('premium-ai-planner-box');
+        if (!box) return;
+        const plan = getCurrentPlan();
 
-        const adminModal = document.getElementById('adminDashboardModal');
-        if (!adminModal) return null;
-        const body = adminModal.querySelector('.overflow-y-auto');
-        if (!body) return null;
-
-        mount = document.createElement('div');
-        mount.id = 'cms-entitlement-bar';
-        body.appendChild(mount);
-        return mount;
-    }
-
-    function renderCmsBar() {
-        ensureStyle();
-        const mount = ensureCmsContainer();
-        if (!mount) return;
-
-        const curPlan = getCurrentPlan();
-        const curCycle = getCurrentCycle();
-
-        mount.innerHTML =
-            '<div class="hl-cms-ent-box">' +
-                '<div>' +
-                    '<div class="hl-cms-ent-title">3. Cấp quyền theo gói (CMS)</div>' +
-                    '<div class="hl-cms-ent-sub">Gói hiện tại: <strong>' + curPlan.toUpperCase() + '</strong> • Chu kỳ: <strong>' + curCycle + '</strong></div>' +
-                '</div>' +
-                '<div class="hl-cms-ent-btns">' +
-                    PLANS.map((p) => {
-                        const activeClass = p === curPlan ? ' is-active' : '';
-                        const label = p.charAt(0).toUpperCase() + p.slice(1);
-                        return '<button type="button" data-grant-plan="' + p + '" class="hl-cms-plan-btn' + activeClass + '">' + label + '</button>';
-                    }).join('') +
-                '</div>' +
-            '</div>';
-
-        mount.querySelectorAll('[data-grant-plan]').forEach((btn) => {
-            btn.onclick = function () {
-                setCurrentPlan(this.getAttribute('data-grant-plan'));
-            };
-        });
-    }
-
-    function hookPlanActions() {
-        if (typeof global.setBilling === 'function' && !global.setBilling.__hlWrapped) {
-            const origSetBilling = global.setBilling;
-            const wrappedBilling = function (b) {
-                global.__HUELOCAL_BILLING_CYCLE__ = b === 'yearly' ? 'yearly' : 'monthly';
-                const res = origSetBilling.apply(this, arguments);
-                applyEntitlements();
-                renderCmsBar();
-                return res;
-            };
-            wrappedBilling.__hlWrapped = true;
-            global.setBilling = wrappedBilling;
-        }
-
-        if (typeof global.choosePlan === 'function' && !global.choosePlan.__hlWrapped) {
-            const origChoosePlan = global.choosePlan;
-            const wrappedChoose = function (id) {
-                const res = origChoosePlan.apply(this, arguments);
-                applyEntitlements();
-                renderCmsBar();
-                return res;
-            };
-            wrappedChoose.__hlWrapped = true;
-            global.choosePlan = wrappedChoose;
+        if (plan === 'premium') {
+            box.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-[#F3C68F] flex items-center gap-1.5">
+                        <i class="fa-solid fa-crown"></i> ĐẶC QUYỀN PREMIUM: Lập lịch trình AI chuyên sâu theo ngân sách & sở thích
+                    </span>
+                    <span class="text-[11px] bg-[#F3C68F] text-[#0D3322] font-bold px-2.5 py-0.5 rounded-full">Đã kích hoạt</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                    <select id="prem-days" class="bg-cream text-black rounded-xl px-3 py-2 text-xs font-semibold">
+                        <option value="1 ngày">1 ngày tại Huế</option>
+                        <option value="2 ngày 1 đêm" selected>2 ngày 1 đêm</option>
+                        <option value="3 ngày 2 đêm">3 ngày 2 đêm</option>
+                    </select>
+                    <select id="prem-budget" class="bg-cream text-black rounded-xl px-3 py-2 text-xs font-semibold">
+                        <option value="Tiết kiệm (dưới 1 triệu)">Ngân sách: Tiết kiệm</option>
+                        <option value="Tiêu chuẩn (1.5 - 3 triệu)" selected>Ngân sách: Tiêu chuẩn</option>
+                        <option value="Nghỉ dưỡng cao cấp (trên 4 triệu)">Ngân sách: Cao cấp</option>
+                    </select>
+                    <select id="prem-style" class="bg-cream text-black rounded-xl px-3 py-2 text-xs font-semibold">
+                        <option value="Di sản & Làng nghề thủ công">Sở thích: Di sản & Làng nghề</option>
+                        <option value="Ẩm thực bản địa & Cà phê chill">Sở thích: Ẩm thực & Cà phê</option>
+                        <option value="Du lịch xanh & Chụp ảnh nghệ thuật">Sở thích: Du lịch xanh & Ảnh</option>
+                    </select>
+                    <button type="button" onclick="window.HL_runPremiumPlanner()" class="bg-[#F3C68F] text-[#0D3322] font-extrabold text-xs px-3 py-2 rounded-xl hover:opacity-95 transition">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Tạo lịch trình sâu
+                    </button>
+                </div>
+            `;
+        } else {
+            box.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <div class="text-cream/90">
+                        <i class="fa-solid fa-lock text-[#F3C68F] mr-1.5"></i>
+                        <strong>Lịch trình AI chuyên sâu theo ngân sách & sở thích</strong> chỉ mở cho gói <strong>Premium</strong>.
+                    </div>
+                    <button type="button" onclick="window.HL_scrollToPlans('Premium')" class="bg-[#F3C68F] text-[#0D3322] font-extrabold px-3 py-1.5 rounded-lg text-[11px] shrink-0">
+                        Mở khóa Premium →
+                    </button>
+                </div>
+            `;
         }
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
-        hookPlanActions();
-        renderCmsBar();
-        applyEntitlements();
-    });
-
-    window.addEventListener('load', function () {
-        hookPlanActions();
-        renderCmsBar();
-        applyEntitlements();
-    });
-
-    window.addEventListener('storage', function (e) {
-        if (e.key === 'huelocal_passport') {
-            applyEntitlements();
-            renderCmsBar();
+    window.HL_runPremiumPlanner = function () {
+        if (getCurrentPlan() !== 'premium') return scrollToPlans('Premium');
+        const days = document.getElementById('prem-days')?.value || '2 ngày 1 đêm';
+        const budget = document.getElementById('prem-budget')?.value || 'Tiêu chuẩn';
+        const style = document.getElementById('prem-style')?.value || 'Di sản & Làng nghề';
+        const input = document.getElementById('ai-chat-input');
+        const form = document.getElementById('ai-chat-form');
+        if (input && form) {
+            input.value = `[LỊCH TRÌNH CHUYÊN SÂU PREMIUM] Hãy thiết kế lịch trình du lịch Huế chi tiết ${days}, mức ngân sách ${budget}, tập trung vào chủ đề "${style}". Kèm phân bổ chi phí ước tính từng buổi, điểm quét QR tích HuePoints, gợi ý quán ăn bản địa chuẩn vị và mẹo di chuyển xanh.`;
+            form.requestSubmit();
         }
-    });
-
-    global.HueLocalEntitlements = {
-        apply: applyEntitlements,
-        renderCmsBar,
-        getCurrentPlan,
-        setCurrentPlan,
-        getCurrentCycle,
-        isUnlocked
     };
-})(window);
+
+    /* ================= 2. BỘ NHIỆM VỤ ĐẶC BIỆT (CHỈ PREMIUM) ================= */
+    function renderPremiumMissionsSection() {
+        const exploreContainer = document.querySelector('#explore .container');
+        if (!exploreContainer) return;
+
+        let wrapper = document.getElementById('premium-special-missions-wrap');
+        if (!wrapper) {
+            wrapper = document.createElement('div');
+            wrapper.id = 'premium-special-missions-wrap';
+            wrapper.className = 'mt-12 pt-8 border-t border-white/15 space-y-4';
+            exploreContainer.appendChild(wrapper);
+        }
+
+        const plan = getCurrentPlan();
+        const isPremium = plan === 'premium';
+        const completedSpots = (typeof db !== 'undefined' && db.passport && Array.isArray(db.passport.completedSpots))
+            ? db.passport.completedSpots : [];
+
+        wrapper.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest bg-[#F3C68F] text-[#0D3322] px-3 py-1 rounded-full">
+                        <i class="fa-solid fa-crown mr-1"></i> Exclusive Quest Track • Premium
+                    </span>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mt-2">
+                        Bộ nhiệm vụ đặc biệt (Food Explorer • Traditional Craft • Cultural Journey • Hidden Hue)
+                    </h3>
+                </div>
+                ${!isPremium ? `<button type="button" onclick="window.HL_scrollToPlans('Premium')" class="bg-[#F3C68F] text-[#0D3322] px-4 py-2 rounded-xl text-xs font-extrabold shrink-0">Nâng cấp Premium để mở khóa</button>` : ''}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${PREMIUM_SPECIAL_MISSIONS.map(m => {
+                    const doneCount = m.spots.filter(id => completedSpots.includes(id)).length;
+                    const finished = doneCount >= m.spots.length;
+                    return `
+                        <div class="rounded-2xl p-4 border ${isPremium ? 'bg-white/10 border-[#F3C68F]/50' : 'bg-black/30 border-white/10 opacity-75'} flex flex-col justify-between gap-3">
+                            <div class="space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-2xl">${m.icon}</span>
+                                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${isPremium ? 'bg-[#F3C68F] text-[#0D3322]' : 'bg-white/15 text-cream'}">
+                                        ${isPremium ? `+${m.bonusPts} pts thưởng` : '🔒 Premium'}
+                                    </span>
+                                </div>
+                                <h4 class="font-bold text-white text-sm">${m.title}</h4>
+                                <p class="text-[11px] text-cream/80 leading-relaxed">${m.desc}</p>
+                            </div>
+                            <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px]">
+                                <span class="text-[#F3C68F] font-bold">Tiến độ: ${doneCount}/${m.spots.length} trạm</span>
+                                ${isPremium
+                                    ? `<span class="font-bold ${finished ? 'text-emerald-400' : 'text-white'}">${finished ? 'Hoàn thành ✓' : 'Đang mở'}</span>`
+                                    : `<button type="button" onclick="window.HL_scrollToPlans('Premium')" class="underline text-[#F3C68F] font-bold">Mở khóa</button>`
+                                }
+                            </div>
+                        </div>
+                    `;
+                }).join('')}
+            </div>
+        `;
+    }
+
+    /* ================= 3. KHÓA / MỞ ĐIỂM QR QUEST THEO GÓI ================= */
+    function applyExploreEntitlements() {
+        const plan = getCurrentPlan();
+        const isFree = plan === 'free';
+        if (typeof spotsData === 'undefined') return;
+
+        const cards = document.querySelectorAll('#explore-grid .explore-card');
+        let idx = 0;
+        spotsData.forEach(spot => {
+            if (typeof currentExploreFilter !== 'undefined' && currentExploreFilter !== 'all' && spot.category !== currentExploreFilter) {
+                return;
+            }
+            const card = cards[idx++];
+            if (!card) return;
+
+            const lockedForFree = isFree && !FREE_ALLOWED_SPOTS.includes(spot.id);
+            if (lockedForFree) {
+                card.classList.add('opacity-75');
+                const imgBox = card.querySelector('div > div');
+                if (imgBox && !imgBox.querySelector('.hl-lock-pill')) {
+                    imgBox.insertAdjacentHTML('beforeend', `
+                        <span class="hl-lock-pill absolute inset-0 bg-black/55 flex items-center justify-center text-center p-3">
+                            <span class="bg-[#F3C68F] text-[#0D3322] text-[11px] font-extrabold px-3 py-1.5 rounded-full shadow">
+                                <i class="fa-solid fa-lock mr-1"></i> Gói Plus / Premium
+                            </span>
+                        </span>
+                    `);
+                }
+                card.onclick = (ev) => {
+                    ev.stopPropagation();
+                    scrollToPlans('Plus');
+                };
+            }
+        });
+    }
+
+    /* ================= 4. PHÂN QUYỀN ƯU ĐÃI ĐỐI TÁC, HUY HIỆU ĐỘC QUYỀN & GIỮ CHỖ ================= */
+    function applyPassportEntitlements() {
+        const plan = getCurrentPlan();
+
+        // 4a. Huy hiệu độc quyền Premium
+        const bContainer = document.getElementById('badges-container');
+        if (bContainer && !document.getElementById('prem-exclusive-badge')) {
+            const isPrem = plan === 'premium';
+            const pts = (typeof db !== 'undefined' && db.passport) ? db.passport.points : 0;
+            const unlocked = isPrem && pts >= 80;
+            bContainer.insertAdjacentHTML('beforeend', `
+                <div id="prem-exclusive-badge" class="col-span-2 sm:col-span-4 p-3 rounded-xl border ${isPrem ? 'bg-[#0D3322] text-cream border-[#F3C68F]' : 'bg-white/50 border-dashed border-[#0D3322]/30'} flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">💎</span>
+                        <div>
+                            <div class="font-bold text-xs ${isPrem ? 'text-[#F3C68F]' : 'text-[#0D3322]'}">
+                                Huy hiệu độc quyền: Tinh Hoa Cố Đô (Premium Royal Badge)
+                            </div>
+                            <div class="text-[11px] ${isPrem ? 'text-cream/85' : 'text-black/70'}">
+                                ${isPrem ? (unlocked ? 'Đã mở khóa đặc quyền thành viên Premium!' : 'Tích đủ 80 HuePoints để kích hoạt huy hiệu độc quyền.') : 'Chỉ dành cho chủ sở hữu gói HueLocal Pass Premium.'}
+                            </div>
+                        </div>
+                    </div>
+                    ${!isPrem ? `<button type="button" onclick="window.HL_scrollToPlans('Premium')" class="bg-[#0D3322] text-[#F3C68F] px-3 py-1.5 rounded-lg text-[11px] font-bold shrink-0">Nâng cấp</button>` : ''}
+                </div>
+            `);
+        }
+
+        // 4b. Ưu đãi đối tác (Free chỉ xem trước, Plus/Premium mới đổi được; Premium có thêm ưu tiên giữ chỗ & quà lưu niệm)
+        const rContainer = document.getElementById('rewards-container');
+        if (rContainer) {
+            if (plan === 'free') {
+                rContainer.querySelectorAll('button').forEach(btn => {
+                    btn.outerHTML = `<button type="button" onclick="window.HL_scrollToPlans('Plus')" class="bg-[#F3C68F] text-[#0D3322] px-3 py-1 rounded-lg text-[11px] font-extrabold"><i class="fa-solid fa-lock mr-1"></i> Mở ở Plus</button>`;
+                });
+            }
+            if (plan === 'premium' && !document.getElementById('prem-vip-perk')) {
+                rContainer.insertAdjacentHTML('beforeend', `
+                    <div id="prem-vip-perk" class="sm:col-span-2 p-3.5 rounded-xl border-2 border-[#0D3322] bg-[#0D3322] text-cream flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-[#F3C68F] text-[#0D3322]">Đặc quyền Premium</span>
+                            <div class="font-bold text-white mt-1">Ưu tiên giữ chỗ & Tặng quà lưu niệm bản địa miễn phí tại đối tác Huế</div>
+                        </div>
+                        <button type="button" onclick="applyRewardToBooking('PREMIUM-VIP', 'Ưu tiên giữ chỗ & Quà lưu niệm bản địa Premium')" class="bg-[#F3C68F] text-[#0D3322] px-3.5 py-2 rounded-lg text-[11px] font-extrabold shrink-0">
+                            Đặt ưu tiên ngay
+                        </button>
+                    </div>
+                `);
+            }
+        }
+    }
+
+    /* ================= 5. HOOK AN TOÀN VÀO CÁC HÀM CÓ SẴN ================= */
+    function hookExistingFunctions() {
+        // Chặn vượt quá 5 lượt hỏi AI/ngày đối với gói Free
+        if (typeof window.handleAiChatSubmit === 'function' && !window.handleAiChatSubmit._hlWrapped) {
+            const origAiSubmit = window.handleAiChatSubmit;
+            window.handleAiChatSubmit = async function (e) {
+                if (getCurrentPlan() === 'free') {
+                    const used = getAiUsageToday();
+                    if (used >= FREE_DAILY_AI_LIMIT) {
+                        e.preventDefault();
+                        scrollToPlans('Plus (không giới hạn lượt hỏi AI)');
+                        return;
+                    }
+                    const input = document.getElementById('ai-chat-input');
+                    if (input && input.value.trim()) {
+                        incrementAiUsage();
+                    }
+                }
+                return origAiSubmit.apply(this, arguments);
+            };
+            window.handleAiChatSubmit._hlWrapped = true;
+        }
+
+        // Hook renderExploreGrid
+        if (typeof window.renderExploreGrid === 'function' && !window.renderExploreGrid._hlWrapped) {
+            const origRenderExplore = window.renderExploreGrid;
+            window.renderExploreGrid = function () {
+                const res = origRenderExplore.apply(this, arguments);
+                applyExploreEntitlements();
+                renderPremiumMissionsSection();
+                return res;
+            };
+            window.renderExploreGrid._hlWrapped = true;
+        }
+
+        // Hook renderPassport
+        if (typeof window.renderPassport === 'function' && !window.renderPassport._hlWrapped) {
+            const origRenderPassport = window.renderPassport;
+            window.renderPassport = function () {
+                const res = origRenderPassport.apply(this, arguments);
+                applyPassportEntitlements();
+                renderPremiumMissionsSection();
+                updateAiQuotaBadge();
+                renderPremiumAiPlannerBar();
+                return res;
+            };
+            window.renderPassport._hlWrapped = true;
+        }
+
+        // Hook choosePlan để cập nhật ngay toàn bộ quyền lợi khi user đổi gói
+        if (typeof window.choosePlan === 'function' && !window.choosePlan._hlWrapped) {
+            const origChoosePlan = window.choosePlan;
+            window.choosePlan = function () {
+                const res = origChoosePlan.apply(this, arguments);
+                if (typeof window.renderExploreGrid === 'function') window.renderExploreGrid();
+                if (typeof window.renderPassport === 'function') window.renderPassport();
+                updateAiQuotaBadge();
+                renderPremiumAiPlannerBar();
+                renderPremiumMissionsSection();
+                renderCmsEntitlementStatus();
+                return res;
+            };
+            window.choosePlan._hlWrapped = true;
+        }
+    }
+
+    /* ================= 6. HIỂN THỊ TRẠNG THÁI GÓI TRONG CMS ADMIN ================= */
+    function renderCmsEntitlementStatus() {
+        const bar = document.getElementById('cms-entitlement-bar');
+        if (!bar) return;
+        const plan = getCurrentPlan().toUpperCase();
+        const used = getAiUsageToday();
+        bar.innerHTML = `
+            <div class="bg-white p-5 rounded-3xl shadow-lg border border-[#0D3322]/15 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div>
+                    <span class="font-extrabold text-[#0D3322] uppercase">Trạng thái phân quyền Pass hiện tại:</span>
+                    <span class="ml-2 bg-[#0D3322] text-[#F3C68F] px-3 py-1 rounded-full font-black">${plan}</span>
+                </div>
+                <div class="text-black/75 font-semibold">
+                    Lượt hỏi AI hôm nay: <strong>${used}</strong> ${plan === 'FREE' ? `/ ${FREE_DAILY_AI_LIMIT} (Giới hạn Free)` : '(Không giới hạn)'}
+                </div>
+            </div>
+        `;
+    }
+
+    window.HL_scrollToPlans = scrollToPlans;
+
+    function initEntitlements() {
+        hookExistingFunctions();
+        injectPremiumAiPlannerBar();
+        updateAiQuotaBadge();
+        applyExploreEntitlements();
+        applyPassportEntitlements();
+        renderPremiumMissionsSection();
+        renderCmsEntitlementStatus();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initEntitlements);
+    } else {
+        initEntitlements();
+    }
+})();
+function renderCmsEntitlementStatus() {
+    const bar = document.getElementById('cms-entitlement-bar');
+    if (!bar) return;
+
+    const plan = getCurrentPlan();
+    const planUpper = plan.toUpperCase();
+    const used = getAiUsageToday();
+
+    const plans = [
+        { id: 'free', label: 'Gói Free ($0)' },
+        { id: 'plus', label: 'Gói Plus ($4.99)' },
+        { id: 'premium', label: 'Gói Premium ($9.99)' }
+    ];
+
+    bar.innerHTML = `
+        <div class="bg-white p-5 rounded-3xl shadow-lg border border-[#0D3322]/15 space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="font-extrabold text-[#0D3322] uppercase">Phân quyền gói trong CMS:</span>
+                    <span class="ml-2 bg-[#0D3322] text-[#F3C68F] px-3 py-1 rounded-full font-black">${planUpper}</span>
+                </div>
+                <div class="text-black/75 font-semibold">
+                    Lượt hỏi AI hôm nay: <strong>${used}</strong> ${plan === 'free' ? `/ ${FREE_DAILY_AI_LIMIT} (Giới hạn Free)` : '(Không giới hạn)'}
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+                ${plans.map(item => {
+                    const active = plan === item.id;
+                    return `
+                        <button type="button" onclick="window.HL_cmsSetPlan('${item.id}')"
+                            class="px-4 py-2 rounded-xl font-extrabold transition ${
+                                active
+                                    ? 'bg-[#0D3322] text-[#F3C68F] ring-2 ring-[#A3E635]'
+                                    : 'bg-cream text-[#0D3322] border border-[#0D3322]/25 hover:bg-[#0D3322]/10'
+                            }">
+                            ${item.label} ${active ? '✓' : ''}
+                        </button>
+                    `;
+                }).join('')}
+            </div>
+        </div>
+    `;
+}
+
+window.HL_cmsSetPlan = function (planId) {
+    if (typeof window.choosePlan === 'function') {
+        window.choosePlan(planId);
+    } else if (typeof db !== 'undefined' && db.passport) {
+        db.passport.plan = planId;
+        if (typeof saveDB === 'function') saveDB();
+    }
+    renderCmsEntitlementStatus();
+};
