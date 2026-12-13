@@ -542,6 +542,10 @@ header nav button:active,
                                         Chia sẻ mã Hộ chiếu của bạn: Bạn nhận +25 pts mỗi lượt giới thiệu hợp lệ, bạn bè nhận ngay +15 pts quà chào mừng.
                                     </p>
                                 </div>
+                                <div class="text-left sm:text-right shrink-0">
+                                    <span class="text-[11px] text-cream/70 block" data-i18n="refCountLabel">Đã giới thiệu</span>
+                                    <span class="font-black text-base text-[#F3C68F]"><span id="referral-count">0</span> <span data-i18n="refCountUnit">/ 10 bạn</span></span>
+                                </div>
                             </div>
 
                             <!-- Mã & Link của tôi -->
@@ -983,7 +987,7 @@ header nav button:active,
                             <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded"></span>
                         </div>
                         <div class="text-center sm:text-left space-y-2">
-                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member1Role">Founder</span>
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member1Role">Leader</span>
                             <h3 class="text-xl font-bold text-[#0D3322]">Nguyễn Phan Hoài Bảo</h3>
                             <p id="member-desc-1" class="text-xs text-black leading-relaxed" data-i18n="member1Desc">Định hướng chiến lược, điều phối hoạt động chung và dẫn dắt đội ngũ phát triển dự án HueLocal.</p>
                         </div>
@@ -993,7 +997,7 @@ header nav button:active,
                             <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded"></span>
                         </div>
                         <div class="text-center sm:text-left space-y-2">
-                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member2Role">Co-Founder</span>
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member2Role">Profile picture</span>
                             <h3 class="text-xl font-bold text-[#0D3322]">Phạm Gia Hiếu</h3>
                             <p id="member-desc-2" class="text-xs text-black leading-relaxed" data-i18n="member2Desc">Thiết kế giao diện, hình ảnh thương hiệu và định hình phong cách thẩm mỹ mang đậm dấu ấn Cố đô.</p>
                         </div>
@@ -1003,7 +1007,7 @@ header nav button:active,
                             <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded"></span>
                         </div>
                         <div class="text-center sm:text-left space-y-2">
-                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member3Role">Co-Founder</span>
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member3Role">Manager</span>
                             <h3 class="text-xl font-bold text-[#0D3322]">Hồ Hùng</h3>
                             <p id="member-desc-3" class="text-xs text-black leading-relaxed" data-i18n="member3Desc">Quản lý vận hành, kế hoạch triển khai và kết nối các đối tác dịch vụ trong hệ sinh thái.</p>
                         </div>
@@ -1013,7 +1017,7 @@ header nav button:active,
                             <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded"></span>
                         </div>
                         <div class="text-center sm:text-left space-y-2">
-                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member4Role">Co-Founder</span>
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member4Role">Media leader</span>
                             <h3 class="text-xl font-bold text-[#0D3322]">Ngô Hoàng Minh Đạt</h3>
                             <p id="member-desc-4" class="text-xs text-black leading-relaxed" data-i18n="member4Desc">Dẫn dắt chiến lược truyền thông, kỹ thuật hệ thống web, lập trình CMS và tích hợp dữ liệu.</p>
                         </div>
@@ -1257,7 +1261,6 @@ header nav button:active,
                         </table>
                     </div>
                 </div>
-                <div id="cms-entitlement-bar"></div>
             </div>
         </div>
     </div>
@@ -1639,7 +1642,7 @@ header nav button:active,
             const codeBadge = document.getElementById('active-lang-code');
             if (codeBadge) codeBadge.innerText = (t && t.langCode) ? t.langCode : currentLang.toUpperCase();
 
-            const langUrl = languages.html?lang=${encodeURIComponent(currentLang)};
+            const langUrl = `languages.html?lang=${encodeURIComponent(currentLang)}`;
             const topLangLink = document.getElementById('lang-switcher-link');
             const mobLangLink = document.getElementById('mobile-lang-switcher-link');
             if (topLangLink) topLangLink.href = langUrl;
@@ -1696,7 +1699,7 @@ header nav button:active,
         }
 
         function goToQrScanner() {
-            window.location.href = qr-scan.html?lang=${encodeURIComponent(currentLang)};
+            window.location.href = `qr-scan.html?lang=${encodeURIComponent(currentLang)}`;
         }
 
         /* ================= REFERRAL SYSTEM (MỜI BẠN BÈ TÍCH ĐIỂM) ================= */
@@ -1707,7 +1710,7 @@ header nav button:active,
 
         function getReferralShareUrl() {
             const baseUrl = window.location.origin + window.location.pathname;
-            return ${baseUrl}?ref=${encodeURIComponent(db.passport.code)}&lang=${encodeURIComponent(currentLang)};
+            return `${baseUrl}?ref=${encodeURIComponent(db.passport.code)}&lang=${encodeURIComponent(currentLang)}`;
         }
 
         function renderReferralUI() {
@@ -1721,13 +1724,13 @@ header nav button:active,
             if (!myCodeEl) return;
 
             myCodeEl.innerText = db.passport.code;
-            linkPreviewEl.innerText = ?ref=${db.passport.code};
+            linkPreviewEl.innerText = `?ref=${db.passport.code}`;
             countEl.innerText = db.passport.referralCount;
 
             if (db.passport.referredBy) {
                 redeemForm.classList.add('hidden');
                 statusMsg.classList.remove('hidden');
-                statusMsg.innerHTML = <i class="fa-solid fa-circle-check mr-1"></i> ${tr('refSuccess', 'Chúc mừng! Bạn đã nhận +15 HuePoints từ mã giới thiệu')} <strong>#${db.passport.referredBy}</strong>.;
+                statusMsg.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ${tr('refSuccess', 'Chúc mừng! Bạn đã nhận +15 HuePoints từ mã giới thiệu')} <strong>#${db.passport.referredBy}</strong>.`;
             }
         }
 
@@ -1750,7 +1753,7 @@ header nav button:active,
 
         function copyReferralCode() {
             copyToClipboardFallback(db.passport.code);
-            showNotice(${tr('refCopiedAlert', 'Đã sao chép mã giới thiệu:')} ${db.passport.code});
+            showNotice(`${tr('refCopiedAlert', 'Đã sao chép mã giới thiệu:')} ${db.passport.code}`);
         }
 
         async function shareReferralLink() {
@@ -1768,7 +1771,7 @@ header nav button:active,
                 } catch (_) {}
             }
 
-            copyToClipboardFallback(${shareText} ${shareUrl});
+            copyToClipboardFallback(`${shareText} ${shareUrl}`);
             showNotice(tr('refLinkCopiedAlert', 'Đã sao chép liên kết mời bạn bè! Hãy gửi cho bạn bè hoặc người thân của bạn.'));
         }
 
@@ -1805,11 +1808,11 @@ header nav button:active,
                 refereeName: db.passport.holderName,
                 referrerBonus: 25,
                 refereeBonus: 15,
-                "Ho Ten": [REFERRAL] ${db.passport.holderName} (${db.passport.code}),
-                "Lien He": Mã mời: ${rawInput},
+                "Ho Ten": `[REFERRAL] ${db.passport.holderName} (${db.passport.code})`,
+                "Lien He": `Mã mời: ${rawInput}`,
                 "Ngay Di": new Date().toLocaleDateString(),
                 "So Khach": "+25 / +15 pts",
-                "Loi Nhan": Giới thiệu bạn bè: Chủ mã ${rawInput} (+25 pts), Khách mới ${db.passport.code} (+15 pts),
+                "Loi Nhan": `Giới thiệu bạn bè: Chủ mã ${rawInput} (+25 pts), Khách mới ${db.passport.code} (+15 pts)`,
                 "Thoi Gian": new Date().toLocaleString()
             };
 
@@ -1822,7 +1825,7 @@ header nav button:active,
                 body: JSON.stringify(referralLog)
             }).catch(() => {});
 
-            showNotice(${tr('refSuccess', 'Chúc mừng! Bạn đã nhận +15 HuePoints từ mã giới thiệu')} ${rawInput}.);
+            showNotice(`${tr('refSuccess', 'Chúc mừng! Bạn đã nhận +15 HuePoints từ mã giới thiệu')} ${rawInput}.`);
         }
 
         /* ================= GREEN TOUR PROGRAM ================= */
@@ -1841,7 +1844,7 @@ header nav button:active,
 
             document.getElementById('gtour-name').innerText = tour.name;
             document.getElementById('gtour-desc').innerText = tour.desc;
-            document.getElementById('gtour-meta').innerHTML = <i class="fa-regular fa-clock mr-1"></i> ${tour.meta};
+            document.getElementById('gtour-meta').innerHTML = `<i class="fa-regular fa-clock mr-1"></i> ${tour.meta}`;
 
             const stopPrefix = tr('gtourStopPrefix', 'Trạm');
             const viewStopLabel = tr('gtourViewStop', 'Xem trạm QR →');
@@ -1868,7 +1871,7 @@ header nav button:active,
         function prefillGreenTourBooking() {
             const tour = getGreenTourLocale(currentGreenTourKey);
             const tourName = tour ? tour.name : 'Tour Du Lịch Xanh HueLocal';
-            document.getElementById('contactMsg').value = ${tr('greenBookMsgPrefix', 'Đặt Tour Du Lịch Xanh Trải Nghiệm:')} ${tourName};
+            document.getElementById('contactMsg').value = `${tr('greenBookMsgPrefix', 'Đặt Tour Du Lịch Xanh Trải Nghiệm:')} ${tourName}`;
         }
 
         /* ================= AUTO AI COMPANION ================= */
@@ -1927,9 +1930,9 @@ header nav button:active,
         async function callAutoAppsScriptAi(history) {
             const t = getT();
             const langName = t && t.langLabel ? t.langLabel : currentLang.toUpperCase();
-            const gpsInfo = userCurrentCoords ? GPS: ${userCurrentCoords.lat.toFixed(5)}, ${userCurrentCoords.lon.toFixed(5)}. : '';
-            const passportContext = Active UI Language: ${langName} (${currentLang.toUpperCase()}). Reply naturally in the user's language (${langName}). Passport: ${db.passport.holderName}, ${db.passport.points} HuePoints, ${db.passport.completedSpots.length}/${spotsData.length} stamps. ${gpsInfo};
-            const systemPrompt = You are the AI Companion of HueLocal Pass (Explore Hue. Collect Experiences. Live Local.). Help travelers with green tourism, heritage sites, craft villages, cafes, Hue culture/expressions, and earning HuePoints via QR quests. Remind them briefly to verify live opening hours or ticket prices on-site.;
+            const gpsInfo = userCurrentCoords ? `GPS: ${userCurrentCoords.lat.toFixed(5)}, ${userCurrentCoords.lon.toFixed(5)}.` : '';
+            const passportContext = `Active UI Language: ${langName} (${currentLang.toUpperCase()}). Reply naturally in the user's language (${langName}). Passport: ${db.passport.holderName}, ${db.passport.points} HuePoints, ${db.passport.completedSpots.length}/${spotsData.length} stamps. ${gpsInfo}`;
+            const systemPrompt = `You are the AI Companion of HueLocal Pass (Explore Hue. Collect Experiences. Live Local.). Help travelers with green tourism, heritage sites, craft villages, cafes, Hue culture/expressions, and earning HuePoints via QR quests. Remind them briefly to verify live opening hours or ticket prices on-site.`;
 
             const cleanMessages = (Array.isArray(history) ? history : [])
                 .filter(m => m && typeof m.content === 'string' && m.content.trim())
@@ -1947,7 +1950,7 @@ header nav button:active,
                 lang: currentLang,
                 langName,
                 prompt: lastUserMessage,
-                systemPrompt: ${systemPrompt}\n${passportContext},
+                systemPrompt: `${systemPrompt}\n${passportContext}`,
                 messages: cleanMessages
             };
 
@@ -1972,7 +1975,7 @@ header nav button:active,
                     }
 
                     if (!res.ok || data.error) {
-                        throw new Error(data?.error || HTTP ${res.status});
+                        throw new Error(data?.error || `HTTP ${res.status}`);
                     }
 
                     const reply = extractAppsScriptReply(data);
@@ -2017,7 +2020,7 @@ header nav button:active,
             appendChatBubble('user', userText);
             chatHistory.push({ role: 'user', content: userText });
 
-            const loadingId = appendChatBubble('assistant', <i class="fa-solid fa-circle-notch fa-spin mr-1.5 text-[#0D3322]"></i> ${tr('aiThinking', 'Đang suy nghĩ...')}, true, true);
+            const loadingId = appendChatBubble('assistant', `<i class="fa-solid fa-circle-notch fa-spin mr-1.5 text-[#0D3322]"></i> ${tr('aiThinking', 'Đang suy nghĩ...')}`, true, true);
 
             try {
                 const reply = await callAutoAppsScriptAi(chatHistory.slice(-10));
@@ -2026,7 +2029,7 @@ header nav button:active,
                 chatHistory.push({ role: 'assistant', content: reply });
             } catch (err) {
                 document.getElementById(loadingId)?.remove();
-                appendChatBubble('assistant', AI Error: ${formatChatText(err.message)}, false, true);
+                appendChatBubble('assistant', `AI Error: ${formatChatText(err.message)}`, false, true);
             } finally {
                 isAiSending = false;
                 sendBtn.disabled = false;
@@ -2051,7 +2054,7 @@ header nav button:active,
                 const actionText = isDone ? tr('viewAgainAction', 'Xem lại →') : tr('scanAtSpotAction', 'Quét QR tại điểm →');
 
                 const card = document.createElement('div');
-                card.className = explore-card ${spot.category} bg-white/10 border ${isDone ? 'border-[#F3C68F]' : 'border-white/20'} rounded-3xl p-5 hover:border-[#F3C68F] transition cursor-pointer group flex flex-col justify-between;
+                card.className = `explore-card ${spot.category} bg-white/10 border ${isDone ? 'border-[#F3C68F]' : 'border-white/20'} rounded-3xl p-5 hover:border-[#F3C68F] transition cursor-pointer group flex flex-col justify-between`;
                 card.onclick = () => openPlaceDetail(spot.id, false);
                 card.innerHTML = `
                     <div>
@@ -2059,7 +2062,7 @@ header nav button:active,
                             <span class="absolute top-2.5 left-2.5 bg-[#0D3322]/90 text-[#F3C68F] text-[10px] font-extrabold px-2.5 py-1 rounded-full border border-[#F3C68F]/40">
                                 <i class="fa-solid fa-qrcode mr-1"></i>+${spot.points} pts
                             </span>
-                            ${isDone ? <span class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-check mr-1"></i>${stampedLabel}</span> : ''}
+                            ${isDone ? `<span class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-check mr-1"></i>${stampedLabel}</span>` : ''}
                             <span class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] font-medium px-2 py-0.5 rounded-full">${photoSourceLabel}</span>
                         </div>
                         <span class="text-[11px] text-[#F3C68F] font-bold uppercase tracking-wider">${loc.catLabel}</span>
@@ -2258,8 +2261,8 @@ header nav button:active,
         async function renderPassportCanvas() {
             const p = db.passport;
             const rank = getPassportRankLabel(p.points);
-            const stampsText = ${p.completedSpots.length} / ${spotsData.length};
-            const pointsText = ${p.points} HuePoints;
+            const stampsText = `${p.completedSpots.length} / ${spotsData.length}`;
+            const pointsText = `${p.points} HuePoints`;
 
             const [logoImg, citadelImg, customQrImg] = await Promise.all([
                 loadImageForCanvas('avthuelocal.jpg'),
@@ -2460,7 +2463,7 @@ header nav button:active,
                 ctx.fillText(f.label, infoX, fy);
 
                 ctx.fillStyle = f.color;
-                ctx.font = ${f.size} "Plus Jakarta Sans", sans-serif;
+                ctx.font = `${f.size} "Plus Jakarta Sans", sans-serif`;
                 ctx.fillText(f.value, infoX, fy + 30);
             });
 
@@ -2494,12 +2497,12 @@ header nav button:active,
 
         async function downloadPassportToPhotos() {
             const p = db.passport;
-            const pointsText = ${p.points} HuePoints;
+            const pointsText = `${p.points} HuePoints`;
             const canvas = await renderPassportCanvas();
 
             canvas.toBlob(async (blob) => {
                 if (!blob) return;
-                const fileName = huelocal-passport-${p.code}.png;
+                const fileName = `huelocal-passport-${p.code}.png`;
                 const file = new File([blob], fileName, { type: 'image/png' });
 
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -2507,7 +2510,7 @@ header nav button:active,
                         await navigator.share({
                             files: [file],
                             title: 'HueLocal Pass',
-                            text: HueLocal Pass — ${p.holderName} (${pointsText})
+                            text: `HueLocal Pass — ${p.holderName} (${pointsText})`
                         });
                         return;
                     } catch (_) {}
@@ -2560,13 +2563,13 @@ header nav button:active,
 
             const sContainer = document.getElementById('stamps-list');
             if (p.completedSpots.length === 0) {
-                sContainer.innerHTML = <span class="text-black/60 italic">${tr('noStampsYet', 'Chưa có dấu mốc nào. Hãy bấm “Quét QR” hoặc tới một điểm bên dưới để quét mã QR tại địa điểm!')}</span>;
+                sContainer.innerHTML = `<span class="text-black/60 italic">${tr('noStampsYet', 'Chưa có dấu mốc nào. Hãy bấm “Quét QR” hoặc tới một điểm bên dưới để quét mã QR tại địa điểm!')}</span>`;
             } else {
                 sContainer.innerHTML = p.completedSpots.map(id => {
                     const spot = spotsData.find(s => s.id === id);
                     if (!spot) return '';
                     const loc = getSpotLocale(spot);
-                    return <span class="bg-[#0D3322] text-[#F3C68F] px-3 py-1.5 rounded-full font-bold inline-flex items-center gap-1.5"><i class="fa-solid fa-stamp"></i> ${loc.title} (+${spot.points})</span>;
+                    return `<span class="bg-[#0D3322] text-[#F3C68F] px-3 py-1.5 rounded-full font-bold inline-flex items-center gap-1.5"><i class="fa-solid fa-stamp"></i> ${loc.title} (+${spot.points})</span>`;
                 }).join('');
             }
 
@@ -2580,7 +2583,7 @@ header nav button:active,
                 const lReward = t && t.rewards && t.rewards[idx];
                 const rTitle = lReward?.title || r.titleVi;
                 const canRedeem = p.points >= r.pts;
-                const statusText = canRedeem ? ${codePrefix} ${r.code} : lockedLabel;
+                const statusText = canRedeem ? `${codePrefix} ${r.code}` : lockedLabel;
                 return `
                     <div class="p-3.5 rounded-xl border ${canRedeem ? 'border-[#0D3322] bg-cream/60' : 'border-black/10 bg-gray-50'} flex flex-col justify-between gap-2">
                         <div>
@@ -2589,7 +2592,7 @@ header nav button:active,
                         </div>
                         <div class="flex items-center justify-between pt-1">
                             <span class="font-mono text-[11px] font-bold">${statusText}</span>
-                            ${canRedeem ? <button onclick="applyRewardToBooking('${r.code}', '${rTitle.replace(/'/g, "\\'")}')" class="bg-[#0D3322] text-white px-3 py-1 rounded-lg text-[11px] font-bold">${useBtnLabel}</button> : ''}
+                            ${canRedeem ? `<button onclick="applyRewardToBooking('${r.code}', '${rTitle.replace(/'/g, "\\'")}')" class="bg-[#0D3322] text-white px-3 py-1 rounded-lg text-[11px] font-bold">${useBtnLabel}</button>` : ''}
                         </div>
                     </div>
                 `;
@@ -2600,7 +2603,7 @@ header nav button:active,
         }
 
         function applyRewardToBooking(code, title) {
-            document.getElementById('contactMsg').value = HueLocal Pass [${code}]: ${title};
+            document.getElementById('contactMsg').value = `HueLocal Pass [${code}]: ${title}`;
             document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
         }
 
@@ -2611,7 +2614,7 @@ header nav button:active,
             const loc = getSpotLocale(spot);
 
             document.getElementById('placeCategoryBadge').innerText = loc.catLabel;
-            document.getElementById('placePointsBadge').innerText = +${spot.points} HuePoints;
+            document.getElementById('placePointsBadge').innerText = `+${spot.points} HuePoints`;
             document.getElementById('placeTitle').innerText = loc.title;
             document.getElementById('placeDesc').innerText = loc.desc;
             document.querySelector('#placeAddress span').innerText = loc.address;
@@ -2629,7 +2632,7 @@ header nav button:active,
                 qEl.innerText = '';
                 optContainer.innerHTML = '';
                 feedback.className = 'text-xs font-bold text-emerald-700 block';
-                feedback.innerHTML = <i class="fa-solid fa-circle-check mr-1"></i> ${tr('modalPlaceDone', 'Bạn đã hoàn thành nhiệm vụ này và nhận +{pts} HuePoints vào hộ chiếu!').replace('{pts}', spot.points)};
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ${tr('modalPlaceDone', 'Bạn đã hoàn thành nhiệm vụ này và nhận +{pts} HuePoints vào hộ chiếu!').replace('{pts}', spot.points)}`;
             } else if (!unlockedByQr) {
                 inviteBox.classList.remove('hidden');
                 inviteText.innerText = tr('modalPlaceInvite', 'Mời bạn trải nghiệm địa điểm và quét mã QR tại địa điểm để tham gia. Sau khi tới địa điểm đó quét mã QR thì sẽ hiện lên câu hỏi, trả lời đúng sẽ được tích điểm.');
@@ -2666,18 +2669,18 @@ header nav button:active,
                 const msg = tr('modalCorrect', 'Chính xác! Hộ chiếu đã đóng dấu "{title}" (+{pts} HuePoints).')
                     .replace('{title}', loc.title)
                     .replace('{pts}', activeSpot.points);
-                feedback.innerHTML = <i class="fa-solid fa-circle-check mr-1"></i> ${msg};
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ${msg}`;
                 document.getElementById('placeQuestOptions').innerHTML = '';
             } else {
                 feedback.className = 'text-xs font-bold text-red-600 block';
-                feedback.innerHTML = <i class="fa-solid fa-circle-exclamation mr-1"></i> ${tr('modalWrong', 'Chưa chính xác, thử chọn đáp án khác nhé!')};
+                feedback.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i> ${tr('modalWrong', 'Chưa chính xác, thử chọn đáp án khác nhé!')}`;
             }
         }
 
         function prefillBookingFromPlace() {
             if (activeSpot) {
                 const loc = getSpotLocale(activeSpot);
-                document.getElementById('contactMsg').value = ${loc.title} (${loc.address});
+                document.getElementById('contactMsg').value = `${loc.title} (${loc.address})`;
             }
             closeModal('placeModal');
         }
@@ -2708,14 +2711,14 @@ header nav button:active,
             const lonFixed = Number(lon).toFixed(6);
 
             document.getElementById('map-active-label').innerText = label;
-            document.getElementById('map-coords-badge').innerText = ${latFixed}, ${lonFixed};
+            document.getElementById('map-coords-badge').innerText = `${latFixed}, ${lonFixed}`;
 
             document.getElementById('hue-map-iframe').src =
-                https://maps.google.com/maps?q=${latFixed},${lonFixed}&t=&z=${zoom}&ie=UTF8&iwloc=&output=embed;
+                `https://maps.google.com/maps?q=${latFixed},${lonFixed}&t=&z=${zoom}&ie=UTF8&iwloc=&output=embed`;
 
             const dirUrl = userCurrentCoords
-                ? https://www.google.com/maps/dir/?api=1&origin=${userCurrentCoords.lat},${userCurrentCoords.lon}&destination=${latFixed},${lonFixed}&travelmode=driving
-                : https://www.google.com/maps/dir/?api=1&destination=${latFixed},${lonFixed}&travelmode=driving;
+                ? `https://www.google.com/maps/dir/?api=1&origin=${userCurrentCoords.lat},${userCurrentCoords.lon}&destination=${latFixed},${lonFixed}&travelmode=driving`
+                : `https://www.google.com/maps/dir/?api=1&destination=${latFixed},${lonFixed}&travelmode=driving`;
 
             document.getElementById('map-direct-directions').href = dirUrl;
             document.getElementById('route-gmaps-link').href = dirUrl;
@@ -2729,7 +2732,7 @@ header nav button:active,
             const searchBtn = document.getElementById('map-search-btn');
             const oldHtml = searchBtn.innerHTML;
             searchBtn.disabled = true;
-            searchBtn.innerHTML = <i class="fa-solid fa-circle-notch fa-spin"></i> <span>${tr('mapSearching', 'Đang tìm...')}</span>;
+            searchBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> <span>${tr('mapSearching', 'Đang tìm...')}</span>`;
 
             try {
                 const localMatch = spotsData.find(s => {
@@ -2740,12 +2743,12 @@ header nav button:active,
 
                 if (localMatch) {
                     const loc = getSpotLocale(localMatch);
-                    updateMapDisplay(${loc.title} — ${loc.address}, localMatch.lat, localMatch.lon, 16);
+                    updateMapDisplay(`${loc.title} — ${loc.address}`, localMatch.lat, localMatch.lon, 16);
                     return;
                 }
 
-                const queryWithHue = /huế|hue/i.test(rawQuery) ? rawQuery : ${rawQuery}, Huế, Việt Nam;
-                const url = https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=vn&viewbox=107.0,16.8,108.2,15.9&q=${encodeURIComponent(queryWithHue)};
+                const queryWithHue = /huế|hue/i.test(rawQuery) ? rawQuery : `${rawQuery}, Huế, Việt Nam`;
+                const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=vn&viewbox=107.0,16.8,108.2,15.9&q=${encodeURIComponent(queryWithHue)}`;
 
                 const res = await fetch(url, {
                     headers: { 'Accept-Language': currentLang }
@@ -2759,18 +2762,18 @@ header nav button:active,
                     document.getElementById('map-active-label').innerText = queryWithHue;
                     document.getElementById('map-coords-badge').innerText = 'Google Maps Pin';
                     document.getElementById('hue-map-iframe').src =
-                        https://maps.google.com/maps?q=${encodeURIComponent(queryWithHue)}&t=&z=16&ie=UTF8&iwloc=&output=embed;
+                        `https://maps.google.com/maps?q=${encodeURIComponent(queryWithHue)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
                     const dirUrl = userCurrentCoords
-                        ? https://www.google.com/maps/dir/?api=1&origin=${userCurrentCoords.lat},${userCurrentCoords.lon}&destination=${encodeURIComponent(queryWithHue)}
-                        : https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(queryWithHue)};
+                        ? `https://www.google.com/maps/dir/?api=1&origin=${userCurrentCoords.lat},${userCurrentCoords.lon}&destination=${encodeURIComponent(queryWithHue)}`
+                        : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(queryWithHue)}`;
                     document.getElementById('map-direct-directions').href = dirUrl;
                     document.getElementById('route-gmaps-link').href = dirUrl;
                 }
             } catch (_) {
-                const fallbackQuery = /huế|hue/i.test(rawQuery) ? rawQuery : ${rawQuery}, Huế;
+                const fallbackQuery = /huế|hue/i.test(rawQuery) ? rawQuery : `${rawQuery}, Huế`;
                 document.getElementById('map-active-label').innerText = fallbackQuery;
                 document.getElementById('hue-map-iframe').src =
-                    https://maps.google.com/maps?q=${encodeURIComponent(fallbackQuery)}&t=&z=16&ie=UTF8&iwloc=&output=embed;
+                    `https://maps.google.com/maps?q=${encodeURIComponent(fallbackQuery)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
             } finally {
                 searchBtn.disabled = false;
                 searchBtn.innerHTML = oldHtml;
@@ -2786,13 +2789,13 @@ header nav button:active,
             const gpsBtn = document.getElementById('map-gps-btn');
             const oldHtml = gpsBtn.innerHTML;
             gpsBtn.disabled = true;
-            gpsBtn.innerHTML = <i class="fa-solid fa-circle-notch fa-spin"></i> <span>${tr('mapLocating', 'Đang định vị...')}</span>;
+            gpsBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> <span>${tr('mapLocating', 'Đang định vị...')}</span>`;
 
             navigator.geolocation.getCurrentPosition(
                 (pos) => {
                     const { latitude, longitude, accuracy } = pos.coords;
                     userCurrentCoords = { lat: latitude, lon: longitude };
-                    updateMapDisplay(${tr('mapUserPosPrefix', 'Vị trí hiện tại của bạn (sai số ~')}${Math.round(accuracy)}m), latitude, longitude, 17);
+                    updateMapDisplay(`${tr('mapUserPosPrefix', 'Vị trí hiện tại của bạn (sai số ~')}${Math.round(accuracy)}m)`, latitude, longitude, 17);
                     gpsBtn.disabled = false;
                     gpsBtn.innerHTML = oldHtml;
                 },
@@ -2848,13 +2851,13 @@ header nav button:active,
             const bodyEl = document.getElementById('legalModalBody');
             if (type === 'passport') {
                 titleEl.innerText = tr('footerLegalPassport', 'Tuyên bố phân biệt Hộ chiếu trải nghiệm');
-                bodyEl.innerHTML = <p><strong>HueLocal Pass</strong> là sản phẩm hộ chiếu số mang tính trải nghiệm văn hóa và du lịch do nền tảng tạo ra. Tên gọi “Pass / Passport” không làm phát sinh giá trị pháp lý của giấy tờ xuất nhập cảnh.</p><p><em>“HueLocal Pass is a digital travel experience passport. It is not an official government-issued passport or immigration document.”</em></p>;
+                bodyEl.innerHTML = `<p><strong>HueLocal Pass</strong> là sản phẩm hộ chiếu số mang tính trải nghiệm văn hóa và du lịch do nền tảng tạo ra. Tên gọi “Pass / Passport” không làm phát sinh giá trị pháp lý của giấy tờ xuất nhập cảnh.</p><p><em>“HueLocal Pass is a digital travel experience passport. It is not an official government-issued passport or immigration document.”</em></p>`;
             } else if (type === 'privacy') {
                 titleEl.innerText = tr('footerLegalPrivacy', 'Chính sách bảo vệ dữ liệu cá nhân');
-                bodyEl.innerHTML = <p>HueLocal Pass chỉ thu thập thông tin tối thiểu phục vụ việc ghi nhận hành trình trải nghiệm và liên hệ xác nhận dịch vụ khi người dùng chủ động gửi biểu mẫu.</p><p>Chúng tôi không yêu cầu số hộ chiếu thật của Nhà nước và tuân thủ nguyên tắc bảo vệ dữ liệu cá nhân theo quy định pháp luật hiện hành.</p>;
+                bodyEl.innerHTML = `<p>HueLocal Pass chỉ thu thập thông tin tối thiểu phục vụ việc ghi nhận hành trình trải nghiệm và liên hệ xác nhận dịch vụ khi người dùng chủ động gửi biểu mẫu.</p><p>Chúng tôi không yêu cầu số hộ chiếu thật của Nhà nước và tuân thủ nguyên tắc bảo vệ dữ liệu cá nhân theo quy định pháp luật hiện hành.</p>`;
             } else {
                 titleEl.innerText = tr('footerLegalTerms', 'Điều khoản sử dụng & Hoàn hủy');
-                bodyEl.innerHTML = <p>Các trải nghiệm và ưu đãi trên HueLocal Pass được cung cấp bởi các đối tác bản địa đã xác minh. Điều kiện đặt, đổi lịch hoặc hoàn hủy được áp dụng minh bạch theo từng gói dịch vụ của đối tác.</p>;
+                bodyEl.innerHTML = `<p>Các trải nghiệm và ưu đãi trên HueLocal Pass được cung cấp bởi các đối tác bản địa đã xác minh. Điều kiện đặt, đổi lịch hoặc hoàn hủy được áp dụng minh bạch theo từng gói dịch vụ của đối tác.</p>`;
             }
             document.getElementById('legalModal').classList.remove('hidden');
         }
@@ -2879,12 +2882,12 @@ header nav button:active,
                 contact: document.getElementById('contactEmail').value,
                 date: document.getElementById('contactDate').value,
                 guests: document.getElementById('contactGuests').value,
-                message: [HueLocal Pass - ${currentLang.toUpperCase()}]  + (document.getElementById('contactMsg').value || ''),
+                message: `[HueLocal Pass - ${currentLang.toUpperCase()}] ` + (document.getElementById('contactMsg').value || ''),
                 "Ho Ten": document.getElementById('contactName').value,
                 "Lien He": document.getElementById('contactEmail').value,
                 "Ngay Di": document.getElementById('contactDate').value,
                 "So Khach": document.getElementById('contactGuests').value,
-                "Loi Nhan": [HueLocal Pass - ${currentLang.toUpperCase()}]  + (document.getElementById('contactMsg').value || ''),
+                "Loi Nhan": `[HueLocal Pass - ${currentLang.toUpperCase()}] ` + (document.getElementById('contactMsg').value || ''),
                 "Thoi Gian": new Date().toLocaleString()
             };
 
@@ -2927,7 +2930,7 @@ header nav button:active,
                     category: partnerItem.type,
                     contact: partnerItem.contact,
                     note: 'Đăng ký tham gia mạng lưới HueLocal Pass',
-                    "Ho Ten": [ĐỐI TÁC B2B] ${partnerItem.bizName},
+                    "Ho Ten": `[ĐỐI TÁC B2B] ${partnerItem.bizName}`,
                     "Lien He": partnerItem.contact,
                     "Ngay Di": partnerItem.type,
                     "So Khach": "Partner",
@@ -3082,13 +3085,13 @@ header nav button:active,
                       : 'bg-cream text-[#0D3322] border border-[#0D3322]/25 hover:bg-[#0D3322]/10';
             const label = isCur ? pt('currentPlanBtn') : pt(p.id === 'free' ? 'useFree' : 'choosePlan');
             return `<div class="plan-card relative flex flex-col rounded-3xl p-7 border-2 ${box} ${isCur ? 'ring-4 ring-[#A3E635]' : ''}">
-                ${p.pop ? <span class="absolute -top-3 right-6 bg-[#F3C68F] text-[#0D3322] text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow">${pt('mostPopular')}</span> : ''}
+                ${p.pop ? `<span class="absolute -top-3 right-6 bg-[#F3C68F] text-[#0D3322] text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow">${pt('mostPopular')}</span>` : ''}
                 <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl ${prem ? 'bg-[#F3C68F] text-[#0D3322]' : 'bg-[#0D3322] text-[#F3C68F]'}"><i class="fa-solid ${p.icon}"></i></div>
                 <h3 class="font-serif text-2xl font-bold mt-4">${p.name}</h3>
                 <p class="text-xs mt-1 ${prem ? 'text-cream/70' : 'text-black/60'}">${pt(p.tag)}</p>
                 <div class="font-serif text-4xl font-black mt-5">${price}<span class="text-sm font-semibold ${prem ? 'text-cream/70' : 'text-black/50'} font-sans"> ${per}</span></div>
                 <ul class="space-y-2.5 mt-6 mb-7 flex-1 text-sm leading-snug">
-                    ${p.f.map(k => <li class="flex gap-2 items-start"><i class="fa-solid fa-check mt-1 text-xs ${prem ? 'text-[#F3C68F]' : 'text-emerald-700'}"></i><span>${pt(k)}</span></li>).join('')}
+                    ${p.f.map(k => `<li class="flex gap-2 items-start"><i class="fa-solid fa-check mt-1 text-xs ${prem ? 'text-[#F3C68F]' : 'text-emerald-700'}"></i><span>${pt(k)}</span></li>`).join('')}
                 </ul>
                 <button type="button" ${isCur ? 'disabled' : ''} onclick="choosePlan('${p.id}')" class="w-full py-3 rounded-xl font-bold text-sm transition shadow ${btn}">${label}</button>
             </div>`;
@@ -3099,8 +3102,7 @@ header nav button:active,
     window.renderPlans();
 })();
 </script>
-    <script src="huelocal-pages.js" defer></script>
-    <script src="huelocal-fx.js" defer></script>
-    <script src="huelocal-entitlements.js" defer></script>
+<script src="huelocal-pages.js" defer></script>
+<script src="huelocal-fx.js" defer></script>
 </body>
 </html>
