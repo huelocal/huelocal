@@ -2943,23 +2943,6 @@ header nav button:active,
         function openAdminLogin() {
             document.getElementById('adminLoginModal').classList.remove('hidden');
         }
-
-        function handleAdminLogin(e) {
-            e.preventDefault();
-            const email = document.getElementById('adminEmailInput').value;
-            const pass = document.getElementById('adminPassInput').value;
-            if (email === 'admin@huelocal.vn' && pass === '123456') {
-                closeModal('adminLoginModal');
-                renderAdminTables();
-                document.getElementById('adminDashboardModal').classList.remove('hidden');
-            } else {
-                showNotice(tr('adminWrongCreds', 'Sai tài khoản hoặc mật khẩu! Vui lòng dùng: admin@huelocal.vn / 123456'));
-            }
-        }
-
-        function logoutAdmin() {
-            closeModal('adminDashboardModal');
-        }
 })();
 </script>
 <script src="huelocal-pages.js" defer></script>
