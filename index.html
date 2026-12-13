@@ -4,27 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HueLocal Pass - Explore Hue. Collect Experiences. Live Local.</title>
-    <!-- HUELOCAL PASS: Social sharing preview (Open Graph) -->
-    <meta name="description" content="HueLocal Pass kết nối du khách với di sản, văn hóa và trải nghiệm bản địa Huế qua một hành trình khám phá thông minh.">
-
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="HueLocal Pass">
-    <meta property="og:title" content="HueLocal Pass | Discover Hue">
-    <meta property="og:description" content="Khám phá di sản, kết nối văn hóa bản địa và lưu giữ những trải nghiệm đáng nhớ tại Huế. Come as a traveler. Leave as a friend.">
-    <meta property="og:url" content="https://huelocalcpn.github.io/huelocalpass/">
-    <meta property="og:image" content="https://huelocalcpn.github.io/huelocalpass/huelocal-cover.jpg">
-    <meta property="og:image:secure_url" content="https://huelocalcpn.github.io/huelocalpass/huelocal-cover.jpg">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1280">
-    <meta property="og:image:height" content="640">
-    <meta property="og:image:alt" content="HueLocal Pass — khám phá Huế và kết nối văn hóa bản địa">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="HueLocal Pass | Discover Hue">
-    <meta name="twitter:description" content="Khám phá di sản, kết nối văn hóa bản địa và lưu giữ những trải nghiệm đáng nhớ tại Huế.">
-    <meta name="twitter:image" content="https://huelocalcpn.github.io/huelocalpass/huelocal-cover.jpg">
     <link rel="icon" type="image/jpeg" href="avthuelocal.jpg">
     <link rel="apple-touch-icon" href="https://cdn.phototourl.com/member/2026-11-11-6304de5e-d1b8-4dc5-bc7a-ccb2e60c5df3.png">
+    <meta property="og:image" content="https://cdn.phototourl.com/member/2026-11-11-6304de5e-d1b8-4dc5-bc7a-ccb2e60c5df3.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="translations.js"></script>
@@ -136,18 +118,8 @@ header nav button:active,
   background: rgba(163, 230, 53, 0.18);
   box-shadow: 0 0 16px rgba(163, 230, 53, 0.4);
 }
+</style>
 
-        /* ===== Gói HueLocal Pass (Free / Plus / Premium) ===== */
-        .plan-card { transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease; }
-        .plan-card:hover { transform: translateY(-8px); box-shadow: 0 24px 44px rgba(13,51,34,.25); }
-        .plan-shine { position: relative; overflow: hidden; }
-        .plan-shine::after { content:""; position:absolute; inset:0; pointer-events:none; background: linear-gradient(115deg, transparent 30%, rgba(243,198,143,.22) 50%, transparent 70%); transform: translateX(-120%); animation: planShine 5s infinite; }
-        @keyframes planShine { 60%,100% { transform: translateX(120%); } }
-        @media (prefers-reduced-motion: reduce) { .plan-card, .plan-shine::after { transition:none; animation:none; } }
-        </style>
-
-    <link rel="stylesheet" href="huelocal-fx.css">
-    <script>document.documentElement.classList.add("pg");setTimeout(function(){if(!window.HLPages)document.documentElement.classList.remove("pg")},3500)</script>
 </head>
 <body class="bg-cream text-black font-sans antialiased selection:bg-terracotta selection:text-white relative">
 
@@ -184,7 +156,7 @@ header nav button:active,
                 </div>
             </a>
 
-            <nav class="hidden lg:flex items-center space-x-2 xl:space-x-2.5 2xl:space-x-5 text-[12px] xl:text-[13px] 2xl:text-sm font-medium [&>a]:whitespace-nowrap">
+            <nav class="hidden lg:flex items-center space-x-4 xl:space-x-5 text-sm font-medium">
                 <a href="#green-tourism" class="hover:text-[#0D3322] font-bold text-emerald-800 transition flex items-center gap-1"><i class="fa-solid fa-leaf text-xs"></i> <span data-i18n="navGreen">Du lịch xanh</span></a>
                 <a href="#passport" class="hover:text-[#0D3322] font-bold text-[#0D3322] transition" data-i18n="navPassport">Hộ chiếu số</a>
                 <a href="#explore" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navExplore">QR Quest & Điểm đến</a>
@@ -192,7 +164,6 @@ header nav button:active,
                 <a href="#ai-companion" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navAi">AI Đồng hành</a>
                 <a href="#stories" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navStories">Nhật ký</a>
                 <a href="#partners" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navPartners">Đối tác</a>
-                <a href="#plans" class="hover:text-[#0D3322] font-bold text-[#0D3322] transition flex items-center gap-1"><i class="fa-solid fa-crown text-xs text-amber-600"></i> <span data-i18n="navPlans">Gói Pass</span></a>
                 <a href="#contact" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navContact">Đặt trải nghiệm</a>
                 <a href="#about-us" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navAbout">Về chúng tôi</a>
             </nav>
@@ -215,7 +186,6 @@ header nav button:active,
             <a href="#ai-companion" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobileAiBtn">AI Đồng hành & Dịch văn hóa</a>
             <a href="#stories" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobileStoriesBtn">Nhật ký bản địa</a>
             <a href="#partners" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobilePartnersBtn">Đối tác & Ưu đãi</a>
-            <a href="#plans" onclick="toggleMobileMenu()" class="block text-[#0D3322] font-bold" data-i18n="navPlans">Gói Pass</a>
             <a href="#contact" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobileContactBtn">Liên hệ & Đặt trải nghiệm</a>
             <a href="#about-us" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobileAboutBtn">Về chúng tôi (About Us)</a>
             <a id="mobile-lang-switcher-link" href="languages.html" class="block text-[#0D3322] font-bold pt-2 border-t border-[#0D3322]/10">
@@ -443,7 +413,7 @@ header nav button:active,
             <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-[#0D3322]/20 space-y-8">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#0D3322]/10 pb-6">
                     <div>
-                        <span class="text-xs font-extrabold uppercase tracking-widest bg-[#0D3322] text-[#F3C68F] px-3 py-1 rounded-full" data-i18n="passportBadge">Digital Passport MVP</span> <span id="passport-plan-chip" class="text-xs font-bold bg-[#F3C68F]/40 text-[#0D3322] px-3 py-1 rounded-full border border-[#0D3322]/20 ml-1"></span>
+                        <span class="text-xs font-extrabold uppercase tracking-widest bg-[#0D3322] text-[#F3C68F] px-3 py-1 rounded-full" data-i18n="passportBadge">Digital Passport MVP</span>
                         <h2 id="passport-title" class="font-serif text-2xl sm:text-3xl font-bold text-[#0D3322] mt-2" data-i18n="passportTitle">Hộ chiếu Trải nghiệm HueLocal Pass</h2>
                         <p id="passport-subtitle" class="text-xs sm:text-sm text-black/80 mt-1" data-i18n="passportSubtitle">Lưu giữ hành trình, dấu mốc văn hóa và đổi ưu đãi từ đối tác địa phương.</p>
                     </div>
@@ -541,6 +511,10 @@ header nav button:active,
                                     <p class="text-[11px] text-cream/85 mt-0.5" data-i18n="refDesc">
                                         Chia sẻ mã Hộ chiếu của bạn: Bạn nhận +25 pts mỗi lượt giới thiệu hợp lệ, bạn bè nhận ngay +15 pts quà chào mừng.
                                     </p>
+                                </div>
+                                <div class="text-left sm:text-right shrink-0">
+                                    <span class="text-[11px] text-cream/70 block" data-i18n="refCountLabel">Đã giới thiệu</span>
+                                    <span class="font-black text-base text-[#F3C68F]"><span id="referral-count">0</span> <span data-i18n="refCountUnit">/ 10 bạn</span></span>
                                 </div>
                             </div>
 
@@ -855,22 +829,6 @@ header nav button:active,
         </div>
     </section>
 
-    <!-- 7b. GÓI HUELOCAL PASS -->
-    <section id="plans" class="py-16 px-4 container mx-auto max-w-6xl relative z-10">
-        <div class="text-center space-y-3 mb-10">
-            <span class="text-xs font-extrabold uppercase tracking-widest bg-[#0D3322] text-[#F3C68F] px-3 py-1 rounded-full" data-i18n="plansBadge">Chọn gói HueLocal Pass</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#0D3322]" data-i18n="plansTitle">Chọn gói phù hợp với hành trình của bạn</h2>
-            <p class="text-black/80 font-medium text-sm max-w-2xl mx-auto" data-i18n="plansSubtitle">Bắt đầu miễn phí, nâng cấp khi bạn muốn khám phá Huế sâu hơn.</p>
-            <div class="inline-flex items-center gap-1 bg-white/90 border border-[#0D3322]/15 rounded-full p-1.5 shadow">
-                <button id="bill-monthly" type="button" onclick="setBilling('monthly')" class="px-5 py-1.5 rounded-full text-sm font-bold transition" data-i18n="billMonthly">Hàng tháng</button>
-                <button id="bill-yearly" type="button" onclick="setBilling('yearly')" class="px-5 py-1.5 rounded-full text-sm font-bold transition inline-flex items-center gap-2"><span data-i18n="billYearly">Hàng năm</span><span class="text-[10px] bg-[#F3C68F] text-[#0D3322] rounded-full px-2 py-0.5 font-extrabold" data-i18n="billSave">Tiết kiệm ~2 tháng</span></button>
-            </div>
-        </div>
-        <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch pt-3"></div>
-        <p id="plans-msg" class="text-center text-sm font-bold text-[#0D3322] mt-6 min-h-[1.25rem]"></p>
-        <p class="text-center text-xs text-black/60 mt-1" data-i18n="plansNote">Giá minh họa cho bản thử nghiệm. Thanh toán sẽ được tích hợp khi ra mắt chính thức.</p>
-    </section>
-
     <!-- 8. ĐẶT TRẢI NGHIỆM -->
     <section id="contact" class="py-16 px-4 container mx-auto max-w-3xl relative z-10">
         <div class="bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-2xl border border-[#0D3322]/15">
@@ -983,7 +941,7 @@ header nav button:active,
                             <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded"></span>
                         </div>
                         <div class="text-center sm:text-left space-y-2">
-                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member1Role">Founder</span>
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member1Role">Leader</span>
                             <h3 class="text-xl font-bold text-[#0D3322]">Nguyễn Phan Hoài Bảo</h3>
                             <p id="member-desc-1" class="text-xs text-black leading-relaxed" data-i18n="member1Desc">Định hướng chiến lược, điều phối hoạt động chung và dẫn dắt đội ngũ phát triển dự án HueLocal.</p>
                         </div>
@@ -993,7 +951,7 @@ header nav button:active,
                             <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded"></span>
                         </div>
                         <div class="text-center sm:text-left space-y-2">
-                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member2Role">Co-founder</span>
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member2Role">Profile picture</span>
                             <h3 class="text-xl font-bold text-[#0D3322]">Phạm Gia Hiếu</h3>
                             <p id="member-desc-2" class="text-xs text-black leading-relaxed" data-i18n="member2Desc">Thiết kế giao diện, hình ảnh thương hiệu và định hình phong cách thẩm mỹ mang đậm dấu ấn Cố đô.</p>
                         </div>
@@ -1003,7 +961,7 @@ header nav button:active,
                             <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded"></span>
                         </div>
                         <div class="text-center sm:text-left space-y-2">
-                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member3Role">Co-founder</span>
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member3Role">Manager</span>
                             <h3 class="text-xl font-bold text-[#0D3322]">Hồ Hùng</h3>
                             <p id="member-desc-3" class="text-xs text-black leading-relaxed" data-i18n="member3Desc">Quản lý vận hành, kế hoạch triển khai và kết nối các đối tác dịch vụ trong hệ sinh thái.</p>
                         </div>
@@ -1013,7 +971,7 @@ header nav button:active,
                             <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded"></span>
                         </div>
                         <div class="text-center sm:text-left space-y-2">
-                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member4Role">Co-founder</span>
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member4Role">Media leader</span>
                             <h3 class="text-xl font-bold text-[#0D3322]">Ngô Hoàng Minh Đạt</h3>
                             <p id="member-desc-4" class="text-xs text-black leading-relaxed" data-i18n="member4Desc">Dẫn dắt chiến lược truyền thông, kỹ thuật hệ thống web, lập trình CMS và tích hợp dữ liệu.</p>
                         </div>
@@ -1650,8 +1608,6 @@ header nav button:active,
                     el.innerText = t[key];
                 }
             });
-
-            if (typeof renderPlans === 'function') renderPlans();
 
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
                 const key = el.getAttribute('data-i18n-placeholder');
@@ -2530,7 +2486,6 @@ header nav button:active,
             document.getElementById('passport-holder-name').innerText = p.holderName;
             document.getElementById('passport-id-code').innerText = '#' + p.code;
             document.getElementById('passport-points').innerText = p.points;
-            if (typeof renderPlans === 'function') renderPlans();
             document.getElementById('mobile-pts-badge').innerText = p.points + ' pts';
             document.getElementById('passport-stamps-count').innerText = p.completedSpots.length;
             document.getElementById('passport-total-spots').innerText = spotsData.length;
@@ -2943,9 +2898,100 @@ header nav button:active,
         function openAdminLogin() {
             document.getElementById('adminLoginModal').classList.remove('hidden');
         }
-})();
-</script>
-<script src="huelocal-pages.js" defer></script>
-<script src="huelocal-fx.js" defer></script>
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('adminEmailInput').value;
+            const pass = document.getElementById('adminPassInput').value;
+            if (email === 'admin@huelocal.vn' && pass === '123456') {
+                closeModal('adminLoginModal');
+                renderAdminTables();
+                document.getElementById('adminDashboardModal').classList.remove('hidden');
+            } else {
+                showNotice(tr('adminWrongCreds', 'Sai tài khoản hoặc mật khẩu! Vui lòng dùng: admin@huelocal.vn / 123456'));
+            }
+        }
+
+        function logoutAdmin() {
+            closeModal('adminDashboardModal');
+        }
+
+        function deleteRecord(type, index) {
+            if (pendingDeleteRecord && pendingDeleteRecord.type === type && pendingDeleteRecord.index === index) {
+                if (type === 'booking') db.bookings.splice(index, 1);
+                if (type === 'partner') db.partners.splice(index, 1);
+                pendingDeleteRecord = null;
+                saveDB();
+                renderAdminTables();
+                showNotice(tr('adminDeletedNotice', 'Đã xóa bản ghi thành công.'));
+                return;
+            }
+            pendingDeleteRecord = { type, index };
+            showNotice(tr('adminConfirmDelete', 'Bấm "Xóa" thêm một lần nữa để xác nhận xóa mục này.'));
+            setTimeout(() => {
+                pendingDeleteRecord = null;
+            }, 4000);
+        }
+
+        function renderAdminTables() {
+            document.getElementById('countBookings').innerText = db.bookings.length;
+            document.getElementById('tableBookingsBody').innerHTML = db.bookings.map((item, idx) => `
+                <tr class="border-b border-cream">
+                    <td class="p-3 font-bold">${item["Ho Ten"]}</td>
+                    <td class="p-3">${item["Lien He"]}</td>
+                    <td class="p-3">${item["Ngay Di"] || '-'}</td>
+                    <td class="p-3">${item["So Khach"] || '-'}</td>
+                    <td class="p-3 text-[#0D3322] font-semibold">${item["Loi Nhan"] || '-'}</td>
+                    <td class="p-3">${item["Thoi Gian"]}</td>
+                    <td class="p-3 text-center"><button onclick="deleteRecord('booking', ${idx})" class="text-red-600 font-bold">Xóa</button></td>
+                </tr>
+            `).join('') || '<tr><td colspan="7" class="p-4 text-center text-black/50">Chưa có yêu cầu đặt trải nghiệm nào.</td></tr>';
+
+            document.getElementById('countPartners').innerText = db.partners.length;
+            document.getElementById('tablePartnersBody').innerHTML = db.partners.map((p, idx) => `
+                <tr class="border-b border-cream">
+                    <td class="p-3 font-bold">${p.bizName}</td>
+                    <td class="p-3">${p.type}</td>
+                    <td class="p-3">${p.contact}</td>
+                    <td class="p-3">${p.time}</td>
+                    <td class="p-3 text-center"><button onclick="deleteRecord('partner', ${idx})" class="text-red-600 font-bold">Xóa</button></td>
+                </tr>
+            `).join('') || '<tr><td colspan="5" class="p-4 text-center text-black/50">Chưa có đăng ký đối tác mới.</td></tr>';
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const urlLang = (params.get('lang') || '').toLowerCase();
+            const savedLang = (localStorage.getItem('huelocal_manual_lang') || 'vi').toLowerCase();
+            if (urlLang && typeof HUELOCAL_I18N !== 'undefined' && HUELOCAL_I18N[urlLang]) {
+                currentLang = urlLang;
+            } else if (typeof HUELOCAL_I18N !== 'undefined' && HUELOCAL_I18N[savedLang]) {
+                currentLang = savedLang;
+            } else {
+                currentLang = 'vi';
+            }
+
+            applyManualTranslations();
+            selectGreenTour(currentGreenTourKey);
+            renderExploreGrid(currentExploreFilter);
+            renderPassport();
+            selectRoute(currentRouteKey);
+
+            const matchedSpotId = resolveSpotFromParam(params.get('qr'));
+            if (matchedSpotId) {
+                openPlaceDetail(matchedSpotId, true);
+            }
+
+            const refParam = params.get('ref');
+            if (refParam && !db.passport.referredBy) {
+                const cleanRef = refParam.trim().toUpperCase().replace(/^#/, '');
+                const refInput = document.getElementById('input-referral-code');
+                if (refInput && cleanRef !== db.passport.code) {
+                    refInput.value = cleanRef;
+                    document.getElementById('passport')?.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    </script>
 </body>
 </html>
