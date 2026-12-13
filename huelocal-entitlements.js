@@ -452,30 +452,29 @@
     }
 
     window.HL_cmsSetPlan = function (planId) {
-        if (typeof window.choosePlan === 'function') {
-            window.choosePlan(planId);
-        } else if (typeof db !== 'undefined' && db.passport) {
-            db.passport.plan = planId;
-            if (typeof saveDB === 'function') saveDB();
-        }
-        renderCmsEntitlementStatus();
-    };
+    // 1. Lưu trực tiếp vào localStorage
+    let p = {};
+    try {
+        p = JSON.parse(localStorage.getItem('huelocal_passport') || '{}');
+    } catch (_) {}
+    p.plan = planId;
+    localStorage.setItem('huelocal_passport', JSON.stringify(p));
 
-    window.HL_scrollToPlans = scrollToPlans;
-
-    function initEntitlements() {
-        hookExistingFunctions();
-        injectPremiumAiPlannerBar();
-        updateAiQuotaBadge();
-        applyExploreEntitlements();
-        applyPassportEntitlements();
-        renderPremiumMissionsSection();
-        renderCmsEntitlementStatus();
+    // 2. Đồng bộ với biến db toàn cục nếu có
+    if (typeof db !== 'undefined' && db.passport) {
+        db.passport.plan = planId;
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initEntitlements);
-    } else {
-        initEntitlements();
+    // 3. Cập nhật lại toàn bộ giao diện (CMS + Bảng gói + Hộ chiếu + AI + QR Quest)
+    renderCmsEntitlementStatus();
+    if (typeof window.renderPlans === 'function') window.renderPlans();
+    if (typeof window.renderExploreGrid === 'function') window.renderExploreGrid();
+    if (typeof window.renderPassport === 'function') window.renderPassport();
+    updateAiQuotaBadge();
+    renderPremiumAiPlannerBar();
+    renderPremiumMissionsSection();
+
+    if (typeof showNotice === 'function') {
+        showNotice(`Đã chuyển sang gói ${planId.toUpperCase()} thành công!`);
     }
-})();
+};
