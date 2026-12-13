@@ -1,26 +1,17 @@
 /* ==========================================================================
- * HueLocal Pass - Auto Entitlement & Plan Gate (Standalone)
- * Tự động khóa / mở khóa real-time theo gói (free / plus / premium)
- * và chu kỳ (monthly / yearly) hiện tại.
- *
- * Thuộc tính hỗ trợ trên thẻ HTML:
- *  - data-min-plan="free|plus|premium"
- *  - data-min-cycle="monthly|yearly" (tùy chọn)
- *  - data-lock-mode="blur|hide" (mặc định: "blur")
+ * HueLocal Pass - Standalone Entitlements & CMS Plan Switcher
+ * - Đọc: data-min-plan="free|plus|premium", data-min-cycle="monthly|yearly",
+ *        data-lock-mode="blur|hide" (mặc định: "blur")
+ * - Tự render 3 nút bấm Free / Plus / Premium vào #cms-entitlement-bar
+ *   (hoặc tự chèn đầu #adminDashboardModal nếu không có #cms-entitlement-bar)
+ * - Bấm nút nào -> cấp/chuyển quyền theo gói đó và áp dụng ngay lập tức.
  * ========================================================================== */
 (function (global) {
     'use strict';
 
-    const PLAN_RANK = {
-        free: 0,
-        plus: 1,
-        premium: 2
-    };
-
-    const CYCLE_RANK = {
-        monthly: 0,
-        yearly: 1
-    };
+    const PLANS = ['free', 'plus', 'premium'];
+    const PLAN_RANK = { free: 0, plus: 1, premium: 2 };
+    const CYCLE_RANK = { monthly: 0, yearly: 1 };
 
     function getCurrentPlan() {
         try {
@@ -36,6 +27,30 @@
             }
         } catch (_) {}
         return 'free';
+    }
+
+    function setCurrentPlan(planId) {
+        const valid = PLAN_RANK[planId] !== undefined ? planId : 'free';
+        try {
+            if (global.db && global.db.passport) {
+                global.db.passport.plan = valid;
+                if (typeof global.saveDB === 'function') global.saveDB();
+            }
+            const raw = global.localStorage.getItem('huelocal_passport');
+            const parsed = raw ? JSON.parse(raw) : {};
+            parsed.plan = valid;
+            global.localStorage.setItem('huelocal_passport', JSON.stringify(parsed));
+        } catch (_) {}
+
+        if (typeof global.renderPlans === 'function') {
+            global.renderPlans();
+        }
+        applyEntitlements();
+        renderCmsBar();
+
+        if (typeof global.showNotice === 'function') {
+            global.showNotice('Đã cấp quyền gói ' + valid.toUpperCase() + '.');
+        }
     }
 
     function getCurrentCycle() {
@@ -105,15 +120,62 @@
                 align-items: center;
                 gap: 6px;
             }
-            .hl-ent-gate-btn:hover { filter: brightness(1.05); }
+            .hl-cms-ent-box {
+                background: #ffffff;
+                border: 1px solid rgba(13, 51, 34, 0.15);
+                border-radius: 24px;
+                padding: 20px 24px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+            }
+            .hl-cms-ent-title {
+                font-weight: 700;
+                color: #0D3322;
+                font-size: 15px;
+            }
+            .hl-cms-ent-sub {
+                font-size: 12px;
+                color: rgba(0, 0, 0, 0.65);
+                margin-top: 2px;
+            }
+            .hl-cms-ent-btns {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+            .hl-cms-plan-btn {
+                padding: 8px 16px;
+                border-radius: 12px;
+                font-size: 12px;
+                font-weight: 800;
+                cursor: pointer;
+                border: 1px solid rgba(13, 51, 34, 0.25);
+                background: #F5F0E6;
+                color: #0D3322;
+                transition: all .18s ease;
+            }
+            .hl-cms-plan-btn:hover {
+                background: rgba(13, 51, 34, 0.1);
+            }
+            .hl-cms-plan-btn.is-active {
+                background: #0D3322;
+                color: #F3C68F;
+                border-color: #0D3322;
+                box-shadow: 0 6px 14px rgba(13, 51, 34, 0.22);
+            }
         `;
         document.head.appendChild(style);
     }
 
     function buildBadgeText(minPlan, minCycle) {
         const planLabel = (minPlan || 'plus').toUpperCase();
-        const cycleLabel = minCycle === 'yearly' ? ' • Chu kỳ Hàng năm (Yearly)' : '';
-        return `Yêu cầu gói ${planLabel}${cycleLabel} để mở khóa`;
+        const cycleLabel = minCycle === 'yearly' ? ' • Hàng năm (Yearly)' : '';
+        return 'Yêu cầu gói ' + planLabel + cycleLabel + ' để mở khóa';
     }
 
     function applyToElement(el, minPlan, minCycle, lockMode, unlocked) {
@@ -140,10 +202,11 @@
         if (!existingBadge && el.parentNode) {
             const badge = document.createElement('div');
             badge.className = 'hl-ent-gate-badge';
-            badge.innerHTML = `
-                <span><i class="fa-solid fa-lock" style="color:#F3C68F;margin-right:6px;"></i><strong>${buildBadgeText(minPlan, minCycle)}</strong></span>
-                <a href="#plans" class="hl-ent-gate-btn"><i class="fa-solid fa-crown"></i> Nâng cấp gói</a>
-            `;
+            badge.innerHTML =
+                '<span><i class="fa-solid fa-lock" style="color:#F3C68F;margin-right:6px;"></i><strong>' +
+                buildBadgeText(minPlan, minCycle) +
+                '</strong></span>' +
+                '<a href="#plans" class="hl-ent-gate-btn"><i class="fa-solid fa-crown"></i> Nâng cấp gói</a>';
             el.parentNode.insertBefore(badge, el);
         } else if (existingBadge) {
             existingBadge.querySelector('strong').textContent = buildBadgeText(minPlan, minCycle);
@@ -165,6 +228,51 @@
         });
     }
 
+    function ensureCmsContainer() {
+        let mount = document.getElementById('cms-entitlement-bar');
+        if (mount) return mount;
+
+        const adminModal = document.getElementById('adminDashboardModal');
+        if (!adminModal) return null;
+        const body = adminModal.querySelector('.overflow-y-auto');
+        if (!body) return null;
+
+        mount = document.createElement('div');
+        mount.id = 'cms-entitlement-bar';
+        body.appendChild(mount);
+        return mount;
+    }
+
+    function renderCmsBar() {
+        ensureStyle();
+        const mount = ensureCmsContainer();
+        if (!mount) return;
+
+        const curPlan = getCurrentPlan();
+        const curCycle = getCurrentCycle();
+
+        mount.innerHTML =
+            '<div class="hl-cms-ent-box">' +
+                '<div>' +
+                    '<div class="hl-cms-ent-title">3. Cấp quyền theo gói (CMS)</div>' +
+                    '<div class="hl-cms-ent-sub">Gói hiện tại: <strong>' + curPlan.toUpperCase() + '</strong> • Chu kỳ: <strong>' + curCycle + '</strong></div>' +
+                '</div>' +
+                '<div class="hl-cms-ent-btns">' +
+                    PLANS.map((p) => {
+                        const activeClass = p === curPlan ? ' is-active' : '';
+                        const label = p.charAt(0).toUpperCase() + p.slice(1);
+                        return '<button type="button" data-grant-plan="' + p + '" class="hl-cms-plan-btn' + activeClass + '">' + label + '</button>';
+                    }).join('') +
+                '</div>' +
+            '</div>';
+
+        mount.querySelectorAll('[data-grant-plan]').forEach((btn) => {
+            btn.onclick = function () {
+                setCurrentPlan(this.getAttribute('data-grant-plan'));
+            };
+        });
+    }
+
     function hookPlanActions() {
         if (typeof global.setBilling === 'function' && !global.setBilling.__hlWrapped) {
             const origSetBilling = global.setBilling;
@@ -172,6 +280,7 @@
                 global.__HUELOCAL_BILLING_CYCLE__ = b === 'yearly' ? 'yearly' : 'monthly';
                 const res = origSetBilling.apply(this, arguments);
                 applyEntitlements();
+                renderCmsBar();
                 return res;
             };
             wrappedBilling.__hlWrapped = true;
@@ -183,6 +292,7 @@
             const wrappedChoose = function (id) {
                 const res = origChoosePlan.apply(this, arguments);
                 applyEntitlements();
+                renderCmsBar();
                 return res;
             };
             wrappedChoose.__hlWrapped = true;
@@ -192,22 +302,28 @@
 
     document.addEventListener('DOMContentLoaded', function () {
         hookPlanActions();
+        renderCmsBar();
         applyEntitlements();
     });
 
     window.addEventListener('load', function () {
         hookPlanActions();
+        renderCmsBar();
         applyEntitlements();
     });
 
-    // Đồng bộ nếu tab khác đổi gói trong localStorage
     window.addEventListener('storage', function (e) {
-        if (e.key === 'huelocal_passport') applyEntitlements();
+        if (e.key === 'huelocal_passport') {
+            applyEntitlements();
+            renderCmsBar();
+        }
     });
 
     global.HueLocalEntitlements = {
         apply: applyEntitlements,
+        renderCmsBar,
         getCurrentPlan,
+        setCurrentPlan,
         getCurrentCycle,
         isUnlocked
     };
