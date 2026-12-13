@@ -1257,57 +1257,7 @@ header nav button:active,
                         </table>
                     </div>
                 </div>
-                <!-- 3. Quản lý Phân quyền Gói & Chu kỳ (CMS Entitlements) -->
-                <div class="bg-white p-6 rounded-3xl shadow-lg border border-[#0D3322]/15 space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <h4 class="font-bold text-[#0D3322] text-base">3. Phân quyền Gói & Chu kỳ (Entitlements)</h4>
-                            <p class="text-xs text-black/70">Cấu hình nhanh quyền truy cập theo <code>id</code> hoặc <code>selector</code> (VD: <code>green-tourism</code>, <code>ai-companion</code>, <code>map-section</code>...).</p>
-                        </div>
-                        <span class="text-[11px] font-bold bg-cream text-[#0D3322] px-3 py-1 rounded-full border border-[#0D3322]/20">
-                            Gói hiện tại: <strong id="cms-current-plan-label">free</strong> • <span id="cms-current-cycle-label">monthly</span>
-                        </span>
-                    </div>
-
-                    <form onsubmit="handleCmsSaveEntitlement(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-xs">
-                        <input type="text" id="cms-ent-target" required placeholder="ID hoặc selector (VD: ai-companion)"
-                            class="sm:col-span-2 bg-cream border border-[#0D3322]/20 rounded-xl px-3 py-2.5 text-black focus:outline-none focus:border-[#0D3322]">
-                        <select id="cms-ent-plan" class="bg-cream border border-[#0D3322]/20 rounded-xl px-3 py-2.5 font-semibold text-black">
-                            <option value="free">Min Plan: Free</option>
-                            <option value="plus" selected>Min Plan: Plus</option>
-                            <option value="premium">Min Plan: Premium</option>
-                        </select>
-                        <select id="cms-ent-cycle" class="bg-cream border border-[#0D3322]/20 rounded-xl px-3 py-2.5 font-semibold text-black">
-                            <option value="">Cycle: Bất kỳ</option>
-                            <option value="yearly">Cycle: Yearly (Hàng năm)</option>
-                            <option value="monthly">Cycle: Monthly (Hàng tháng)</option>
-                        </select>
-                        <div class="flex gap-2">
-                            <select id="cms-ent-mode" class="flex-1 bg-cream border border-[#0D3322]/20 rounded-xl px-2.5 py-2.5 font-semibold text-black">
-                                <option value="blur">Blur</option>
-                                <option value="hide">Hide</option>
-                            </select>
-                            <button type="submit" class="bg-[#0D3322] text-[#F3C68F] px-3.5 py-2.5 rounded-xl font-extrabold hover:opacity-95 transition shrink-0">
-                                Lưu
-                            </button>
-                        </div>
-                    </form>
-
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-xs text-black">
-                            <thead class="bg-cream text-[#0D3322] font-bold uppercase">
-                                <tr>
-                                    <th class="p-3">Mục (ID / Selector)</th>
-                                    <th class="p-3">Gói tối thiểu</th>
-                                    <th class="p-3">Chu kỳ</th>
-                                    <th class="p-3">Chế độ khóa</th>
-                                    <th class="p-3 text-center">Thao tác</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tableEntitlementsBody" class="divide-y divide-cream"></tbody>
-                        </table>
-                    </div>
-                </div>
+                <div id="cms-entitlement-bar"></div>
             </div>
         </div>
     </div>
@@ -3149,7 +3099,8 @@ header nav button:active,
     window.renderPlans();
 })();
 </script>
-<script src="huelocal-pages.js" defer></script>
-<script src="huelocal-fx.js" defer></script>
+    <script src="huelocal-pages.js" defer></script>
+    <script src="huelocal-fx.js" defer></script>
+    <script src="huelocal-entitlements.js" defer></script>
 </body>
 </html>
