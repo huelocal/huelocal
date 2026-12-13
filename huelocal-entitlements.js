@@ -4,6 +4,7 @@
 (function () {
     const FREE_DAILY_AI_LIMIT = 5;
     const FREE_ALLOWED_SPOTS = ['dainoi', 'nonla', 'huong', 'thienmu', 'colau', 'vongcanh'];
+    const VALID_PLANS = ['free', 'plus', 'premium'];
 
     const PREMIUM_SPECIAL_MISSIONS = [
         {
@@ -40,13 +41,42 @@
         }
     ];
 
-    function getCurrentPlan() {
+    function normalizePlan(rawPlan) {
+        const val = String(rawPlan || 'free').toLowerCase().trim();
+        return VALID_PLANS.includes(val) ? val : 'free';
+    }
+
+    function readPassportStorage() {
         try {
-            const p = JSON.parse(localStorage.getItem('huelocal_passport') || '{}');
-            return p.plan || 'free';
+            return JSON.parse(localStorage.getItem('huelocal_passport') || '{}') || {};
         } catch (_) {
-            return 'free';
+            return {};
         }
+    }
+
+    function getCurrentPlan() {
+        if (typeof db !== 'undefined' && db && db.passport && db.passport.plan) {
+            return normalizePlan(db.passport.plan);
+        }
+        const p = readPassportStorage();
+        return normalizePlan(p.plan);
+    }
+
+    function persistPlan(planId) {
+        const nextPlan = normalizePlan(planId);
+        const p = readPassportStorage();
+        p.plan = nextPlan;
+        localStorage.setItem('huelocal_passport', JSON.stringify(p));
+
+        if (typeof db !== 'undefined' && db && db.passport) {
+            db.passport.plan = nextPlan;
+        }
+        if (typeof saveDB === 'function') {
+            try {
+                saveDB();
+            } catch (_) {}
+        }
+        return nextPlan;
     }
 
     function getTodayKey() {
@@ -108,7 +138,6 @@
         box.id = 'premium-ai-planner-box';
         box.className = 'bg-white/10 border border-[#F3C68F]/40 rounded-2xl p-4 space-y-3';
         chatBox.parentElement.insertBefore(box, chatBox);
-        renderPremiumAiPlannerBar();
     }
 
     function renderPremiumAiPlannerBar() {
@@ -189,7 +218,7 @@
 
         const plan = getCurrentPlan();
         const isPremium = plan === 'premium';
-        const completedSpots = (typeof db !== 'undefined' && db.passport && Array.isArray(db.passport.completedSpots))
+        const completedSpots = (typeof db !== 'undefined' && db && db.passport && Array.isArray(db.passport.completedSpots))
             ? db.passport.completedSpots : [];
 
         wrapper.innerHTML = `
@@ -238,22 +267,25 @@
     function applyExploreEntitlements() {
         const plan = getCurrentPlan();
         const isFree = plan === 'free';
-        if (typeof spotsData === 'undefined') return;
+        if (typeof spotsData === 'undefined' || !Array.isArray(spotsData)) return;
 
+        const filteredSpots = spotsData.filter(spot =>
+            typeof currentExploreFilter === 'undefined' || currentExploreFilter === 'all' || spot.category === currentExploreFilter
+        );
         const cards = document.querySelectorAll('#explore-grid .explore-card');
-        let idx = 0;
-        spotsData.forEach(spot => {
-            if (typeof currentExploreFilter !== 'undefined' && currentExploreFilter !== 'all' && spot.category !== currentExploreFilter) {
-                return;
-            }
-            const card = cards[idx++];
+
+        filteredSpots.forEach((spot, i) => {
+            const card = cards[i];
             if (!card) return;
+
+            card.classList.remove('opacity-75');
+            card.querySelectorAll('.hl-lock-pill').forEach(el => el.remove());
 
             const lockedForFree = isFree && !FREE_ALLOWED_SPOTS.includes(spot.id);
             if (lockedForFree) {
                 card.classList.add('opacity-75');
                 const imgBox = card.querySelector('div > div');
-                if (imgBox && !imgBox.querySelector('.hl-lock-pill')) {
+                if (imgBox) {
                     imgBox.insertAdjacentHTML('beforeend', `
                         <span class="hl-lock-pill absolute inset-0 bg-black/55 flex items-center justify-center text-center p-3">
                             <span class="bg-[#F3C68F] text-[#0D3322] text-[11px] font-extrabold px-3 py-1.5 rounded-full shadow">
@@ -263,8 +295,15 @@
                     `);
                 }
                 card.onclick = (ev) => {
+                    ev.preventDefault();
                     ev.stopPropagation();
                     scrollToPlans('Plus');
+                };
+            } else {
+                card.onclick = () => {
+                    if (typeof window.openPlaceDetail === 'function') {
+                        window.openPlaceDetail(spot.id);
+                    }
                 };
             }
         });
@@ -274,10 +313,13 @@
     function applyPassportEntitlements() {
         const plan = getCurrentPlan();
 
+        document.getElementById('prem-exclusive-badge')?.remove();
+        document.getElementById('prem-vip-perk')?.remove();
+
         const bContainer = document.getElementById('badges-container');
-        if (bContainer && !document.getElementById('prem-exclusive-badge')) {
+        if (bContainer) {
             const isPrem = plan === 'premium';
-            const pts = (typeof db !== 'undefined' && db.passport) ? db.passport.points : 0;
+            const pts = (typeof db !== 'undefined' && db && db.passport) ? Number(db.passport.points || 0) : 0;
             const unlocked = isPrem && pts >= 80;
             bContainer.insertAdjacentHTML('beforeend', `
                 <div id="prem-exclusive-badge" class="col-span-2 sm:col-span-4 p-3 rounded-xl border ${isPrem ? 'bg-[#0D3322] text-cream border-[#F3C68F]' : 'bg-white/50 border-dashed border-[#0D3322]/30'} flex items-center justify-between gap-3">
@@ -301,10 +343,11 @@
         if (rContainer) {
             if (plan === 'free') {
                 rContainer.querySelectorAll('button').forEach(btn => {
+                    if (btn.closest('#prem-vip-perk')) return;
                     btn.outerHTML = `<button type="button" onclick="window.HL_scrollToPlans('Plus')" class="bg-[#F3C68F] text-[#0D3322] px-3 py-1 rounded-lg text-[11px] font-extrabold"><i class="fa-solid fa-lock mr-1"></i> Mở ở Plus</button>`;
                 });
             }
-            if (plan === 'premium' && !document.getElementById('prem-vip-perk')) {
+            if (plan === 'premium') {
                 rContainer.insertAdjacentHTML('beforeend', `
                     <div id="prem-vip-perk" class="sm:col-span-2 p-3.5 rounded-xl border-2 border-[#0D3322] bg-[#0D3322] text-cream flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
@@ -320,7 +363,27 @@
         }
     }
 
+    function refreshAllEntitlementViews() {
+        if (typeof window.renderPlans === 'function') window.renderPlans();
+        if (typeof window.renderExploreGrid === 'function') {
+            window.renderExploreGrid();
+        } else {
+            applyExploreEntitlements();
+        }
+        if (typeof window.renderPassport === 'function') {
+            window.renderPassport();
+        } else {
+            applyPassportEntitlements();
+        }
+        renderPremiumMissionsSection();
+        updateAiQuotaBadge();
+        renderPremiumAiPlannerBar();
+        renderCmsEntitlementStatus();
+    }
+
     /* ================= 5. HOOK VÀO CÁC HÀM CÓ SẴN ================= */
+    let isSyncingFromHook = false;
+
     function hookExistingFunctions() {
         if (typeof window.applyManualTranslations === 'function' && !window.applyManualTranslations._hlWrapped) {
             const origApplyLang = window.applyManualTranslations;
@@ -391,14 +454,17 @@
 
         if (typeof window.choosePlan === 'function' && !window.choosePlan._hlWrapped) {
             const origChoosePlan = window.choosePlan;
-            window.choosePlan = function () {
+            window.choosePlan = function (planId) {
                 const res = origChoosePlan.apply(this, arguments);
-                if (typeof window.renderExploreGrid === 'function') window.renderExploreGrid();
-                if (typeof window.renderPassport === 'function') window.renderPassport();
-                updateAiQuotaBadge();
-                renderPremiumAiPlannerBar();
-                renderPremiumMissionsSection();
-                renderCmsEntitlementStatus();
+                if (planId) persistPlan(planId);
+                if (!isSyncingFromHook) {
+                    isSyncingFromHook = true;
+                    try {
+                        refreshAllEntitlementViews();
+                    } finally {
+                        isSyncingFromHook = false;
+                    }
+                }
                 return res;
             };
             window.choosePlan._hlWrapped = true;
@@ -452,29 +518,35 @@
     }
 
     window.HL_cmsSetPlan = function (planId) {
-    // 1. Lưu trực tiếp vào localStorage
-    let p = {};
-    try {
-        p = JSON.parse(localStorage.getItem('huelocal_passport') || '{}');
-    } catch (_) {}
-    p.plan = planId;
-    localStorage.setItem('huelocal_passport', JSON.stringify(p));
+        const nextPlan = persistPlan(planId);
 
-    // 2. Đồng bộ với biến db toàn cục nếu có
-    if (typeof db !== 'undefined' && db.passport) {
-        db.passport.plan = planId;
+        isSyncingFromHook = true;
+        try {
+            refreshAllEntitlementViews();
+        } finally {
+            isSyncingFromHook = false;
+        }
+
+        if (typeof showNotice === 'function') {
+            showNotice(`Đã chuyển sang gói ${nextPlan.toUpperCase()} thành công!`);
+        }
+    };
+
+    window.HL_scrollToPlans = scrollToPlans;
+
+    function initEntitlements() {
+        hookExistingFunctions();
+        injectPremiumAiPlannerBar();
+        updateAiQuotaBadge();
+        applyExploreEntitlements();
+        applyPassportEntitlements();
+        renderPremiumMissionsSection();
+        renderCmsEntitlementStatus();
     }
 
-    // 3. Cập nhật lại toàn bộ giao diện (CMS + Bảng gói + Hộ chiếu + AI + QR Quest)
-    renderCmsEntitlementStatus();
-    if (typeof window.renderPlans === 'function') window.renderPlans();
-    if (typeof window.renderExploreGrid === 'function') window.renderExploreGrid();
-    if (typeof window.renderPassport === 'function') window.renderPassport();
-    updateAiQuotaBadge();
-    renderPremiumAiPlannerBar();
-    renderPremiumMissionsSection();
-
-    if (typeof showNotice === 'function') {
-        showNotice(`Đã chuyển sang gói ${planId.toUpperCase()} thành công!`);
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initEntitlements);
+    } else {
+        initEntitlements();
     }
-};
+})();
