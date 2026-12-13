@@ -4,9 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HueLocal Pass - Explore Hue. Collect Experiences. Live Local.</title>
+    <meta name="description" content="Hộ chiếu số kết nối &amp; khám phá văn hóa bản địa Huế. Quét mã QR tại điểm đến, tích lũy HuePoints, mở khóa huy hiệu và nhận ưu đãi bản địa.">
+
     <link rel="icon" type="image/jpeg" href="avthuelocal.jpg">
     <link rel="apple-touch-icon" href="https://cdn.phototourl.com/member/2026-11-11-6304de5e-d1b8-4dc5-bc7a-ccb2e60c5df3.png">
-    <meta property="og:image" content="https://cdn.phototourl.com/member/2026-11-11-6304de5e-d1b8-4dc5-bc7a-ccb2e60c5df3.jpg">
+
+    <!-- Open Graph / Zalo / Facebook Share Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HueLocal Pass">
+    <meta property="og:title" content="HueLocal Pass — Explore Hue. Collect Experiences. Live Local.">
+    <meta property="og:description" content="Hộ chiếu số khám phá di sản, làng nghề và du lịch xanh tại Cố đô Huế. Quét QR tích điểm &amp; nhận ưu đãi đối tác bản địa.">
+    <meta property="og:url" content="https://huelocalcpn.github.io/huelocalpass/">
+    <meta property="og:image" content="https://huelocalcpn.github.io/huelocalpass/huelocal-cover.jpg">
+    <meta property="og:image:secure_url" content="https://huelocalcpn.github.io/huelocalpass/huelocal-cover.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="HueLocal Pass - Digital Travel Passport">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HueLocal Pass — Explore Hue. Collect Experiences. Live Local.">
+    <meta name="twitter:description" content="Hộ chiếu số khám phá văn hóa bản địa Huế. Quét mã QR tích HuePoints &amp; trải nghiệm du lịch xanh.">
+    <meta name="twitter:image" content="https://huelocalcpn.github.io/huelocalpass/huelocal-cover.jpg">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="translations.js"></script>
@@ -53,73 +74,98 @@
             animation-play-state: paused;
         }
         /* Khóa cứng ảnh nền banner đặt tour du lịch xanh */
-.green-cta-banner {
-  position: relative;
-  overflow: hidden;
-  background-color: #0D3322;
-  /* Ảnh nhỏ dành cho mobile (mặc định) */
-  background-image:
-    linear-gradient(180deg, rgba(9, 36, 24, 0.32) 0%, rgba(9, 36, 24, 0.88) 100%),
-    url("green-cta-mobile.jpg");
-  background-size: cover, cover !important;
-  background-position: center, center !important;
-  background-repeat: no-repeat, no-repeat !important;
-}
+        .green-cta-banner {
+          position: relative;
+          overflow: hidden;
+          background-color: #0D3322;
+          /* Ảnh nhỏ dành cho mobile (mặc định) */
+          background-image:
+            linear-gradient(180deg, rgba(9, 36, 24, 0.32) 0%, rgba(9, 36, 24, 0.88) 100%),
+            url("green-cta-mobile.jpg");
+          background-size: cover, cover !important;
+          background-position: center, center !important;
+          background-repeat: no-repeat, no-repeat !important;
+        }
 
-@media (min-width: 768px) {
-  .green-cta-banner {
-    /* Ảnh dài/ngang dành cho máy tính */
-    background-image:
-      linear-gradient(90deg, rgba(9, 36, 24, 0.42) 0%, rgba(9, 36, 24, 0.62) 55%, rgba(9, 36, 24, 0.78) 100%),
-      url("green-cta-desktop.jpg");
-    background-size: cover, cover !important;
-    background-position: center, center !important;
-    background-repeat: no-repeat, no-repeat !important;
-  }
-}
+        @media (min-width: 768px) {
+          .green-cta-banner {
+            /* Ảnh dài/ngang dành cho máy tính */
+            background-image:
+              linear-gradient(90deg, rgba(9, 36, 24, 0.42) 0%, rgba(9, 36, 24, 0.62) 55%, rgba(9, 36, 24, 0.78) 100%),
+              url("green-cta-desktop.jpg");
+            background-size: cover, cover !important;
+            background-position: center, center !important;
+            background-repeat: no-repeat, no-repeat !important;
+          }
+        }
         /* Hiệu ứng nổi lên khi đưa chuột vào các mục trên thanh menu */
-header nav a,
-header nav button,
-.nav-link,
-.menu-item {
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 0.22s ease,
-              color 0.22s ease,
-              box-shadow 0.22s ease;
-}
+        header nav a,
+        header nav button,
+        .nav-link,
+        .menu-item {
+          transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                      background-color 0.22s ease,
+                      color 0.22s ease,
+                      box-shadow 0.22s ease;
+        }
 
-header nav a:hover,
-header nav button:hover,
-.nav-link:hover,
-.menu-item:hover {
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 8px 18px rgba(13, 51, 34, 0.16);
-}
+        header nav a:hover,
+        header nav button:hover,
+        .nav-link:hover,
+        .menu-item:hover {
+          transform: translateY(-3px) scale(1.03);
+          box-shadow: 0 8px 18px rgba(13, 51, 34, 0.16);
+        }
 
-header nav a:active,
-header nav button:active,
-.nav-link:active,
-.menu-item:active {
-  transform: translateY(-1px) scale(0.99);
-}
+        header nav a:active,
+        header nav button:active,
+        .nav-link:active,
+        .menu-item:active {
+          transform: translateY(-1px) scale(0.99);
+        }
         /* Dải viền xanh chuối bao quanh mục nổi bật */
-.lime-highlight-box {
-  border: 1.5px solid #A3E635; /* Màu xanh chuối (lime) */
-  background: rgba(163, 230, 53, 0.12); /* Nền xanh chuối mờ nhẹ */
-  border-radius: 14px;
-  padding: 10px 12px;
-  margin-left: -12px;
-  margin-right: -12px;
-  box-shadow: 0 0 12px rgba(163, 230, 53, 0.25);
-  transition: all 0.25s ease;
-}
+        .lime-highlight-box {
+          border: 1.5px solid #A3E635; /* Màu xanh chuối (lime) */
+          background: rgba(163, 230, 53, 0.12); /* Nền xanh chuối mờ nhẹ */
+          border-radius: 14px;
+          padding: 10px 12px;
+          margin-left: -12px;
+          margin-right: -12px;
+          box-shadow: 0 0 12px rgba(163, 230, 53, 0.25);
+          transition: all 0.25s ease;
+        }
 
-.lime-highlight-box:hover {
-  background: rgba(163, 230, 53, 0.18);
-  box-shadow: 0 0 16px rgba(163, 230, 53, 0.4);
-}
-</style>
-
+        .lime-highlight-box:hover {
+          background: rgba(163, 230, 53, 0.18);
+          box-shadow: 0 0 16px rgba(163, 230, 53, 0.4);
+        }
+        /* Hiệu ứng thẻ Gói dịch vụ (Pricing Plans) */
+        .plan-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.28s ease,
+                        border-color 0.28s ease;
+        }
+        .plan-card:hover {
+            transform: translateY(-6px);
+        }
+        @keyframes planShine {
+            0% { transform: translateX(-140%) skewX(-20deg); }
+            100% { transform: translateX(260%) skewX(-20deg); }
+        }
+        .plan-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .plan-shine::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 42%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(243, 198, 143, 0.18), transparent);
+            animation: planShine 4.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+    </style>
 </head>
 <body class="bg-cream text-black font-sans antialiased selection:bg-terracotta selection:text-white relative">
 
@@ -156,9 +202,10 @@ header nav button:active,
                 </div>
             </a>
 
-            <nav class="hidden lg:flex items-center space-x-4 xl:space-x-5 text-sm font-medium">
+            <nav class="hidden lg:flex items-center space-x-3 xl:space-x-4 text-xs xl:text-sm font-medium">
                 <a href="#green-tourism" class="hover:text-[#0D3322] font-bold text-emerald-800 transition flex items-center gap-1"><i class="fa-solid fa-leaf text-xs"></i> <span data-i18n="navGreen">Du lịch xanh</span></a>
                 <a href="#passport" class="hover:text-[#0D3322] font-bold text-[#0D3322] transition" data-i18n="navPassport">Hộ chiếu số</a>
+                <a href="#plans" class="hover:text-[#0D3322] font-bold text-[#0D3322] transition flex items-center gap-1"><i class="fa-solid fa-crown text-xs text-amber-600"></i> <span data-i18n="navPlans">Gói Pass</span></a>
                 <a href="#explore" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navExplore">QR Quest & Điểm đến</a>
                 <a href="#map-section" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navMap">Bản đồ trải nghiệm</a>
                 <a href="#ai-companion" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navAi">AI Đồng hành</a>
@@ -181,6 +228,7 @@ header nav button:active,
         <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-[#0D3322]/10 px-6 py-4 space-y-3 text-sm font-semibold">
             <a href="#green-tourism" onclick="toggleMobileMenu()" class="block text-emerald-800 font-bold" data-i18n="navGreen">Du lịch xanh (Green Tourism)</a>
             <a href="#passport" onclick="toggleMobileMenu()" class="block text-[#0D3322] font-bold" data-i18n="mobilePassportBtn">Hộ chiếu số (Digital Passport)</a>
+            <a href="#plans" onclick="toggleMobileMenu()" class="block text-[#0D3322] font-bold flex items-center gap-1.5"><i class="fa-solid fa-crown text-amber-600 text-xs"></i> <span data-i18n="mobilePlansBtn">Gói HueLocal Pass (Free / Plus / Premium)</span></a>
             <a href="#explore" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobileExploreBtn">QR Quest & Điểm đến</a>
             <a href="#map-section" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobileMapBtn">Bản đồ trải nghiệm</a>
             <a href="#ai-companion" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobileAiBtn">AI Đồng hành & Dịch văn hóa</a>
@@ -389,20 +437,20 @@ header nav button:active,
 
                 <!-- 3. Liên hệ đặt tour du lịch xanh trải nghiệm -->
                 <div class="green-cta-banner text-cream rounded-3xl p-6 sm:p-8 border border-[#F3C68F]/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
-    <div class="relative z-10 space-y-2 max-w-2xl">
-        <span class="text-[11px] font-extrabold uppercase tracking-widest bg-[#F3C68F] text-[#0D3322] px-3 py-1 rounded-full" data-i18n="greenCtaBadge">Đặt trải nghiệm cùng HueLocal</span>
-        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white" data-i18n="greenCtaTitle">Liên hệ đặt tour du lịch xanh trải nghiệm với chúng tôi</h3>
-        <p class="text-xs sm:text-sm text-cream/90 leading-relaxed" data-i18n="greenCtaDesc">
-            Bạn muốn thiết kế lịch trình du lịch xanh riêng cho nhóm bạn, gia đình hoặc đoàn sinh viên/khách quốc tế? Hãy gửi yêu cầu để đội ngũ Local Guide HueLocal tư vấn và đồng hành!
-        </p>
-    </div>
-    <div class="relative z-10 flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
-        <a href="#contact" onclick="prefillGreenTourBooking()" class="bg-[#F3C68F] text-[#0D3322] hover:opacity-95 px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition shadow-lg text-center flex items-center justify-center gap-2">
-            <i class="fa-solid fa-paper-plane"></i>
-            <span data-i18n="greenCtaBtn">Đặt tour du lịch xanh</span>
-        </a>
-    </div>
-</div>
+                    <div class="relative z-10 space-y-2 max-w-2xl">
+                        <span class="text-[11px] font-extrabold uppercase tracking-widest bg-[#F3C68F] text-[#0D3322] px-3 py-1 rounded-full" data-i18n="greenCtaBadge">Đặt trải nghiệm cùng HueLocal</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white" data-i18n="greenCtaTitle">Liên hệ đặt tour du lịch xanh trải nghiệm với chúng tôi</h3>
+                        <p class="text-xs sm:text-sm text-cream/90 leading-relaxed" data-i18n="greenCtaDesc">
+                            Bạn muốn thiết kế lịch trình du lịch xanh riêng cho nhóm bạn, gia đình hoặc đoàn sinh viên/khách quốc tế? Hãy gửi yêu cầu để đội ngũ Local Guide HueLocal tư vấn và đồng hành!
+                        </p>
+                    </div>
+                    <div class="relative z-10 flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
+                        <a href="#contact" onclick="prefillGreenTourBooking()" class="bg-[#F3C68F] text-[#0D3322] hover:opacity-95 px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition shadow-lg text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span data-i18n="greenCtaBtn">Đặt tour du lịch xanh</span>
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -413,7 +461,12 @@ header nav button:active,
             <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-[#0D3322]/20 space-y-8">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#0D3322]/10 pb-6">
                     <div>
-                        <span class="text-xs font-extrabold uppercase tracking-widest bg-[#0D3322] text-[#F3C68F] px-3 py-1 rounded-full" data-i18n="passportBadge">Digital Passport MVP</span>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-extrabold uppercase tracking-widest bg-[#0D3322] text-[#F3C68F] px-3 py-1 rounded-full" data-i18n="passportBadge">Digital Passport MVP</span>
+                            <span id="passport-plan-chip" class="text-xs font-extrabold uppercase tracking-wider bg-cream text-[#0D3322] border border-[#0D3322]/25 px-3 py-1 rounded-full">
+                                <i class="fa-solid fa-crown text-amber-600 mr-1"></i><span>Gói Free</span>
+                            </span>
+                        </div>
                         <h2 id="passport-title" class="font-serif text-2xl sm:text-3xl font-bold text-[#0D3322] mt-2" data-i18n="passportTitle">Hộ chiếu Trải nghiệm HueLocal Pass</h2>
                         <p id="passport-subtitle" class="text-xs sm:text-sm text-black/80 mt-1" data-i18n="passportSubtitle">Lưu giữ hành trình, dấu mốc văn hóa và đổi ưu đãi từ đối tác địa phương.</p>
                     </div>
@@ -565,6 +618,143 @@ header nav button:active,
                     </div>
                     <img id="passport-preview-img" alt="Xem trước Hộ chiếu HueLocal Pass" class="w-full max-h-[460px] object-contain rounded-2xl border border-[#0D3322]/20 bg-[#EAE2D3] mx-auto">
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1B. GÓI DỊCH VỤ HUELOCAL PASS (FREE / PLUS / PREMIUM) -->
+    <section id="plans" class="py-16 px-4 relative z-10">
+        <div class="container mx-auto max-w-6xl">
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-[#0D3322]/20 space-y-8">
+                <!-- Header -->
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-5 border-b border-[#0D3322]/10 pb-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <span class="text-xs font-extrabold uppercase tracking-widest bg-[#0D3322] text-[#F3C68F] px-3 py-1 rounded-full inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-crown"></i> <span data-i18n="plansBadge">Membership Tiers • Gói Hộ Chiếu</span>
+                        </span>
+                        <h2 id="plans-title" class="font-serif text-2xl sm:text-4xl font-bold text-[#0D3322]" data-i18n="plansTitle">Chọn gói HueLocal Pass phù hợp</h2>
+                        <p id="plans-subtitle" class="text-xs sm:text-sm text-black/80" data-i18n="plansSubtitle">Bắt đầu miễn phí với Hộ chiếu số cơ bản hoặc nâng cấp để mở khóa trọn bộ 13 điểm QR Quest, nhân điểm thưởng và ưu đãi VIP tại Cố đô.</p>
+                    </div>
+
+                    <!-- Billing cycle switch -->
+                    <div class="inline-flex items-center bg-cream p-1.5 rounded-2xl border border-[#0D3322]/20 shadow-inner self-start lg:self-end">
+                        <button type="button" id="bill-monthly" onclick="setBilling('monthly')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#0D3322] text-cream transition shadow" data-i18n="billMonthly">Hàng tháng</button>
+                        <button type="button" id="bill-yearly" onclick="setBilling('yearly')" class="px-4 py-2 rounded-xl text-xs font-bold text-[#0D3322] transition flex items-center gap-1.5">
+                            <span data-i18n="billYearly">Hàng năm</span>
+                            <span class="bg-[#F3C68F] text-[#0D3322] text-[10px] font-black px-2 py-0.5 rounded-full" data-i18n="billSaveTag">Tiết kiệm ~2 tháng</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3 Tier Cards -->
+                <div id="plans-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                    <!-- Free Plan -->
+                    <div id="plan-card-free" class="plan-card bg-cream/90 rounded-3xl p-6 sm:p-7 border-2 border-[#0D3322]/15 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider bg-white text-[#0D3322] border border-[#0D3322]/20 px-3 py-1 rounded-full" data-i18n="planFreeTag">Khởi đầu</span>
+                                <span class="text-xs font-bold text-[#0D3322]/70">FREE</span>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-2xl font-bold text-[#0D3322]">HueLocal Free</h3>
+                                <p class="text-xs text-black/75 mt-1" data-i18n="planFreeDesc">Trải nghiệm Hộ chiếu số cơ bản dành cho du khách khám phá Huế lần đầu.</p>
+                            </div>
+                            <div class="pt-2 border-t border-[#0D3322]/10">
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-3xl sm:text-4xl font-black text-[#0D3322]">$0</span>
+                                    <span class="text-xs font-semibold text-black/60" data-i18n="planFreePeriod">/ trọn đời</span>
+                                </div>
+                            </div>
+                            <ul class="space-y-2.5 text-xs text-black/85 pt-1">
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-[#0D3322] mt-0.5 shrink-0"></i> <span data-i18n="planFreeF1">Tạo Hộ chiếu số &amp; xuất ảnh 2 mặt</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-[#0D3322] mt-0.5 shrink-0"></i> <span data-i18n="planFreeF2">Quét QR tối đa 5 điểm di tích cơ bản</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-[#0D3322] mt-0.5 shrink-0"></i> <span data-i18n="planFreeF3">AI Đồng hành giới hạn 10 câu hỏi/ngày</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-[#0D3322] mt-0.5 shrink-0"></i> <span data-i18n="planFreeF4">Bản đồ 3 tuyến du lịch &amp; định vị GPS</span></li>
+                                <li class="flex items-start gap-2 text-black/45"><i class="fa-solid fa-circle-xmark mt-0.5 shrink-0"></i> <span data-i18n="planFreeF5">Không kèm hệ số nhân HuePoints &amp; ưu đãi VIP</span></li>
+                            </ul>
+                        </div>
+                        <button type="button" id="btn-plan-free" onclick="choosePlan('free')" class="w-full py-3.5 rounded-2xl text-xs font-extrabold bg-white text-[#0D3322] border-2 border-[#0D3322] hover:bg-[#0D3322] hover:text-cream transition">
+                            <span data-i18n="planCurrentBtn">Đang sử dụng gói Free</span>
+                        </button>
+                    </div>
+
+                    <!-- Plus Plan (Most Popular) -->
+                    <div id="plan-card-plus" class="plan-card bg-white rounded-3xl p-6 sm:p-7 border-2 border-[#0D3322] shadow-xl flex flex-col justify-between space-y-6 relative">
+                        <div class="absolute -top-3.5 right-6 bg-[#F3C68F] text-[#0D3322] text-[10px] font-black uppercase tracking-wider px-3.5 py-1 rounded-full shadow border border-[#0D3322]/20" data-i18n="planPopularBadge">
+                            Phổ biến nhất
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider bg-[#0D3322] text-[#F3C68F] px-3 py-1 rounded-full" data-i18n="planPlusTag">Khám phá sâu</span>
+                                <span class="text-xs font-black text-[#0D3322]">PLUS</span>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-2xl font-bold text-[#0D3322]">HueLocal Plus</h3>
+                                <p class="text-xs text-black/75 mt-1" data-i18n="planPlusDesc">Mở khóa trọn vẹn hành trình bản địa, nhân điểm thưởng và ưu đãi làng nghề.</p>
+                            </div>
+                            <div class="pt-2 border-t border-[#0D3322]/10">
+                                <div class="flex items-baseline gap-1.5">
+                                    <span id="price-plus" class="text-3xl sm:text-4xl font-black text-[#0D3322]">$4.99</span>
+                                    <span id="period-plus" class="text-xs font-semibold text-black/60">/ tháng</span>
+                                </div>
+                                <div id="subnote-plus" class="text-[11px] text-emerald-700 font-semibold mt-0.5" data-i18n="planPlusSubMonthly">Hoặc $49/năm (tiết kiệm $10.88)</div>
+                            </div>
+                            <ul class="space-y-2.5 text-xs text-black/90 pt-1">
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-700 mt-0.5 shrink-0"></i> <span data-i18n="planPlusF1">Mở khóa toàn bộ 13 điểm QR Quest &amp; Hidden Gems</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-700 mt-0.5 shrink-0"></i> <span data-i18n="planPlusF2">Nhân 1.5x HuePoints cho mọi lượt quét QR &amp; giới thiệu</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-700 mt-0.5 shrink-0"></i> <span data-i18n="planPlusF3">AI Đồng hành không giới hạn + 10 ngôn ngữ quốc tế</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-700 mt-0.5 shrink-0"></i> <span data-i18n="planPlusF4">Giảm 15% thuê Áo dài, workshop hoa giấy &amp; cà phê đối tác</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-700 mt-0.5 shrink-0"></i> <span data-i18n="planPlusF5">Huy hiệu độc quyền “Hue Explorer Plus” trên Hộ chiếu</span></li>
+                            </ul>
+                        </div>
+                        <button type="button" id="btn-plan-plus" onclick="choosePlan('plus')" class="w-full py-3.5 rounded-2xl text-xs font-extrabold bg-[#0D3322] text-[#F3C68F] hover:opacity-95 transition shadow-lg">
+                            <span data-i18n="planSelectPlusBtn">Chọn gói HueLocal Plus</span>
+                        </button>
+                    </div>
+
+                    <!-- Premium Plan -->
+                    <div id="plan-card-premium" class="plan-card plan-shine bg-[#0D3322] text-cream rounded-3xl p-6 sm:p-7 border-2 border-[#F3C68F]/70 shadow-2xl flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider bg-[#F3C68F] text-[#0D3322] px-3 py-1 rounded-full inline-flex items-center gap-1">
+                                    <i class="fa-solid fa-gem"></i> <span data-i18n="planPremTag">Trọn gói VIP</span>
+                                </span>
+                                <span class="text-xs font-black text-[#F3C68F]">PREMIUM</span>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-2xl font-bold text-white">HueLocal Premium</h3>
+                                <p class="text-xs text-cream/85 mt-1" data-i18n="planPremDesc">Đặc quyền trải nghiệm cá nhân hóa cùng Local Guide, quà thủ công và ưu đãi cao nhất.</p>
+                            </div>
+                            <div class="pt-2 border-t border-white/15">
+                                <div class="flex items-baseline gap-1.5">
+                                    <span id="price-premium" class="text-3xl sm:text-4xl font-black text-[#F3C68F]">$9.99</span>
+                                    <span id="period-premium" class="text-xs font-semibold text-cream/75">/ tháng</span>
+                                </div>
+                                <div id="subnote-premium" class="text-[11px] text-[#F3C68F]/90 font-semibold mt-0.5" data-i18n="planPremSubMonthly">Hoặc $99/năm (tiết kiệm $20.88)</div>
+                            </div>
+                            <ul class="space-y-2.5 text-xs text-cream/95 pt-1">
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-crown text-[#F3C68F] mt-0.5 shrink-0"></i> <span data-i18n="planPremF1">Tất cả quyền lợi của gói HueLocal Plus</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-crown text-[#F3C68F] mt-0.5 shrink-0"></i> <span data-i18n="planPremF2">Nhân 2.0x HuePoints &amp; tặng ngay +100 HuePoints chào mừng</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-crown text-[#F3C68F] mt-0.5 shrink-0"></i> <span data-i18n="planPremF3">Tặng 01 bộ quà thủ công (Hoa sen giấy Thanh Tiên / Nón mini)</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-crown text-[#F3C68F] mt-0.5 shrink-0"></i> <span data-i18n="planPremF4">Ưu tiên đặt chỗ &amp; giảm 25% Tour Du lịch Xanh cùng Local Guide</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-crown text-[#F3C68F] mt-0.5 shrink-0"></i> <span data-i18n="planPremF5">Hỗ trợ hành trình 1-1 qua WhatsApp/Zalo trong suốt chuyến đi</span></li>
+                            </ul>
+                        </div>
+                        <button type="button" id="btn-plan-premium" onclick="choosePlan('premium')" class="w-full py-3.5 rounded-2xl text-xs font-extrabold bg-[#F3C68F] text-[#0D3322] hover:opacity-95 transition shadow-lg">
+                            <span data-i18n="planSelectPremBtn">Nâng cấp HueLocal Premium</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Status / Note bar -->
+                <div id="plans-msg" class="hidden rounded-2xl bg-[#0D3322] text-cream px-4 py-3 text-xs font-semibold flex items-center justify-between gap-3 border border-[#F3C68F]/40">
+                    <span id="plans-msg-text"></span>
+                    <a href="#contact" class="bg-[#F3C68F] text-[#0D3322] px-3 py-1.5 rounded-xl font-extrabold shrink-0 hover:opacity-90 transition" data-i18n="planActivateCta">Gửi yêu cầu kích hoạt →</a>
+                </div>
+
+                <p class="text-[11px] text-black/65 leading-snug" data-i18n="plansFootnote">
+                    * Giá hiển thị mang tính tham khảo cho các gói thành viên HueLocal Pass; ưu đãi thực tế áp dụng tại hệ thống đối tác xác minh ở Huế.
+                </p>
             </div>
         </div>
     </section>
@@ -915,13 +1105,13 @@ header nav button:active,
                                 <span data-i18n="aboutPurpose2">Kết nối du khách với giá trị bản địa: Đưa du khách đến gần hơn với nghệ nhân, ẩm thực truyền thống và những góc nhìn chân thật của người trẻ Huế.</span>
                             </li>
                             <li class="lime-highlight-box flex items-start gap-3">
-    <span class="w-5 h-5 rounded-full bg-[#F3C68F] text-[#0D3322] flex items-center justify-center text-xs shrink-0 mt-0.5">
-        <i class="fa-solid fa-check"></i>
-    </span>
-    <span class="text-sm text-cream/95 leading-relaxed">
-        <strong class="text-white">Tạo hệ sinh thái du lịch bền vững:</strong> Hỗ trợ các cơ sở lưu trú, làng nghề thủ công và đối tác địa phương tiếp cận du khách trực tiếp, minh bạch và hiệu quả.
-    </span>
-</li>
+                                <span class="w-5 h-5 rounded-full bg-[#F3C68F] text-[#0D3322] flex items-center justify-center text-xs shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+                                <span class="text-sm text-cream/95 leading-relaxed">
+                                    <strong class="text-white">Tạo hệ sinh thái du lịch bền vững:</strong> Hỗ trợ các cơ sở lưu trú, làng nghề thủ công và đối tác địa phương tiếp cận du khách trực tiếp, minh bạch và hiệu quả.
+                                </span>
+                            </li>
                         </ul>
                     </div>
                 </div>
@@ -1009,6 +1199,7 @@ header nav button:active,
                 <ul class="space-y-2.5 text-xs">
                     <li><a href="#green-tourism" class="hover:text-white transition" data-i18n="navGreen">Du lịch xanh (Green Tourism)</a></li>
                     <li><a href="#passport" class="hover:text-white transition" data-i18n="mobilePassportBtn">Hộ chiếu số (Digital Passport)</a></li>
+                    <li><a href="#plans" class="hover:text-white transition" data-i18n="mobilePlansBtn">Gói HueLocal Pass (Free / Plus / Premium)</a></li>
                     <li><a href="#explore" class="hover:text-white transition" data-i18n="navExplore">QR Quest & Điểm đến</a></li>
                     <li><a href="#map-section" class="hover:text-white transition" data-i18n="navMap">Bản đồ trải nghiệm</a></li>
                     <li><a href="#ai-companion" class="hover:text-white transition">AI Travel Companion</a></li>
@@ -1620,6 +1811,7 @@ header nav button:active,
             if (welcomeBubble && t && t.aiWelcome) {
                 welcomeBubble.innerHTML = t.aiWelcome;
             }
+            if (typeof renderPlans === 'function') renderPlans();
         }
 
         let db = {
@@ -2550,6 +2742,7 @@ header nav button:active,
             }).join('');
 
             renderReferralUI();
+            if (typeof renderPlans === 'function') renderPlans();
             renderPassportCanvas();
         }
 
@@ -2992,6 +3185,160 @@ header nav button:active,
                 }
             }
         });
+
+        /* ================= PRICING PLANS (FREE / PLUS / PREMIUM) ================= */
+        (function () {
+            let billingCycle = 'monthly';
+            const PLAN_DEFS = {
+                free: {
+                    name: 'HueLocal Free',
+                    chipVi: 'Gói Free',
+                    monthly: '$0',
+                    yearly: '$0'
+                },
+                plus: {
+                    name: 'HueLocal Plus',
+                    chipVi: 'Gói Plus',
+                    monthly: '$4.99',
+                    yearly: '$49'
+                },
+                premium: {
+                    name: 'HueLocal Premium',
+                    chipVi: 'Gói Premium',
+                    monthly: '$9.99',
+                    yearly: '$99'
+                }
+            };
+
+            function getSelectedPlan() {
+                if (typeof db !== 'undefined' && db.passport && db.passport.plan) {
+                    return db.passport.plan;
+                }
+                return 'free';
+            }
+
+            window.setBilling = function (cycle) {
+                billingCycle = cycle === 'yearly' ? 'yearly' : 'monthly';
+                const btnM = document.getElementById('bill-monthly');
+                const btnY = document.getElementById('bill-yearly');
+                if (btnM && btnY) {
+                    if (billingCycle === 'monthly') {
+                        btnM.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-[#0D3322] text-cream transition shadow';
+                        btnY.className = 'px-4 py-2 rounded-xl text-xs font-bold text-[#0D3322] transition flex items-center gap-1.5';
+                    } else {
+                        btnM.className = 'px-4 py-2 rounded-xl text-xs font-bold text-[#0D3322] transition';
+                        btnY.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-[#0D3322] text-cream transition shadow flex items-center gap-1.5';
+                    }
+                }
+                window.renderPlans();
+            };
+
+            window.renderPlans = function () {
+                const selected = getSelectedPlan();
+                const isYearly = billingCycle === 'yearly';
+
+                const pricePlus = document.getElementById('price-plus');
+                const periodPlus = document.getElementById('period-plus');
+                const subPlus = document.getElementById('subnote-plus');
+
+                const pricePrem = document.getElementById('price-premium');
+                const periodPrem = document.getElementById('period-premium');
+                const subPrem = document.getElementById('subnote-premium');
+
+                const perPeriod = isYearly ? tr('perYearLabel', '/ năm') : tr('perMonthLabel', '/ tháng');
+
+                if (pricePlus) pricePlus.innerText = isYearly ? PLAN_DEFS.plus.yearly : PLAN_DEFS.plus.monthly;
+                if (periodPlus) periodPlus.innerText = perPeriod;
+                if (subPlus) {
+                    subPlus.innerText = isYearly
+                        ? tr('planPlusSubYearly', 'Tương đương ~$4.08/tháng • Tiết kiệm $10.88')
+                        : tr('planPlusSubMonthly', 'Hoặc $49/năm (tiết kiệm $10.88)');
+                }
+
+                if (pricePrem) pricePrem.innerText = isYearly ? PLAN_DEFS.premium.yearly : PLAN_DEFS.premium.monthly;
+                if (periodPrem) periodPrem.innerText = perPeriod;
+                if (subPrem) {
+                    subPrem.innerText = isYearly
+                        ? tr('planPremSubYearly', 'Tương đương ~$8.25/tháng • Tiết kiệm $20.88')
+                        : tr('planPremSubMonthly', 'Hoặc $99/năm (tiết kiệm $20.88)');
+                }
+
+                const chip = document.getElementById('passport-plan-chip');
+                if (chip) {
+                    const chipLabel = selected === 'premium'
+                        ? tr('chipPremium', 'Gói Premium VIP')
+                        : selected === 'plus'
+                            ? tr('chipPlus', 'Gói Plus')
+                            : tr('chipFree', 'Gói Free');
+                    chip.innerHTML = `<i class="fa-solid fa-crown text-amber-600 mr-1"></i><span>${chipLabel}</span>`;
+                }
+
+                const btnFree = document.getElementById('btn-plan-free');
+                const btnPlus = document.getElementById('btn-plan-plus');
+                const btnPrem = document.getElementById('btn-plan-premium');
+
+                if (btnFree) {
+                    btnFree.innerText = selected === 'free'
+                        ? tr('planCurrentBtn', 'Đang sử dụng gói Free')
+                        : tr('planSwitchFreeBtn', 'Chuyển về gói Free');
+                }
+                if (btnPlus) {
+                    btnPlus.innerText = selected === 'plus'
+                        ? tr('planSelectedPlusBtn', '✓ Đã chọn HueLocal Plus')
+                        : tr('planSelectPlusBtn', 'Chọn gói HueLocal Plus');
+                }
+                if (btnPrem) {
+                    btnPrem.innerText = selected === 'premium'
+                        ? tr('planSelectedPremBtn', '✓ Đã chọn HueLocal Premium')
+                        : tr('planSelectPremBtn', 'Nâng cấp HueLocal Premium');
+                }
+            };
+
+            window.choosePlan = function (planKey) {
+                if (!PLAN_DEFS[planKey]) return;
+                if (typeof db !== 'undefined' && db.passport) {
+                    db.passport.plan = planKey;
+                    if (typeof saveDB === 'function') saveDB();
+                }
+
+                window.renderPlans();
+
+                const msgBox = document.getElementById('plans-msg');
+                const msgText = document.getElementById('plans-msg-text');
+
+                if (planKey === 'free') {
+                    if (msgBox) msgBox.classList.add('hidden');
+                    showNotice(tr('planFreeActivatedNotice', 'Bạn đang sử dụng gói HueLocal Free miễn phí.'));
+                    return;
+                }
+
+                const def = PLAN_DEFS[planKey];
+                const price = billingCycle === 'yearly' ? def.yearly : def.monthly;
+                const cycleText = billingCycle === 'yearly' ? tr('cycleYearlyText', 'hàng năm') : tr('cycleMonthlyText', 'hàng tháng');
+                const passportCode = (typeof db !== 'undefined' && db.passport && db.passport.code) ? db.passport.code : 'HL-GUEST';
+
+                const noticeStr = tr('planChosenNotice', 'Đã chọn gói {plan} ({price} — {cycle}) cho Hộ chiếu #{code}.')
+                    .replace('{plan}', def.name)
+                    .replace('{price}', price)
+                    .replace('{cycle}', cycleText)
+                    .replace('{code}', passportCode);
+
+                if (msgBox && msgText) {
+                    msgText.innerText = noticeStr;
+                    msgBox.classList.remove('hidden');
+                }
+
+                const contactMsgEl = document.getElementById('contactMsg');
+                if (contactMsgEl) {
+                    contactMsgEl.value = `Đăng ký ${def.name} (${price} / ${cycleText}) — Mã Hộ chiếu #${passportCode}`;
+                }
+                showNotice(noticeStr);
+            };
+
+            window.addEventListener('DOMContentLoaded', () => {
+                window.renderPlans();
+            });
+        })();
     </script>
     <script src="huelocal-pages.js" defer></script>
     <script src="huelocal-fx.js" defer></script>
