@@ -3097,6 +3097,190 @@ header nav button:active,
     };
     window.renderPlans();
 })();
+    (function initHueLocalCmsPlanSwitch() {
+  const PLAN_KEY = 'huelocal_cms_plan_override';
+  const CYCLE_KEY = 'huelocal_cms_cycle_override';
+
+  function detectActiveCycle() {
+    const plansSec = document.getElementById('plans') || document.body;
+    const candidates = Array.from(plansSec.querySelectorAll('button, [role="tab"], label, a'));
+    for (const el of candidates) {
+      const txt = (el.textContent || '').toLowerCase();
+      const cls = (el.className || '').toLowerCase();
+      const aria = el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-selected') === 'true';
+      const active = aria || cls.includes('active') || cls.includes('bg-[#0d3322]') || cls.includes('bg-emerald');
+      if (active && (txt.includes('hàng năm') || txt.includes('yearly') || txt.includes('year'))) {
+        return 'yearly';
+      }
+      if (active && (txt.includes('hàng tháng') || txt.includes('monthly') || txt.includes('month'))) {
+        return 'monthly';
+      }
+    }
+    return localStorage.getItem(CYCLE_KEY) || 'monthly';
+  }
+
+  function applyCmsAccess({ plan, billingCycle, source = 'cms_test' }) {
+    const normalizedPlan = ['free', 'plus', 'premium'].includes(plan)
+      ? plan
+      : (localStorage.getItem(PLAN_KEY) || 'free');
+    const normalizedCycle = ['monthly', 'yearly'].includes(billingCycle)
+      ? billingCycle
+      : (localStorage.getItem(CYCLE_KEY) || 'monthly');
+
+    localStorage.setItem(PLAN_KEY, normalizedPlan);
+    localStorage.setItem(CYCLE_KEY, normalizedCycle);
+    localStorage.setItem('huelocal_user_plan', normalizedPlan);
+    localStorage.setItem('huelocal_billing_cycle', normalizedCycle);
+    localStorage.setItem('userPlan', normalizedPlan);
+
+    const payload = {
+      plan: normalizedPlan,
+      billingCycle: normalizedCycle,
+      source,
+      isTestOverride: true
+    };
+
+    if (typeof window.setUserPlan === 'function') window.setUserPlan(normalizedPlan, normalizedCycle);
+    if (typeof window.applyPlanPermissions === 'function') window.applyPlanPermissions(normalizedPlan, normalizedCycle);
+    if (typeof window.updatePlanUI === 'function') window.updatePlanUI(normalizedPlan, normalizedCycle);
+
+    window.dispatchEvent(new CustomEvent('huelocal:plan-changed', { detail: payload }));
+
+    document.querySelectorAll('[data-cms-plan-btn]').forEach((btn) => {
+      const active = btn.dataset.cmsPlanBtn === normalizedPlan;
+      btn.style.background = active ? '#F3C68F' : 'rgba(255,255,255,0.08)';
+      btn.style.color = active ? '#0D3322' : '#FCF9F2';
+      btn.style.fontWeight = active ? '800' : '600';
+    });
+
+    document.querySelectorAll('[data-cms-cycle-btn]').forEach((btn) => {
+      const active = btn.dataset.cmsCycleBtn === normalizedCycle;
+      btn.style.background = active ? '#A3E635' : 'rgba(255,255,255,0.08)';
+      btn.style.color = active ? '#0D3322' : '#FCF9F2';
+      btn.style.fontWeight = active ? '800' : '600';
+    });
+
+    const statusEl = document.getElementById('huelocalCmsPlanStatus');
+    if (statusEl) {
+      const cycleLabel = normalizedCycle === 'yearly' ? 'HÀNG NĂM' : 'HÀNG THÁNG';
+      statusEl.textContent = `Quyền test: ${normalizedPlan.toUpperCase()} (${cycleLabel})`;
+    }
+
+    if (typeof window.showToast === 'function') {
+      const cycleLabel = normalizedCycle === 'yearly' ? 'Hàng năm' : 'Hàng tháng';
+      window.showToast(`Đã cấp quyền ${normalizedPlan.toUpperCase()} · ${cycleLabel} (test CMS)`);
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const cycleBtn = e.target.closest('#plans button, #plans [role="tab"]');
+    if (cycleBtn) {
+      const txt = (cycleBtn.textContent || '').toLowerCase();
+      if (txt.includes('hàng năm') || txt.includes('yearly')) {
+        setTimeout(() => applyCmsAccess({ billingCycle: 'yearly', source: 'plans_toggle' }), 0);
+        return;
+      }
+      if (txt.includes('hàng tháng') || txt.includes('monthly')) {
+        setTimeout(() => applyCmsAccess({ billingCycle: 'monthly', source: 'plans_toggle' }), 0);
+        return;
+      }
+    }
+
+    const planCardBtn = e.target.closest('#plans [data-plan], #plans [onclick*="choosePlan"], #plans [onclick*="selectPlan"], #plans button');
+    if (!planCardBtn) return;
+    const card = planCardBtn.closest('[class*="rounded"]') || planCardBtn.parentElement;
+    const raw = (
+      planCardBtn.dataset.plan ||
+      planCardBtn.getAttribute('onclick') ||
+      (card ? card.textContent : planCardBtn.textContent) ||
+      ''
+    ).toLowerCase();
+
+    const activeCycle = detectActiveCycle();
+    if (raw.includes('premium')) {
+      applyCmsAccess({ plan: 'premium', billingCycle: activeCycle, source: 'plan_card_test' });
+    } else if (raw.includes('plus')) {
+      applyCmsAccess({ plan: 'plus', billingCycle: activeCycle, source: 'plan_card_test' });
+    } else if (raw.includes('free')) {
+      applyCmsAccess({ plan: 'free', billingCycle: activeCycle, source: 'plan_card_test' });
+    }
+  });
+
+  function mountCmsBox() {
+    if (document.getElementById('huelocalCmsPlanBox')) return;
+
+    const box = document.createElement('div');
+    box.id = 'huelocalCmsPlanBox';
+    box.style.cssText = [
+      'position:fixed',
+      'right:16px',
+      'bottom:16px',
+      'z-index:9999',
+      'background:#0D3322',
+      'color:#FCF9F2',
+      'border:1px solid rgba(243,198,143,0.45)',
+      'border-radius:16px',
+      'padding:10px 12px',
+      'box-shadow:0 12px 30px rgba(0,0,0,0.28)',
+      'font-size:12px',
+      'width:292px'
+    ].join(';');
+
+    box.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+        <span style="font-weight:700;color:#F3C68F;">CMS Test Quyền Gói</span>
+        <button type="button" id="huelocalCmsToggle" style="background:none;border:none;color:#FCF9F2;cursor:pointer;font-size:12px;">Thu gọn</button>
+      </div>
+      <div id="huelocalCmsBody">
+        <div id="huelocalCmsPlanStatus" style="margin-bottom:8px;opacity:0.92;">Quyền test: FREE (HÀNG THÁNG)</div>
+        <div style="display:flex;gap:6px;margin-bottom:6px;">
+          <button type="button" data-cms-plan-btn="free" style="flex:1;padding:6px 8px;border-radius:10px;border:1px solid rgba(243,198,143,0.35);cursor:pointer;">Free</button>
+          <button type="button" data-cms-plan-btn="plus" style="flex:1;padding:6px 8px;border-radius:10px;border:1px solid rgba(243,198,143,0.35);cursor:pointer;">Plus</button>
+          <button type="button" data-cms-plan-btn="premium" style="flex:1;padding:6px 8px;border-radius:10px;border:1px solid rgba(243,198,143,0.35);cursor:pointer;">Premium</button>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" data-cms-cycle-btn="monthly" style="flex:1;padding:5px 8px;border-radius:10px;border:1px solid rgba(163,230,53,0.35);cursor:pointer;">Hàng tháng</button>
+          <button type="button" data-cms-cycle-btn="yearly" style="flex:1;padding:5px 8px;border-radius:10px;border:1px solid rgba(163,230,53,0.35);cursor:pointer;">Hàng năm</button>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(box);
+
+    box.querySelectorAll('[data-cms-plan-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyCmsAccess({ plan: btn.dataset.cmsPlanBtn, source: 'cms_panel' });
+      });
+    });
+
+    box.querySelectorAll('[data-cms-cycle-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyCmsAccess({ billingCycle: btn.dataset.cmsCycleBtn, source: 'cms_panel' });
+      });
+    });
+
+    const toggleBtn = document.getElementById('huelocalCmsToggle');
+    const bodyEl = document.getElementById('huelocalCmsBody');
+    let collapsed = false;
+    toggleBtn.addEventListener('click', () => {
+      collapsed = !collapsed;
+      bodyEl.style.display = collapsed ? 'none' : 'block';
+      toggleBtn.textContent = collapsed ? 'Mở' : 'Thu gọn';
+    });
+
+    applyCmsAccess({
+      plan: localStorage.getItem(PLAN_KEY) || 'free',
+      billingCycle: localStorage.getItem(CYCLE_KEY) || detectActiveCycle(),
+      source: 'init_load'
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountCmsBox);
+  } else {
+    mountCmsBox();
+  }
+})();
 </script>
 <script src="huelocal-pages.js" defer></script>
 <script src="huelocal-fx.js" defer></script>
