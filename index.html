@@ -3260,7 +3260,7 @@ header nav button:active,
   requestAnimationFrame(step);
 })();
 </script>
-    <style>
+<style>
   @media (hover: none), (pointer: coarse) {
     .hl-touch-spark {
       position: fixed;
@@ -3422,6 +3422,362 @@ header nav button:active,
     clearLongPress();
     activeTouchId = null;
   }, { passive: true });
+})();
+</script>
+<style>
+  /* 1. Thanh tiến độ cuộn trang */
+  #hl-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    z-index: 9999;
+    pointer-events: none;
+    background: linear-gradient(90deg, #F3C68F, #FFD57E, #34D399);
+    box-shadow: 0 0 10px rgba(243, 198, 143, 0.7);
+    transition: width 0.08s linear;
+  }
+
+  /* 2. Cánh hoa giấy Thanh Tiên ở Hero */
+  .hl-petal-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .hl-petal {
+    position: absolute;
+    top: -18px;
+    border-radius: 75% 15% 75% 20%;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: hlPetalFall var(--dur, 9s) linear infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes hlPetalFall {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, -16px, 0) rotate(0deg);
+    }
+    12% {
+      opacity: var(--op, 0.65);
+    }
+    85% {
+      opacity: var(--op, 0.65);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--drift, -70px), var(--fallH, 520px), 0) rotate(290deg);
+    }
+  }
+
+  /* 3. Thẻ Hộ chiếu số 3D + vệt ánh kim */
+  .hl-tilt-active {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.16s ease-out, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .hl-tilt-sheen {
+    position: absolute;
+    inset: -40%;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 38%,
+      rgba(243, 198, 143, 0.28) 50%,
+      transparent 62%
+    );
+    transform: translate3d(-45%, -10%, 0);
+    transition: opacity 0.2s ease, transform 0.22s ease-out;
+  }
+  .hl-tilt-active:hover .hl-tilt-sheen {
+    opacity: 1;
+  }
+
+  /* 4. Con dấu mộc Check-in */
+  .hl-royal-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 2px dashed #C83E37;
+    color: #C83E37;
+    background: rgba(255, 250, 240, 0.92);
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(200, 62, 55, 0.18);
+    animation: hlStampSlam 0.44s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+  }
+  @keyframes hlStampSlam {
+    0% {
+      opacity: 0;
+      transform: scale(1.9) rotate(-18deg);
+    }
+    65% {
+      opacity: 1;
+      transform: scale(0.94) rotate(-5deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(-7deg);
+    }
+  }
+
+  /* 5. Pháo tia sáng khi nhận điểm / đổi ưu đãi */
+  .hl-reward-spark {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    margin-top: -4px;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 9999;
+    background: var(--rc, #F3C68F);
+    box-shadow: 0 0 10px var(--rc, #F3C68F);
+    animation: hlRewardBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes hlRewardBurst {
+    0% {
+      opacity: 1;
+      transform: translate3d(var(--rx, 0px), var(--ry, 0px), 0) scale(1.1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(calc(var(--rx, 0px) + var(--rdx, 0px)), calc(var(--ry, 0px) + var(--rdy, 0px)), 0) scale(0.1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #hl-scroll-progress, .hl-petal, .hl-royal-stamp, .hl-reward-spark {
+      display: none !important;
+    }
+  }
+</style>
+
+<div id="hl-scroll-progress" aria-hidden="true"></div>
+
+<script>
+(function () {
+  if (window.__hlFullEffectsSuiteV1) return;
+  window.__hlFullEffectsSuiteV1 = true;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+  /* 1. Thanh tiến độ cuộn trang */
+  const progressBar = document.getElementById('hl-scroll-progress');
+  function updateScrollProgress() {
+    if (!progressBar || reducedMotion) return;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+    const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+    progressBar.style.width = pct.toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  window.addEventListener('resize', updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
+  /* 2. Cánh hoa giấy Thanh Tiên ở Hero */
+  function initHeroPetals() {
+    if (reducedMotion) return;
+    const hero = document.querySelector('#home');
+    if (!hero || hero.querySelector('.hl-petal-layer')) return;
+
+    const computedPos = getComputedStyle(hero).position;
+    if (computedPos === 'static') hero.style.position = 'relative';
+
+    const layer = document.createElement('div');
+    layer.className = 'hl-petal-layer';
+    layer.setAttribute('aria-hidden', 'true');
+
+    const petalColors = ['#F3C68F', '#FFD57E', '#FDA4AF', '#F5F0E6'];
+    const count = isTouch ? 5 : 8;
+    const fallDist = Math.max(360, Math.min(680, hero.clientHeight || 520));
+
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('span');
+      p.className = 'hl-petal';
+      const w = 9 + (i % 4) * 2.5;
+      const h = Math.round(w * 0.72);
+      p.style.width = w + 'px';
+      p.style.height = h + 'px';
+      p.style.left = (8 + ((i * 12) % 84)) + '%';
+      p.style.background = petalColors[i % petalColors.length];
+      p.style.setProperty('--dur', (8.5 + (i % 4) * 1.8) + 's');
+      p.style.setProperty('--delay', (-i * 1.4) + 's');
+      p.style.setProperty('--drift', (-45 - (i % 3) * 28) + 'px');
+      p.style.setProperty('--fallH', fallDist + 'px');
+      p.style.setProperty('--op', String(0.45 + (i % 3) * 0.12));
+      layer.appendChild(p);
+    }
+    hero.prepend(layer);
+  }
+
+  /* 3. Thẻ Hộ chiếu số nghiêng 3D + vệt ánh kim */
+  function findPassportCard() {
+    const passportSec = document.querySelector('#passport');
+    if (!passportSec) return null;
+    const candidates = Array.from(passportSec.querySelectorAll('div, article'));
+    return candidates.find((el) => {
+      const txt = (el.textContent || '');
+      const rect = el.getBoundingClientRect();
+      return rect.width >= 220 && rect.height >= 120 && rect.height < 520 &&
+        /HUE\s*LOCAL|HuePoints|Hộ chiếu/i.test(txt);
+    }) || null;
+  }
+
+  function initPassportTilt() {
+    if (reducedMotion) return;
+    const card = findPassportCard();
+    if (!card || card.dataset.hlTiltBound) return;
+    card.dataset.hlTiltBound = '1';
+    card.classList.add('hl-tilt-active');
+
+    let sheen = card.querySelector('.hl-tilt-sheen');
+    if (!sheen) {
+      sheen = document.createElement('span');
+      sheen.className = 'hl-tilt-sheen';
+      sheen.setAttribute('aria-hidden', 'true');
+      card.appendChild(sheen);
+    }
+
+    function applyTilt(nx, ny) {
+      const rotY = (nx * 9).toFixed(2);
+      const rotX = (-ny * 8).toFixed(2);
+      card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.015, 1.015, 1.015)`;
+      sheen.style.opacity = '1';
+      sheen.style.transform = `translate3d(${(nx * 36).toFixed(1)}%, ${(ny * 24).toFixed(1)}%, 0)`;
+    }
+
+    function resetTilt() {
+      card.style.transform = '';
+      sheen.style.opacity = '0';
+      sheen.style.transform = 'translate3d(-45%, -10%, 0)';
+    }
+
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      applyTilt(nx, ny);
+    }, { passive: true });
+
+    card.addEventListener('pointerleave', resetTilt, { passive: true });
+
+    if (isTouch) {
+      window.addEventListener('deviceorientation', (e) => {
+        if (typeof e.gamma !== 'number' || typeof e.beta !== 'number') return;
+        const nx = Math.max(-1, Math.min(1, e.gamma / 22));
+        const ny = Math.max(-1, Math.min(1, (e.beta - 45) / 25));
+        applyTilt(nx, ny);
+      }, { passive: true });
+    }
+  }
+
+  /* 5. Pháo tia sáng khi nhận điểm / đổi ưu đãi */
+  function spawnRewardBurst(cx, cy) {
+    if (reducedMotion) return;
+    const x = typeof cx === 'number' ? cx : window.innerWidth * 0.5;
+    const y = typeof cy === 'number' ? cy : window.innerHeight * 0.25;
+    const colors = ['#F3C68F', '#FFD57E', '#34D399', '#38BDF8', '#FB7185'];
+    const total = 14;
+
+    for (let i = 0; i < total; i++) {
+      const spark = document.createElement('span');
+      spark.className = 'hl-reward-spark';
+      const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.25;
+      const dist = 36 + Math.random() * 52;
+      spark.style.setProperty('--rx', x.toFixed(1) + 'px');
+      spark.style.setProperty('--ry', y.toFixed(1) + 'px');
+      spark.style.setProperty('--rdx', (Math.cos(angle) * dist).toFixed(1) + 'px');
+      spark.style.setProperty('--rdy', (Math.sin(angle) * dist - 14).toFixed(1) + 'px');
+      spark.style.setProperty('--rc', colors[i % colors.length]);
+      document.body.appendChild(spark);
+      spark.addEventListener('animationend', () => spark.remove(), { once: true });
+    }
+  }
+
+  /* 4. Con dấu mộc khi check-in / trả lời đúng */
+  function ensureRoyalStamp(targetEl) {
+    if (!targetEl || reducedMotion) return;
+    if (targetEl.querySelector('.hl-royal-stamp')) return;
+    const stamp = document.createElement('span');
+    stamp.className = 'hl-royal-stamp mt-2';
+    stamp.innerHTML = '<i class="fa-solid fa-stamp"></i> ĐÃ CHECK-IN • HUELOCAL';
+    targetEl.appendChild(stamp);
+  }
+
+  function hookQuestAndRewardEffects() {
+    const origSubmit = window.submitQuestAnswer;
+    if (typeof origSubmit === 'function' && !origSubmit._hlStampHooked) {
+      window.submitQuestAnswer = function (...args) {
+        const res = origSubmit.apply(this, args);
+        setTimeout(() => {
+          const feedback = document.getElementById('place-quest-feedback') || document.getElementById('place-detail-modal');
+          const txt = (feedback && feedback.textContent) || '';
+          if (/chính xác|đúng|\+\d+\s*pts|huepoints/i.test(txt)) {
+            const rect = feedback ? feedback.getBoundingClientRect() : null;
+            spawnRewardBurst(
+              rect ? rect.left + rect.width * 0.5 : undefined,
+              rect ? rect.top + 18 : undefined
+            );
+            const host = document.getElementById('place-quest-feedback') || document.querySelector('#place-detail-modal .p-6, #place-detail-modal');
+            ensureRoyalStamp(host);
+          }
+        }, 40);
+        return res;
+      };
+      window.submitQuestAnswer._hlStampHooked = true;
+    }
+
+    const origReward = window.applyRewardToBooking;
+    if (typeof origReward === 'function' && !origReward._hlBurstHooked) {
+      window.applyRewardToBooking = function (...args) {
+        const res = origReward.apply(this, args);
+        spawnRewardBurst();
+        return res;
+      };
+      window.applyRewardToBooking._hlBurstHooked = true;
+    }
+
+    const origNotice = window.showNotice;
+    if (typeof origNotice === 'function' && !origNotice._hlBurstHooked) {
+      window.showNotice = function (msg, ...rest) {
+        const res = origNotice.call(this, msg, ...rest);
+        if (typeof msg === 'string' && /\+\d+\s*pts|điểm|ưu đãi|thành công/i.test(msg)) {
+          spawnRewardBurst();
+        }
+        return res;
+      };
+      window.showNotice._hlBurstHooked = true;
+    }
+  }
+
+  function bootAll() {
+    initHeroPetals();
+    initPassportTilt();
+    hookQuestAndRewardEffects();
+    updateScrollProgress();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(bootAll, 120));
+  } else {
+    setTimeout(bootAll, 120);
+  }
 })();
 </script>
 </body>
