@@ -3260,5 +3260,169 @@ header nav button:active,
   requestAnimationFrame(step);
 })();
 </script>
+    <style>
+  @media (hover: none), (pointer: coarse) {
+    .hl-touch-spark {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sz, 7px);
+      height: var(--sz, 7px);
+      margin-left: calc(var(--sz, 7px) * -0.5);
+      margin-top: calc(var(--sz, 7px) * -0.5);
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 9997;
+      background: var(--c, #FFD57E);
+      box-shadow: 0 0 10px var(--c, #FFD57E), 0 0 3px rgba(13, 51, 34, 0.75);
+      will-change: transform, opacity;
+      animation: hlTouchSparkOut 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hl-touch-ripple {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 14px;
+      height: 14px;
+      margin-left: -7px;
+      margin-top: -7px;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 9996;
+      border: 2px solid #F3C68F;
+      background: rgba(243, 198, 143, 0.14);
+      box-shadow: 0 0 14px rgba(243, 198, 143, 0.65);
+      will-change: transform, opacity;
+      animation: hlTouchRippleOut 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes hlTouchSparkOut {
+      0% {
+        opacity: 0.95;
+        transform: translate3d(var(--x, 0px), var(--y, 0px), 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--x, 0px) + var(--dx, 0px)), calc(var(--y, 0px) + var(--dy, 0px)), 0) scale(0.15);
+      }
+    }
+
+    @keyframes hlTouchRippleOut {
+      0% {
+        opacity: 0.9;
+        transform: translate3d(var(--x, 0px), var(--y, 0px), 0) scale(0.4);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--x, 0px), var(--y, 0px), 0) scale(3.4);
+      }
+    }
+  }
+</style>
+
+<script>
+(function () {
+  const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!isTouchDevice || reducedMotion) return;
+  if (window.__hlMobileTouchFxV1) return;
+  window.__hlMobileTouchFxV1 = true;
+
+  const COLORS = ['#FFD57E', '#34D399', '#FB7185', '#38BDF8', '#F3C68F'];
+  let lastSpawnTime = 0;
+  let longPressTimer = null;
+  let activeTouchId = null;
+  let startX = 0;
+  let startY = 0;
+
+  function spawnSpark(x, y, idx) {
+    const el = document.createElement('span');
+    el.className = 'hl-touch-spark';
+    const angle = (Math.PI * 2 * idx) / 4 + (Math.random() - 0.5) * 0.7;
+    const dist = 14 + Math.random() * 18;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist - 6;
+    const sz = (5.5 + Math.random() * 3.5).toFixed(1) + 'px';
+    const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+
+    el.style.setProperty('--x', x.toFixed(1) + 'px');
+    el.style.setProperty('--y', y.toFixed(1) + 'px');
+    el.style.setProperty('--dx', dx.toFixed(1) + 'px');
+    el.style.setProperty('--dy', dy.toFixed(1) + 'px');
+    el.style.setProperty('--sz', sz);
+    el.style.setProperty('--c', color);
+
+    document.body.appendChild(el);
+    el.addEventListener('animationend', () => el.remove(), { once: true });
+  }
+
+  function spawnBurst(x, y, count) {
+    for (let i = 0; i < count; i++) {
+      spawnSpark(x, y, i);
+    }
+  }
+
+  function spawnRipple(x, y) {
+    const ring = document.createElement('span');
+    ring.className = 'hl-touch-ripple';
+    ring.style.setProperty('--x', x.toFixed(1) + 'px');
+    ring.style.setProperty('--y', y.toFixed(1) + 'px');
+    document.body.appendChild(ring);
+    ring.addEventListener('animationend', () => ring.remove(), { once: true });
+  }
+
+  function clearLongPress() {
+    if (longPressTimer) {
+      clearTimeout(longPressTimer);
+      longPressTimer = null;
+    }
+  }
+
+  window.addEventListener('touchstart', (e) => {
+    const touch = e.changedTouches && e.changedTouches[0];
+    if (!touch) return;
+    activeTouchId = touch.identifier;
+    startX = touch.clientX;
+    startY = touch.clientY;
+    lastSpawnTime = performance.now();
+
+    spawnBurst(startX, startY, 3);
+
+    clearLongPress();
+    longPressTimer = setTimeout(() => {
+      spawnRipple(startX, startY);
+      spawnBurst(startX, startY, 5);
+    }, 260);
+  }, { passive: true });
+
+  window.addEventListener('touchmove', (e) => {
+    const touch = Array.from(e.changedTouches || []).find(t => t.identifier === activeTouchId) || (e.touches && e.touches[0]);
+    if (!touch) return;
+
+    const dx = touch.clientX - startX;
+    const dy = touch.clientY - startY;
+    if (Math.hypot(dx, dy) > 10) {
+      clearLongPress();
+    }
+
+    const now = performance.now();
+    if (now - lastSpawnTime < 36) return;
+    lastSpawnTime = now;
+
+    spawnBurst(touch.clientX, touch.clientY, 2);
+  }, { passive: true });
+
+  window.addEventListener('touchend', () => {
+    clearLongPress();
+    activeTouchId = null;
+  }, { passive: true });
+
+  window.addEventListener('touchcancel', () => {
+    clearLongPress();
+    activeTouchId = null;
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
