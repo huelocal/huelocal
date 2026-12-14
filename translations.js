@@ -464,7 +464,31 @@ window.HUELOCAL_I18N = {
         address: "Đồi Thiên An, xã Thủy Bằng, TP. Huế",
         quest: "Hồ Thủy Tiên nằm trong khu vực sinh thái rừng thông nổi tiếng nào của Huế?",
         options: ["Đồi Thiên An", "Núi Ngự Bình", "Rừng ngập mặn Rú Chá"]
-      }
+      },
+      tuduc: {
+  catLabel: 'Di tích',
+  title: 'Lăng Tự Đức (Khiêm Lăng)',
+  desc: 'Kiệt tác kiến trúc lăng tẩm thơ mộng giữa rừng thông Thủy Xuân với hồ Lưu Khiêm và Xung Khiêm Tạ tĩnh lặng.',
+  address: 'Thôn Thượng Ba, phường Thủy Xuân, TP. Huế',
+  quest: 'Tên chữ ban đầu mà vua Tự Đức đặt cho khu lăng của mình mang ý nghĩa khiêm nhường là gì?',
+  options: ['Vạn Niên Cơ / Khiêm Lăng', 'Ứng Lăng', 'Hiếu Lăng']
+},
+annhien: {
+  catLabel: 'Trải nghiệm',
+  title: 'Nhà vườn An Nhiên',
+  desc: 'Không gian nhà rường cổ truyền hòa cùng sân vườn xanh mát, nghệ thuật gốm thủ công và trà đạo xứ Huế.',
+  address: '58/105 Lê Ngô Cát, phường Thủy Xuân, TP. Huế',
+  quest: 'Nét đặc trưng kiến trúc truyền thống tiêu biểu tại Nhà vườn An Nhiên là gì?',
+  options: ['Nhà rường gỗ kết hợp sân vườn Huế', 'Tháp Chăm gạch nung', 'Nhà sàn bê tông hiện đại']
+},
+baovinh: {
+  catLabel: 'Hidden Gem',
+  title: 'Phố cổ Bao Vinh',
+  desc: 'Thương cảng sầm uất bậc nhất Đàng Trong thế kỷ XVII–XIX bên hạ lưu sông Hương, lưu giữ nhà rường cổ và nét hoài niệm.',
+  address: 'Đường Bao Vinh, phường Hương Vinh, TP. Huế',
+  quest: 'Trong lịch sử xứ Huế, Phố cổ Bao Vinh từng nổi tiếng với vai trò gì?',
+  options: ['Thương cảng giao thương bên hạ lưu sông Hương', 'Trường thi Hương triều Nguyễn', 'Xưởng đúc súng thần công']
+},
     }
   },
 
@@ -933,7 +957,31 @@ window.HUELOCAL_I18N = {
         address: "Thien An Hill, Thuy Bang Commune, Hue City",
         quest: "Thuy Tien Lake sits within which famous pine forest area of Hue?",
         options: ["Thien An Hill", "Ngu Binh Mountain", "Ru Cha Mangrove Forest"]
-      }
+      },
+      tuduc: {
+  catLabel: 'Heritage',
+  title: 'Tomb of Emperor Tu Duc (Khiem Lang)',
+  desc: 'Poetic royal mausoleum nestled among Thuy Xuan pine hills with serene Luu Khiem Lake and Xung Khiem Pavilion.',
+  address: 'Thuong Ba Village, Thuy Xuan Ward, Hue City',
+  quest: 'What modest name did Emperor Tu Duc give to his mausoleum complex?',
+  options: ['Khiem Lang (Tomb of Modesty)', 'Ung Lang', 'Hieu Lang']
+},
+annhien: {
+  catLabel: 'Experience',
+  title: 'An Nhien Garden House',
+  desc: 'Traditional Hue wooden Nha Ruong surrounded by lush gardens, handcrafted ceramics, and tranquil tea culture.',
+  address: '58/105 Le Ngo Cat St., Thuy Xuan Ward, Hue City',
+  quest: 'What traditional architectural style defines An Nhien Garden House?',
+  options: ['Wooden Nha Ruong & Hue garden', 'Brick Cham tower', 'Modern concrete stilt house']
+},
+baovinh: {
+  catLabel: 'Hidden Gem',
+  title: 'Bao Vinh Ancient Town',
+  desc: 'Bustling 17th–19th century river trading port along the lower Perfume River with historic wooden houses and nostalgic charm.',
+  address: 'Bao Vinh Street, Huong Vinh Ward, Hue City',
+  quest: 'What historic role made Bao Vinh Ancient Town famous in Hue?',
+  options: ['Bustling trading port on lower Perfume River', 'Imperial examination ground', 'Royal cannon foundry']
+},
     }
   },
 
@@ -1388,7 +1436,31 @@ window.HUELOCAL_I18N = {
         address: "Thien An Hill, Thuy Bang Commune, Hue City",
         quest: "トゥイティエン湖があるフエの有名な松林エリアはどこですか？",
         options: ["ティエンアン丘", "グービン山", "ルーチャーマングローブ林"]
-      }
+      },
+      tuduc: {
+  catLabel: '史跡',
+  title: 'トゥドゥック帝陵（謙陵）',
+  desc: 'トゥイスアンの松林に囲まれ、流謙湖や衝謙榭が穏やかに佇む詩情あふれる阮朝皇帝陵です。',
+  address: 'フエ市トゥイスアン坊トゥオンバー村',
+  quest: 'トゥドゥック帝が謙譲の意を込めて自身の陵墓に付けた名称はどれですか？',
+  options: ['謙陵（Khiem Lang）', '応陵（Ung Lang）', '孝陵（Hieu Lang）']
+},
+annhien: {
+  catLabel: '体験',
+  title: 'アンニエン庭園住宅',
+  desc: '緑豊かな庭園に囲まれたフエ伝統木造「ニャールオン」と手作り陶器、静かなお茶体験を楽しめる空間です。',
+  address: 'フエ市トゥイスアン坊レ・ゴー・カット通り58/105',
+  quest: 'アンニエン庭園住宅を代表するフエの伝統建築様式は何ですか？',
+  options: ['木造ニャールオンとフエ庭園', 'チャンパのレンガ塔', '近代コンクリート高床住宅']
+},
+baovinh: {
+  catLabel: '穴場スポット',
+  title: 'バオヴィン古街',
+  desc: '17〜19世紀にフォーン川下流で栄えた交易港町で、古い木造家屋とノスタルジックな風情が残ります。',
+  address: 'フエ市フオンヴィン坊バオヴィン通り',
+  quest: 'フエの歴史において、バオヴィン古街はどのような役割で知られていましたか？',
+  options: ['フォーン川下流の賑やかな交易港', '阮朝の科挙試験場', '王宮の大砲鋳造所']
+},
     }
   },
 ko: {
@@ -1842,7 +1914,31 @@ ko: {
         address: "Thien An Hill, Thuy Bang Commune, Hue City",
         quest: "투이띠엔 호수는 후에의 어떤 소나무숲 지역에 있을까요?",
         options: ["티엔안 언덕", "응우빈산", "루짜 맹그로브 숲"]
-      }
+      },
+      tuduc: {
+  catLabel: '유적지',
+  title: '뜨득 황제릉 (겸릉)',
+  desc: '투이쑤언 소나무 숲 속 루겸호와 쑹겸사 정자가 어우러진 가장 시적인 응우옌 왕조 능묘입니다.',
+  address: '후에시 투이쑤언동 트엉바 마을',
+  quest: '뜨득 황제가 겸손의 의미를 담아 자신의 능묘에 붙인 이름은 무엇인가요?',
+  options: ['겸릉 (Khiem Lang)', '응릉 (Ung Lang)', '효릉 (Hieu Lang)']
+},
+annhien: {
+  catLabel: '체험',
+  title: '안니엔 정원 가옥',
+  desc: '푸른 정원과 어우러진 후에 전통 목조 가옥 냐르엉, 수제 도자기, 차 문화를 느낄 수 있는 공간입니다.',
+  address: '후에시 투이쑤언동 레응오깟 거리 58/105',
+  quest: '안니엔 정원 가옥을 대표하는 후에 전통 건축 양식은 무엇인가요?',
+  options: ['목조 냐르엉과 후에 정원', '참파 벽돌 탑', '현대 콘크리트 수상 가옥']
+},
+baovinh: {
+  catLabel: '숨은 명소',
+  title: '바오빈 옛거리',
+  desc: '17~19세기 향강 하류에서 번성했던 무역항으로, 옛 목조 가옥과 정겨운 분위기가 남아 있습니다.',
+  address: '후에시 흐엉빈동 바오빈 거리',
+  quest: '후에 역사에서 바오빈 옛거리는 어떤 역할로 유명했나요?',
+  options: ['향강 하류의 번성했던 무역항', '응우옌 왕조 과거 시험장', '왕실 대포 주조소']
+},
     }
   },
 
@@ -2297,7 +2393,31 @@ ko: {
         address: "Thien An Hill, Thuy Bang Commune, Hue City",
         quest: "水仙湖位于顺化哪片著名松林生态区？",
         options: ["天安丘", "御屏山", "茹茶红树林"]
-      }
+      },
+      tuduc: {
+  catLabel: '古迹',
+  title: '嗣德皇陵（谦陵）',
+  desc: '掩映于水春松林之间，流谦湖与冲谦榭相映成趣的阮朝诗意园林皇陵。',
+  address: '顺化市水春坊上巴村',
+  quest: '嗣德帝为自己陵寝所取的寓意“谦逊”的名称是什么？',
+  options: ['谦陵 (Khiem Lang)', '应陵 (Ung Lang)', '孝陵 (Hieu Lang)']
+},
+annhien: {
+  catLabel: '体验',
+  title: '安然园林古宅',
+  desc: '融合顺化传统木构“屋梁宅”、绿意庭院、手工陶艺与静心茶道体验的文化空间。',
+  address: '顺化市水春坊黎吴吉街58/105号',
+  quest: '安然园林古宅最具代表性的顺化传统建筑形式是什么？',
+  options: ['木构“屋梁宅”与顺化庭院', '占婆红砖古塔', '现代混凝土高脚屋']
+},
+baovinh: {
+  catLabel: '秘境探索',
+  title: '包荣古街',
+  desc: '17至19世纪香江下游繁华的古商埠，保留着传统木结构老铺与怀旧韵味。',
+  address: '顺化市香荣坊包荣街',
+  quest: '在顺化历史上，包荣古街曾以什么职能而闻名？',
+  options: ['香江下游繁华的商贸港口', '阮朝科举考场', '皇家铸炮厂']
+},
     }
   },
 
@@ -2752,7 +2872,31 @@ ko: {
         address: "Colline Thiên An, Thủy Bằng, Hué",
         quest: "Dans quelle célèbre zone de pinède de Hué se trouve le lac Thủy Tiên ?",
         options: ["Colline Thiên An", "Mont Ngự Bình", "Mangrove de Rú Chá"]
-      }
+      },
+      tuduc: {
+  catLabel: 'Patrimoine',
+  title: 'Tombeau de Tu Duc (Khiem Lang)',
+  desc: 'Mausolée impérial poétique entouré des pins de Thuy Xuan, du lac Luu Khiem et du pavillon Xung Khiem.',
+  address: 'Village de Thuong Ba, quartier de Thuy Xuan, Hué',
+  quest: 'Quel nom empreint de modestie l’empereur Tu Duc donna-t-il à son tombeau ?',
+  options: ['Khiem Lang (Tombeau de la Modestie)', 'Ung Lang', 'Hieu Lang']
+},
+annhien: {
+  catLabel: 'Expérience',
+  title: 'Maison-jardin An Nhien',
+  desc: 'Maison traditionnelle en bois Nha Ruong entourée d’un jardin verdoyant, céramique artisanale et culture du thé.',
+  address: '58/105 rue Le Ngo Cat, quartier de Thuy Xuan, Hué',
+  quest: 'Quel style architectural traditionnel caractérise la maison-jardin An Nhien ?',
+  options: ['Maison en bois Nha Ruong et jardin de Hué', 'Tour Cham en briques', 'Maison moderne sur pilotis en béton']
+},
+baovinh: {
+  catLabel: 'Pépite cachée',
+  title: 'Vieille ville de Bao Vinh',
+  desc: 'Ancien port fluvial florissant des XVIIe–XIXe siècles sur la rivière des Parfums avec maisons en bois et charme rétro.',
+  address: 'Rue Bao Vinh, quartier de Huong Vinh, Hué',
+  quest: 'Quel rôle historique a fait la renommée de la vieille ville de Bao Vinh ?',
+  options: ['Port fluvial commercial sur la rivière des Parfums', 'Terrain d’examens impériaux', 'Fonderie royale de canons']
+},
     }
   },
 de: {
@@ -3206,7 +3350,31 @@ de: {
         address: "Thien-An-Hügel, Thuy Bang, Hue",
         quest: "In welchem bekannten Kiefernwaldgebiet von Hue liegt der Thuy-Tien-See?",
         options: ["Thien-An-Hügel", "Ngu-Binh-Berg", "Ru-Cha-Mangrovenwald"]
-      }
+      },
+      tuduc: {
+  catLabel: 'Kulturerbe',
+  title: 'Grabmal von Tu Duc (Khiem Lang)',
+  desc: 'Poetisches Kaisergrab inmitten der Kiefern von Thuy Xuan mit dem ruhigen Luu-Khiem-See und Xung-Khiem-Pavillon.',
+  address: 'Dorf Thuong Ba, Bezirk Thuy Xuan, Hue',
+  quest: 'Welchen bescheidenen Namen gab Kaiser Tu Duc seiner Grabanlage?',
+  options: ['Khiem Lang (Grab der Bescheidenheit)', 'Ung Lang', 'Hieu Lang']
+},
+annhien: {
+  catLabel: 'Erlebnis',
+  title: 'Gartenhaus An Nhien',
+  desc: 'Traditionelles Holzhaus Nha Ruong inmitten grüner Gärten mit handgefertigter Keramik und Teekultur.',
+  address: '58/105 Le Ngo Cat Str., Bezirk Thuy Xuan, Hue',
+  quest: 'Welcher traditionelle Baustil prägt das Gartenhaus An Nhien?',
+  options: ['Holzhaus Nha Ruong und Hue-Garten', 'Cham-Ziegelturm', 'Modernes Beton-Pfahlhaus']
+},
+baovinh: {
+  catLabel: 'Geheimtipp',
+  title: 'Altstadt Bao Vinh',
+  desc: 'Historischer Flusshandelshafen des 17.–19. Jahrhunderts am unteren Parfümfluss mit alten Holzhäusern und Charme.',
+  address: 'Bao-Vinh-Straße, Bezirk Huong Vinh, Hue',
+  quest: 'Welche historische Rolle machte die Altstadt Bao Vinh in Hue berühmt?',
+  options: ['Handelshafen am unteren Parfümfluss', 'Kaiserlicher Prüfungsplatz', 'Königliche Kanonengießerei']
+},
     }
   },
 
@@ -3661,7 +3829,31 @@ de: {
         address: "Colina Thiên An, Thủy Bằng, Ciudad de Huế",
         quest: "¿En qué conocida zona de pinares de Huế se encuentra el lago Thủy Tiên?",
         options: ["Colina Thiên An", "Monte Ngự Bình", "Manglar Rú Chá"]
-      }
+      },
+      tuduc: {
+  catLabel: 'Patrimonio',
+  title: 'Tumba de Tu Duc (Khiem Lang)',
+  desc: 'Mausoleo imperial poético entre pinares de Thuy Xuan con el sereno lago Luu Khiem y el pabellón Xung Khiem.',
+  address: 'Aldea Thuong Ba, barrio Thuy Xuan, ciudad de Hue',
+  quest: '¿Qué nombre que significa modestia dio el emperador Tu Duc a su mausoleo?',
+  options: ['Khiem Lang (Tumba de la Modestia)', 'Ung Lang', 'Hieu Lang']
+},
+annhien: {
+  catLabel: 'Experiencia',
+  title: 'Casa Jardín An Nhien',
+  desc: 'Casa tradicional de madera Nha Ruong rodeada de jardines, cerámica artesanal y cultura del té en Hue.',
+  address: '58/105 calle Le Ngo Cat, barrio Thuy Xuan, Hue',
+  quest: '¿Qué estilo arquitectónico tradicional define a la Casa Jardín An Nhien?',
+  options: ['Casa de madera Nha Ruong y jardín de Hue', 'Torre Cham de ladrillo', 'Casa moderna de hormigón sobre pilotes']
+},
+baovinh: {
+  catLabel: 'Rincón oculto',
+  title: 'Casco Antiguo de Bao Vinh',
+  desc: 'Próspero puerto fluvial de los siglos XVII–XIX junto al río Perfume con casas de madera y aire nostálgico.',
+  address: 'Calle Bao Vinh, barrio Huong Vinh, ciudad de Hue',
+  quest: '¿Qué papel histórico hizo famoso al Casco Antiguo de Bao Vinh en Hue?',
+  options: ['Puerto comercial en el bajo río Perfume', 'Campo de exámenes imperiales', 'Fundición real de cañones']
+},
     }
   },
 
@@ -4116,7 +4308,31 @@ de: {
         address: "เนินเทียนอาน, Thủy Bằng, เมืองเว้",
         quest: "ทะเลสาบถวีเตียนตั้งอยู่ในพื้นที่ป่าสนชื่อดังแห่งใดของเมืองเว้?",
         options: ["เนินเทียนอาน", "ภูเขาหงือบิ่งห์", "ป่าชายเลนรู๊จ๊า"]
-      }
+      },
+      tuduc: {
+  catLabel: 'มรดกทางวัฒนธรรม',
+  title: 'สุสานจักรพรรดิตือดึ๊ก (เคียมลัง)',
+  desc: 'สุสานหลวงแสนงดงามท่ามกลางป่าสนถุยซวน พร้อมทะเลสาบลือเคียมและศาลาซุงเคียมอันเงียบสงบ',
+  address: 'หมู่บ้านเถื่องบา แขวงถุยซวน เมืองเว้',
+  quest: 'ชื่อสุสานที่มีความหมายว่า “ความอ่อนน้อมถ่อมตน” ซึ่งจักรพรรดิตือดึ๊กทรงตั้งคือข้อใด?',
+  options: ['เคียมลัง (Khiem Lang)', 'อึ๊งลัง (Ung Lang)', 'เฮี้ยวลัง (Hieu Lang)']
+},
+annhien: {
+  catLabel: 'ประสบการณ์',
+  title: 'บ้านสวนอันเหญียน',
+  desc: 'เรือนไม้โบราณญาเรืองท่ามกลางสวนร่มรื่น งานเซรามิกทำมือ และวัฒนธรรมการจิบชาแบบเว้',
+  address: '58/105 ถนนเลโงก๊าต แขวงถุยซวน เมืองเว้',
+  quest: 'เอกลักษณ์ทางสถาปัตยกรรมดั้งเดิมที่โดดเด่นของบ้านสวนอันเหญียนคืออะไร?',
+  options: ['เรือนไม้ญาเรืองและสวนแบบเว้', 'ปราสาทอิฐแบบจาม', 'บ้านใต้ถุนสูงคอนกรีตสมัยใหม่']
+},
+baovinh: {
+  catLabel: 'อันซีนเว้',
+  title: 'ย่านเมืองเก่าบาววิญ',
+  desc: 'ท่าเรือการค้าอันรุ่งเรืองริมแม่น้ำหอมตอนล่างในศตวรรษที่ 17–19 ที่ยังเก็บรักษาเรือนไม้โบราณและบรรยากาศย้อนยุค',
+  address: 'ถนนบาววิญ แขวงเฮืองวิญ เมืองเว้',
+  quest: 'ในประวัติศาสตร์เมืองเว้ ย่านเมืองเก่าบาววิญมีชื่อเสียงในบทบาทใด?',
+  options: ['ท่าเรือการค้าอันคึกคักริมแม่น้ำหอมตอนล่าง', 'สนามสอบจอหงวนสมัยราชวงศ์เหงียน', 'โรงหล่อปืนใหญ่หลวง']
+},
     }
   },
 
@@ -4571,7 +4787,31 @@ de: {
         address: "ໂນນທຽນອານ, Thủy Bằng, ເມືອງເຫວ້",
        quest: "ໜອງຖຸຍຕຽນຕັ້ງຢູ່ໃນເຂດນິເວດປ່າແປກທີ່ມີຊື່ສຽງແຫ່ງໃດຂອງເຫວ້?",
         options: ["ໂນນທຽນອານ", "ພູຫງືບິ່ງ", "ປ່າຊາຍເລນຣູຈາ"]
-      }
+      },
+      tuduc: {
+  catLabel: 'ສະຖານທີ່ປະຫວັດສາດ',
+  title: 'ສຸສານເຈົ້າຊີວິດຕື໋ດຶກ (ຄຽມລັງ)',
+  desc: 'ສະຖາປັດຕະຍະກຳສຸສານລາຊະວົງອັນງົດງາມທ່າມກາງປ່າແປກຖຸຍຊວນ ພ້ອມໜອງລືຄຽມ ແລະ ສາລາຊຸງຄຽມທີ່ງຽບສະຫງົບ.',
+  address: 'ບ້ານເທື່ອງບາ, ແຂວງຖຸຍຊວນ, ນະຄອນເຫວ້',
+  quest: 'ຊື່ສຸສານເດີມທີ່ມີຄວາມໝາຍວ່າ "ຄວາມຖ່ອມຕົນ" ທີ່ເຈົ້າຊີວິດຕື໋ດຶກໄດ້ຕັ້ງໃຫ້ແກ່ສຸສານຂອງພະອົງແມ່ນຫຍັງ?',
+  options: ['ຄຽມລັງ (Khiem Lang)', 'ອຶ໊ງລັງ (Ung Lang)', 'ເຮ້ຽວລັງ (Hieu Lang)']
+},
+annhien: {
+  catLabel: 'ປະສົບການ',
+  title: 'ເຮືອນສວນອັນເຍີນ',
+  desc: 'ເຮືອນໄມ້ພື້ນເມືອງເຫວ້ ຍາເລືອງ ປະສົມປະສານກັບສວນສີຂຽວຮົ່ມເຢັນ, ເຄື່ອງປັ້ນດິນເຜົາຫັດຖະກຳ ແລະ ວັດທະນະທຳດື່ມຊາ.',
+  address: '58/105 ຖະໜົນເລໂງກັດ, ແຂວງຖຸຍຊວນ, ນະຄອນເຫວ້',
+  quest: 'ເອກະລັກສະຖາປັດຕະຍະກຳພື້ນເມືອງທີ່ໂດດເດັ່ນຂອງເຮືອນສວນອັນເຍີນແມ່ນຫຍັງ?',
+  options: ['ເຮືອນໄມ້ຍາເລືອງ ແລະ ສວນແບບເຫວ້', 'ຫໍທາດດິນຈີ່ແບບຈາມ', 'ເຮືອນຍົກພື້ນຄອນກຣີດທັນສະໄໝ']
+},
+baovinh: {
+  catLabel: 'ຈຸດລັບເຫວ້',
+  title: 'ຍ່ານເມືອງເກົ່າບາວວິງ',
+  desc: 'ທ່າເຮືອການຄ້າທີ່ຄຶກຄື້ນໃນສະຕະວັດທີ XVII–XIX ແຄມແມ່ນ້ຳຫອມຕອນລຸ່ມ ທີ່ຍັງຮັກສາເຮືອນໄມ້ເກົ່າແກ່ ແລະ ບັນຍາກາດຄິດຮອດອະດີດ.',
+  address: 'ຖະໜົນບາວວິງ, ແຂວງເຮືອງວິງ, ນະຄອນເຫວ້',
+  quest: 'ໃນປະຫວັດສາດເມືອງເຫວ້, ຍ່ານເມືອງເກົ່າບາວວິງເຄີຍມີຊື່ສຽງດ້ານໃດ?',
+  options: ['ທ່າເຮືອການຄ້າແຄມແມ່ນ້ຳຫອມຕອນລຸ່ມ', 'ສະໜາມສອບຈໍຫງວນລາຊະວົງຫງວຽນ', 'ໂຮງຫຼໍ່ປືນໃຫຍ່ຫຼວງ']
+},
     }
   }
 };
