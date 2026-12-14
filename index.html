@@ -3103,5 +3103,164 @@ header nav button:active,
 <script src="huelocal-fx.js" defer></script>
 <script src="huelocal-entitlements.js" defer></script>
 <script src="translation.js" defer></script>
+    <script>
+(function () {
+  if (window.matchMedia('(hover: none), (pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
+  if (window.__hlChibiRunnerV2) return;
+  window.__hlChibiRunnerV2 = true;
+
+  const lines = [
+    'HUE LOCAL!',
+    'Đi mô rứa? ✨',
+    'Chờ với nà!',
+    'Huế đẹp lắm!'
+  ];
+  const sparks = ['✦', '✿', '·'];
+
+  const el = document.createElement('div');
+  el.className = 'hl-chibi-runner';
+  el.setAttribute('data-running', 'false');
+  el.innerHTML = `
+    <div class="hl-chibi-speech">HUE LOCAL!</div>
+    <svg viewBox="0 0 80 96" aria-hidden="true">
+      <g class="hl-chibi-rig">
+        <!-- Chân sau -->
+        <g class="hl-chibi-leg-back">
+          <path d="M41 64 L47 81 L54 81" fill="none" stroke="#3B5978" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="55" cy="83" rx="6.5" ry="3.5" fill="#8D939A" stroke="#2B2118" stroke-width="1.6"/>
+        </g>
+
+        <!-- Chân trước -->
+        <g class="hl-chibi-leg-front">
+          <path d="M35 64 L28 82 L21 82" fill="none" stroke="#4A6B8C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="20" cy="84" rx="6.5" ry="3.5" fill="#9AA0A6" stroke="#2B2118" stroke-width="1.6"/>
+        </g>
+
+        <!-- Quần jeans xanh -->
+        <path d="M29 52 L51 52 L53 67 L42 67 L40 58 L38 67 L27 67 Z" fill="#46688A" stroke="#2B2118" stroke-width="1.8" stroke-linejoin="round"/>
+
+        <!-- Áo thun trắng bên trong -->
+        <path d="M33 38 L47 38 L48 54 L32 54 Z" fill="#F8F5EE" stroke="#2B2118" stroke-width="1.6"/>
+
+        <!-- Áo sơ mi ngắn tay đen -->
+        <path d="M26 39 L34 37 L40 43 L46 37 L54 39 L57 52 L48 54 L46 45 L34 45 L32 54 L23 52 Z" fill="#2A2C2E" stroke="#2B2118" stroke-width="1.8" stroke-linejoin="round"/>
+
+        <!-- Chữ HUE LOCAL trên ngực áo -->
+        <text x="40" y="50.5" text-anchor="middle" fill="#F3C68F" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="5.6" font-weight="800" letter-spacing="0.4">HUE LOCAL</text>
+
+        <!-- Tay -->
+        <path d="M25 41 L18 49" fill="none" stroke="#FBD5B5" stroke-width="5.2" stroke-linecap="round"/>
+        <circle cx="17.5" cy="50" r="2.8" fill="#FBD5B5" stroke="#2B2118" stroke-width="1.4"/>
+        <path d="M55 41 L62 47" fill="none" stroke="#FBD5B5" stroke-width="5.2" stroke-linecap="round"/>
+        <circle cx="62.5" cy="48" r="2.8" fill="#FBD5B5" stroke="#2B2118" stroke-width="1.4"/>
+
+        <!-- Đầu chibi -->
+        <circle cx="40" cy="29" r="14.5" fill="#FBD5B5" stroke="#2B2118" stroke-width="1.8"/>
+
+        <!-- Má hồng -->
+        <ellipse cx="29.5" cy="32.5" rx="3.4" ry="1.9" fill="#F59B9B" opacity="0.7"/>
+        <ellipse cx="50.5" cy="32.5" rx="3.4" ry="1.9" fill="#F59B9B" opacity="0.7"/>
+
+        <!-- Mắt xanh lá to tròn -->
+        <ellipse cx="33.5" cy="29.5" rx="3.3" ry="4.1" fill="#4E7A38"/>
+        <circle cx="32.4" cy="28" r="1.3" fill="#FFFFFF"/>
+        <ellipse cx="46.5" cy="29.5" rx="3.3" ry="4.1" fill="#4E7A38"/>
+        <circle cx="45.4" cy="28" r="1.3" fill="#FFFFFF"/>
+
+        <!-- Miệng cười nhẹ -->
+        <path d="M37.5 34.5 Q40 36.8 42.5 34.5" fill="none" stroke="#5A3728" stroke-width="1.6" stroke-linecap="round"/>
+
+        <!-- Tóc nâu -->
+        <path d="M25.5 27 C25.5 18.5, 32 14.5, 40 14.5 C48 14.5, 54.5 18.5, 54.5 27 C52 23.5, 48.5 22, 45.5 24.5 L43.5 21.5 L40 25 L36.5 21.5 L34.5 24.5 C31.5 22, 28 23.5, 25.5 27 Z" fill="#6E472B" stroke="#2B2118" stroke-width="1.7" stroke-linejoin="round"/>
+
+        <!-- Nón lá tre -->
+        <g class="hl-chibi-hat">
+          <path d="M29 22 Q27 33 35 35" fill="none" stroke="#C69C6D" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M51 22 Q53 33 45 35" fill="none" stroke="#C69C6D" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M10 21 Q40 28 70 21 L40 7 Z" fill="#DFBE82" stroke="#2B2118" stroke-width="1.9" stroke-linejoin="round"/>
+          <path d="M16 19.5 Q40 24.5 64 19.5" fill="none" stroke="#B68E4E" stroke-width="1.1"/>
+          <line x1="40" y1="7" x2="24" y2="22.5" stroke="#B68E4E" stroke-width="1"/>
+          <line x1="40" y1="7" x2="56" y2="22.5" stroke="#B68E4E" stroke-width="1"/>
+        </g>
+      </g>
+    </svg>
+  `;
+  document.body.appendChild(el);
+
+  const speechEl = el.querySelector('.hl-chibi-speech');
+  let targetX = window.innerWidth * 0.5;
+  let targetY = window.innerHeight * 0.5;
+  let curX = targetX;
+  let curY = targetY;
+  let facing = 1;
+  let shown = false;
+  let lastSpark = 0;
+  let lineIdx = 0;
+
+  setInterval(() => {
+    lineIdx = (lineIdx + 1) % lines.length;
+    if (speechEl) speechEl.textContent = lines[lineIdx];
+  }, 3800);
+
+  function spawnSpark(x, y) {
+    const now = performance.now();
+    if (now - lastSpark < 95) return;
+    lastSpark = now;
+
+    const sp = document.createElement('span');
+    sp.className = 'hl-chibi-trail-spark';
+    sp.textContent = sparks[Math.floor(Math.random() * sparks.length)];
+    sp.style.left = x + 'px';
+    sp.style.top = y + 'px';
+    sp.style.setProperty('--sx', ((Math.random() - 0.5) * 26).toFixed(1) + 'px');
+    sp.style.setProperty('--sy', (10 + Math.random() * 18).toFixed(1) + 'px');
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 760);
+  }
+
+  function onMove(e) {
+    targetX = e.clientX;
+    targetY = e.clientY;
+    if (!shown) {
+      shown = true;
+      curX = targetX + 36;
+      curY = targetY + 24;
+      el.style.opacity = '1';
+    }
+  }
+
+  window.addEventListener('pointermove', onMove, { passive: true });
+  document.addEventListener('mouseleave', () => { el.style.opacity = '0'; });
+  document.addEventListener('mouseenter', () => { if (shown) el.style.opacity = '1'; });
+
+  function tick() {
+    const goalX = targetX + (facing === 1 ? -14 : 14);
+    const goalY = targetY + 18;
+    const dx = goalX - curX;
+    const dy = goalY - curY;
+    const dist = Math.hypot(dx, dy);
+
+    curX += dx * 0.09;
+    curY += dy * 0.09;
+
+    if (Math.abs(dx) > 3) {
+      facing = dx > 0 ? 1 : -1;
+    }
+
+    const running = dist > 6;
+    el.setAttribute('data-running', running ? 'true' : 'false');
+    el.style.transform =
+      `translate3d(${(curX - 37).toFixed(1)}px, ${(curY - 46).toFixed(1)}px, 0) scaleX(${facing})`;
+
+    if (running) {
+      spawnSpark(curX - facing * 16, curY + 24);
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
+})();
+</script>
 </body>
 </html>
