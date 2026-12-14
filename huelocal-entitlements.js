@@ -5,7 +5,7 @@
  */
 (function () {
     const FREE_DAILY_AI_LIMIT = 5;
-    const FREE_ALLOWED_SPOTS = ['dainoi', 'nonla', 'huong', 'thienmu', 'colau', 'vongcanh'];
+    const FREE_ALLOWED_SPOTS = ['dainoi', 'nonla', 'huong', 'thienmu', 'colau', 'vongcanh','tuduc','annhien','baovinh'];
     const VALID_PLANS = ['free', 'plus', 'premium'];
     const SUPPORTED_LANGS = ['vi', 'en', 'ja', 'ko', 'fr', 'de', 'zh', 'es', 'th', 'lo'];
 
