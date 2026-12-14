@@ -1417,6 +1417,36 @@ header nav button:active,
                 questVi: 'Hồ Thủy Tiên nằm trong khu vực sinh thái rừng thông nổi tiếng nào của Huế?',
                 optionsVi: ['Đồi Thiên An', 'Núi Ngự Bình', 'Rừng ngập mặn Rú Chá'],
                 answerIdx: 0
+            },
+            {
+                id: 'tuduc', qrCode: 'HL-QR-14', category: 'heritage', catLabelVi: 'Di tích', points: 30,plan: 'free', img: 'tuduc.jpg',
+                lat: 16.432800, lon: 107.565600,
+                titleVi: 'Lăng Tự Đức (Khiêm Lăng)',
+                descVi: 'Kiệt tác kiến trúc lăng tẩm thơ mộng giữa rừng thông Thủy Xuân với hồ Lưu Khiêm và Xung Khiêm Tạ tĩnh lặng.',
+                address: 'Thôn Thượng Ba, phường Thủy Xuân, TP. Huế',
+                questVi: 'Tên chữ ban đầu mà vua Tự Đức đặt cho khu lăng của mình mang ý nghĩa khiêm nhường là gì?',
+                optionsVi: ['Vạn Niên Cơ / Khiêm Lăng', 'Ứng Lăng', 'Hiếu Lăng'],
+                answerIdx: 0
+            },
+            {
+                id: 'annhien', qrCode: 'HL-QR-15', category: 'experience', catLabelVi: 'Trải nghiệm',plan: 'free', points: 25, img: 'annhien.jpg',
+                lat: 16.441200, lon: 107.560800,
+                titleVi: 'Nhà vườn An Nhiên',
+                descVi: 'Không gian nhà rường cổ truyền hòa cùng sân vườn xanh mát, nghệ thuật gốm thủ công và trà đạo xứ Huế.',
+                address: '58/105 Lê Ngô Cát, phường Thủy Xuân, TP. Huế',
+                questVi: 'Nét đặc trưng kiến trúc truyền thống tiêu biểu tại Nhà vườn An Nhiên là gì?',
+                optionsVi: ['Nhà rường gỗ kết hợp sân vườn Huế', 'Tháp Chăm gạch nung', 'Nhà sàn bê tông hiện đại'],
+                answerIdx: 0
+            },
+            {
+                id: 'baovinh', qrCode: 'HL-QR-16', category: 'experience', catLabelVi: 'Trải nghiệm',plan: 'free', points: 30, img: 'baovinh.jpg',
+                lat: 16.494600, lon: 107.589200,
+                titleVi: 'Phố cổ Bao Vinh',
+                descVi: 'Thương cảng sầm uất bậc nhất Đàng Trong thế kỷ XVII–XIX bên hạ lưu sông Hương, lưu giữ nhà rường cổ và nét hoài niệm.',
+                address: 'Đường Bao Vinh, phường Hương Vinh, TP. Huế',
+                questVi: 'Trong lịch sử xứ Huế, Phố cổ Bao Vinh từng nổi tiếng với vai trò gì?',
+                optionsVi: ['Thương cảng giao thương bên hạ lưu sông Hương', 'Trường thi Hương triều Nguyễn', 'Xưởng đúc súng thần công'],
+                answerIdx: 0
             }
         ];
 
@@ -1433,13 +1463,16 @@ header nav button:active,
             'HL-QR-10': 'hoagiay',
             'HL-QR-11': 'colau',
             'HL-QR-12': 'aodai',
-            'HL-QR-13': 'thuytien'
+            'HL-QR-13': 'thuytien',
+            'HL-QR-14': 'tuduc',
+            'HL-QR-15': 'annhien',
+            'HL-QR-16': 'baovinh'
         };
 
         const badgesConfig = [
-            { id: 'b1', icon: '🏯', nameVi: 'Người yêu Di sản', reqVi: 'Hoàn thành 2 điểm Di tích', check: (done) => done.filter(id => ['dainoi','khaidinh','thienmu','minhmang','andinh'].includes(id)).length >= 2 },
+            { id: 'b1', icon: '🏯', nameVi: 'Người yêu Di sản', reqVi: 'Hoàn thành 2 điểm Di tích', check: (done) => done.filter(id => ['dainoi','khaidinh','thienmu','minhmang','andinh','tuduc'].includes(id)).length >= 2 },
             { id: 'b2', icon: '🎨', nameVi: 'Bạn của Nghệ nhân', reqVi: 'Hoàn thành 2 điểm Làng nghề', check: (done) => done.filter(id => ['nonla','huong','hoagiay'].includes(id)).length >= 2 },
-            { id: 'b3', icon: '🌅', nameVi: 'Thợ săn Hoàng hôn', reqVi: 'Khám phá 1 Hidden Gem', check: (done) => done.filter(id => ['tamgiang','vongcanh','thuytien'].includes(id)).length >= 1 },
+            { id: 'b3', icon: '🌅', nameVi: 'Thợ săn Hoàng hôn', reqVi: 'Khám phá 1 Hidden Gem', check: (done) => done.filter(id => ['tamgiang','vongcanh','thuytien','baovinh'].includes(id)).length >= 1 },
             { id: 'b4', icon: '👑', nameVi: 'Đại sứ HueLocal', reqVi: 'Đạt từ 120 HuePoints', check: (_, pts) => pts >= 120 }
         ];
 
