@@ -265,7 +265,7 @@ window.HUELOCAL_I18N = {
     footerLegalPrivacy: "Chính sách bảo vệ dữ liệu cá nhân",
     footerLegalTerms: "Điều khoản sử dụng & Hoàn hủy",
     footerCol3Title: "Đội ngũ & Quản trị",
-    footerAdvisor: "Nhóm phát triển: Nguyễn Phan Hoài Bảo, Phạm Gia Hiếu, Ngô Hoàng Minh Đạt (Cố vấn: Dương Thị Hồng Phúc).",
+    footerAdvisor: "Nhóm phát triển: Nguyễn Phan Hoài Bảo, Phạm Gia Hiếu, Ngô Hoàng Minh Đạt,Hùng Hồ (Cố vấn: Dương Thị Hồng Phúc).",
     footerCmsBtn: "Quản trị viên (CMS Portal)",
     footerBottom1: "HueLocal Pass is a digital travel experience passport. It is not an official government-issued passport or immigration document.",
     footerBottom2: "© 2026 HueLocal Pass. All rights reserved. Explore Hue. Collect Experiences. Live Local.",
