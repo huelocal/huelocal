@@ -1722,7 +1722,7 @@ header nav button:active,
 
             myCodeEl.innerText = db.passport.code;
             linkPreviewEl.innerText = `?ref=${db.passport.code}`;
-            countEl.innerText = db.passport.referralCount;
+            if (countEl) countEl.innerText = db.passport.referralCount;
 
             if (db.passport.referredBy) {
                 redeemForm.classList.add('hidden');
