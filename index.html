@@ -3780,5 +3780,100 @@ header nav button:active,
   }
 })();
 </script>
+    <style>
+  .hl-petal-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .hl-petal {
+    position: absolute;
+    top: -32px;
+    border-radius: 78% 18% 76% 22%;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+    animation: hlPetalFallBig var(--dur, 8s) linear infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes hlPetalFallBig {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, -28px, 0) rotate(0deg) scale(0.95);
+    }
+    12% {
+      opacity: var(--op, 0.78);
+    }
+    85% {
+      opacity: var(--op, 0.78);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--drift, -95px), var(--fallH, 560px), 0) rotate(320deg) scale(1.08);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hl-petal {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  if (window.__hlBigPetalsV2) return;
+  window.__hlBigPetalsV2 = true;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  function renderBigPetals() {
+    const hero = document.querySelector('#home');
+    if (!hero) return;
+
+    hero.querySelectorAll('.hl-petal-layer').forEach((el) => el.remove());
+
+    if (getComputedStyle(hero).position === 'static') {
+      hero.style.position = 'relative';
+    }
+
+    const layer = document.createElement('div');
+    layer.className = 'hl-petal-layer';
+    layer.setAttribute('aria-hidden', 'true');
+
+    const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    const count = isTouch ? 18 : 27 ;
+    const colors = ['#F3C68F', '#FFD57E', '#FDA4AF', '#F5F0E6', '#FB7185'];
+    const fallDist = Math.max(420, Math.min(760, (hero.clientHeight || 540) + 60));
+
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('span');
+      p.className = 'hl-petal';
+      const w = 16 + (i % 6) * 2.2; // ~16px đến 27px
+      const h = Math.round(w * 0.74);
+      p.style.width = w + 'px';
+      p.style.height = h + 'px';
+      p.style.left = (2 + ((i * 4.2) % 95)) + '%';
+      p.style.background = colors[i % colors.length];
+      p.style.setProperty('--dur', (7.2 + (i % 5) * 1.4) + 's');
+      p.style.setProperty('--delay', (-i * 0.65) + 's');
+      p.style.setProperty('--drift', (-55 - (i % 4) * 24) + 'px');
+      p.style.setProperty('--fallH', fallDist + 'px');
+      p.style.setProperty('--op', String(0.62 + (i % 3) * 0.12));
+      layer.appendChild(p);
+    }
+
+    hero.prepend(layer);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderBigPetals);
+  } else {
+    renderBigPetals();
+  }
+  window.addEventListener('resize', renderBigPetals, { passive: true });
+})();
+</script>
 </body>
 </html>
