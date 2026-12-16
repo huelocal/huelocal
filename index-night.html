@@ -4273,5 +4273,70 @@ header nav button:active,
     font-size: 11px !important;
   }
 </style>
+    <style id="hl-left-up-btn-style">
+  #hl-single-up-btn,
+  #scrollTopBtn,
+  #backToTop,
+  #back-to-top,
+  .scroll-to-top,
+  .back-to-top,
+  button[aria-label*="top" i],
+  button[title*="lên đầu" i],
+  button[onclick*="scrollTo(0" i],
+  a[href="#top"] {
+    display: none !important;
+  }
+</style>
+
+<script id="hl-left-up-btn-script">
+(function () {
+  if (window.__hlLeftUpBtnInit) return;
+  window.__hlLeftUpBtnInit = true;
+
+  const oldSingle = document.getElementById('hl-single-up-btn');
+  if (oldSingle) oldSingle.remove();
+
+  function keepLeftUpButtonOnly() {
+    const vw = window.innerWidth || document.documentElement.clientWidth || 390;
+    const candidates = Array.from(document.querySelectorAll('button, a, div[role="button"]')).filter((el) => {
+      if (el.id === 'hl-left-up-btn') return false;
+      const txt = (el.textContent || '').trim();
+      const hasUpIcon = !!el.querySelector('.fa-arrow-up, .fa-chevron-up, .fa-angle-up');
+      const isArrowText = txt === '↑' || txt === '▲' || txt === '^';
+      if (!hasUpIcon && !isArrowText) return false;
+      const style = window.getComputedStyle(el);
+      return style.position === 'fixed';
+    });
+
+    if (!candidates.length) return;
+
+    // Chọn nút nằm ở nửa bên trái (hoặc có rect.left nhỏ nhất) để giữ lại
+    let leftBtn = candidates.find((el) => {
+      const r = el.getBoundingClientRect();
+      return r.left < vw * 0.5 && r.width > 0 && r.height > 0;
+    }) || candidates.reduce((best, cur) => {
+      const rb = best.getBoundingClientRect();
+      const rc = cur.getBoundingClientRect();
+      return rc.left < rb.left ? cur : best;
+    }, candidates[0]);
+
+    candidates.forEach((btn) => {
+      if (btn !== leftBtn) {
+        btn.style.setProperty('display', 'none', 'important');
+      } else {
+        btn.id = 'hl-left-up-btn';
+        btn.style.setProperty('display', 'inline-flex', 'important');
+        btn.style.setProperty('opacity', '1', 'important');
+        btn.style.setProperty('visibility', 'visible', 'important');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', keepLeftUpButtonOnly, { passive: true });
+  window.addEventListener('resize', keepLeftUpButtonOnly, { passive: true });
+  setInterval(keepLeftUpButtonOnly, 600);
+  keepLeftUpButtonOnly();
+})();
+</script>
 </body>
 </html>
