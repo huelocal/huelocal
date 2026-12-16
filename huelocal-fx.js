@@ -27,7 +27,6 @@
         '<b>HUE<span>LOCAL</span></b>' +
         '<i>PASS • EXPLORE HUE</i>' +
         '<div class="fx-bar"><u></u></div>' +
-        '<button type="button" class="fx-skip-btn" aria-label="Vào trang ngay">Vào ngay →</button>' +
       '</div>';
 
     D.body.appendChild(d);
