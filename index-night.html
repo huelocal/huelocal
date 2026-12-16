@@ -4125,5 +4125,153 @@ header nav button:active,
   sky.appendChild(frag);
 })();
 </script>
+<style id="hl-cms-login-fix-style">
+  /* Đưa lớp sao xuống sau các modal/popup để không phủ mờ form CMS */
+  #hl-cms-night-sky {
+    z-index: 50 !important;
+  }
+
+  /* Mọi modal / popup / overlay mở ra khi bấm CMS hoặc đăng nhập */
+  html.night-mode [id*="cms" i]:not(script):not(style),
+  html.night-mode [id*="admin" i]:not(script):not(style),
+  html.night-mode [id*="modal" i]:not(script):not(style),
+  body.night-mode [id*="cms" i]:not(script):not(style),
+  body.night-mode [id*="admin" i]:not(script):not(style),
+  body.night-mode [id*="modal" i]:not(script):not(style) {
+    z-index: 99990 !important;
+  }
+
+  html.night-mode #adminDashboardModal,
+  body.night-mode #adminDashboardModal,
+  html.night-mode [id*="cms" i][class*="fixed"],
+  body.night-mode [id*="cms" i][class*="fixed"],
+  html.night-mode [id*="admin" i][class*="fixed"],
+  body.night-mode [id*="admin" i][class*="fixed"] {
+    background-color: rgba(4, 10, 22, 0.88) !important;
+    backdrop-filter: blur(6px) !important;
+    opacity: 1 !important;
+  }
+
+  html.night-mode #adminDashboardModal > div,
+  body.night-mode #adminDashboardModal > div,
+  html.night-mode [id*="cms" i][class*="fixed"] > div,
+  body.night-mode [id*="cms" i][class*="fixed"] > div,
+  html.night-mode [id*="admin" i][class*="fixed"] > div,
+  body.night-mode [id*="admin" i][class*="fixed"] > div {
+    position: relative !important;
+    z-index: 2 !important;
+    background-color: #0F233E !important;
+    color: #F8FAFC !important;
+    border: 1px solid rgba(243, 198, 143, 0.45) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8) !important;
+    opacity: 1 !important;
+  }
+
+  html.night-mode #adminDashboardModal *,
+  body.night-mode #adminDashboardModal *,
+  html.night-mode [id*="cms" i][class*="fixed"] *,
+  body.night-mode [id*="cms" i][class*="fixed"] *,
+  html.night-mode [id*="admin" i][class*="fixed"] *,
+  body.night-mode [id*="admin" i][class*="fixed"] * {
+    opacity: 1 !important;
+  }
+
+  html.night-mode #adminDashboardModal h1,
+  html.night-mode #adminDashboardModal h2,
+  html.night-mode #adminDashboardModal h3,
+  html.night-mode [id*="cms" i] h1,
+  html.night-mode [id*="cms" i] h2,
+  html.night-mode [id*="cms" i] h3,
+  html.night-mode [id*="admin" i] h1,
+  html.night-mode [id*="admin" i] h2,
+  html.night-mode [id*="admin" i] h3 {
+    color: #F3C68F !important;
+  }
+
+  html.night-mode #adminDashboardModal label,
+  html.night-mode #adminDashboardModal p,
+  html.night-mode #adminDashboardModal span,
+  html.night-mode #adminDashboardModal th,
+  html.night-mode #adminDashboardModal td,
+  html.night-mode [id*="cms" i] label,
+  html.night-mode [id*="cms" i] p,
+  html.night-mode [id*="cms" i] span,
+  html.night-mode [id*="admin" i] label,
+  html.night-mode [id*="admin" i] p,
+  html.night-mode [id*="admin" i] span {
+    color: #E2E8F0 !important;
+  }
+
+  html.night-mode #adminDashboardModal input,
+  html.night-mode #adminDashboardModal select,
+  html.night-mode #adminDashboardModal textarea,
+  html.night-mode [id*="cms" i] input,
+  html.night-mode [id*="cms" i] select,
+  html.night-mode [id*="admin" i] input,
+  html.night-mode [id*="admin" i] select {
+    background-color: #081526 !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(243, 198, 143, 0.5) !important;
+  }
+
+  html.night-mode #adminDashboardModal button,
+  html.night-mode [id*="cms" i] button,
+  html.night-mode [id*="admin" i] button {
+    background-color: #F3C68F !important;
+    color: #071220 !important;
+    font-weight: 700 !important;
+  }
+</style>
+<style id="hl-free-plan-text-fix-style">
+  /* Sửa các nhãn / pill / badge bị khóa hoặc giới hạn ở gói Free trong #explore */
+  html.night-mode #explore [class*="locked" i],
+  html.night-mode #explore [class*="free" i],
+  html.night-mode #explore [data-plan="free"],
+  html.night-mode #explore .fa-lock,
+  body.night-mode #explore [class*="locked" i],
+  body.night-mode #explore [class*="free" i],
+  body.night-mode #explore [data-plan="free"],
+  body.night-mode #explore .fa-lock {
+    opacity: 1 !important;
+  }
+
+  /* Pill / nút nhỏ có nền sáng/kem trong thẻ điểm đến ở #explore */
+  html.night-mode #explore [class*="rounded-full"],
+  html.night-mode #explore [class*="rounded-xl"],
+  body.night-mode #explore [class*="rounded-full"],
+  body.night-mode #explore [class*="rounded-xl"] {
+    opacity: 1 !important;
+  }
+
+  html.night-mode #explore [class*="rounded-full"] *,
+  html.night-mode #explore [class*="rounded-xl"] *,
+  body.night-mode #explore [class*="rounded-full"] *,
+  body.night-mode #explore [class*="rounded-xl"] * {
+    opacity: 1 !important;
+    text-indent: 0 !important;
+    font-size: inherit !important;
+  }
+
+  /* Nếu pill có nền kem nhạt / vàng nhạt thì ép chữ bên trong màu xanh đậm #0D3322 cho dễ đọc */
+  html.night-mode #explore [class*="rounded-full"]:has(.fa-lock),
+  body.night-mode #explore [class*="rounded-full"]:has(.fa-lock),
+  html.night-mode #explore span.bg-\[\#F3C68F\],
+  body.night-mode #explore span.bg-\[\#F3C68F\],
+  html.night-mode #explore div.bg-\[\#F3C68F\],
+  body.night-mode #explore div.bg-\[\#F3C68F\] {
+    background-color: #F3C68F !important;
+    color: #0D3322 !important;
+    font-weight: 700 !important;
+    font-size: 11px !important;
+  }
+
+  html.night-mode #explore [class*="rounded-full"]:has(.fa-lock) *,
+  body.night-mode #explore [class*="rounded-full"]:has(.fa-lock) *,
+  html.night-mode #explore span.bg-\[\#F3C68F\] *,
+  body.night-mode #explore div.bg-\[\#F3C68F\] * {
+    color: #0D3322 !important;
+    font-size: 11px !important;
+  }
+</style>
 </body>
 </html>
