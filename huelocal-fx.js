@@ -8,15 +8,51 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); };
   root.classList.add('fx-ready');
 
-  /* ---- 1. Màn chào ngắn (chỉ lần đầu trong phiên) ---- */
+/* ---- 1. Màn chào (1-4s, chỉ lần đầu trong phiên) ---- */
   function intro(done) {
-    var seen = false; try { seen = sessionStorage.getItem('fxIntro'); } catch (e) {}
-    if (seen) { done(); return; }
-    var d = D.createElement('div'); d.id = 'fx-intro';
-    d.innerHTML = '<div class="fx-intro-in"><img src="avthuelocal.jpg" alt=""><b>HUE<span>LOCAL</span></b><i>PASS</i><div class="fx-bar"><u></u></div></div>';
+    var finish = function () {
+      if (typeof done === 'function') done();
+    };
+    var seen = false;
+    try { seen = sessionStorage.getItem('fxIntro'); } catch (e) {}
+    if (seen) { finish(); return; }
+
+    var d = D.createElement('div');
+    d.id = 'fx-intro';
+    d.innerHTML =
+      '<div class="fx-intro-halo"></div>' +
+      '<div class="fx-intro-beam"></div>' +
+      '<div class="fx-intro-in">' +
+        '<img src="avthuelocal.jpg" alt="HueLocal Pass">' +
+        '<b>HUE<span>LOCAL</span></b>' +
+        '<i>PASS • EXPLORE HUE</i>' +
+        '<div class="fx-bar"><u></u></div>' +
+        '<button type="button" class="fx-skip-btn" aria-label="Vào trang ngay">Vào ngay →</button>' +
+      '</div>';
+
     D.body.appendChild(d);
     try { sessionStorage.setItem('fxIntro', '1'); } catch (e) {}
-    setTimeout(function () { d.classList.add('fx-out'); done(); setTimeout(function () { d.remove(); }, 1000); }, 1150);
+
+    var closed = false;
+    var leaveTimer = null;
+
+    function closeNow() {
+      if (closed) return;
+      closed = true;
+      clearTimeout(leaveTimer);
+      d.classList.add('fx-out');
+      finish();
+      setTimeout(function () {
+        if (d && d.parentNode) d.remove();
+      }, 750);
+    }
+
+    var skipBtn = d.querySelector('.fx-skip-btn');
+    if (skipBtn) {
+      skipBtn.addEventListener('click', closeNow);
+    }
+
+    leaveTimer = setTimeout(closeNow, 2200);
   }
 
   /* ---- 2. Hero: nhập cảnh lần lượt, quả cầu sáng, chữ ánh kim ---- */
