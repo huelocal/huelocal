@@ -233,9 +233,12 @@ header nav button:active,
  <a href="#map-section" data-i18n="cvMap">Bản đồ</a>
  <a href="#green-tourism" data-i18n="cvGreen">Du lịch xanh</a>
 </nav>
-<div class="hl-film"><video autoplay muted loop playsinline controls preload="metadata">
-                        <source src="https://www.image2url.com/r2/default/videos/1794571156474-18403b42-fdde-459e-a8f3-1611d01943d7.mp4" type="video/mp4">
-                    </video><span class="absolute bottom-2.5 right-3 bg-black/70 text-white text-[10px] font-medium px-2.5 py-0.5 rounded-full" data-i18n="photoSource">Nguồn: Internet</span></div>
+<div class="hl-film relative overflow-hidden rounded-3xl">
+    <video id="hl-hero-video" autoplay muted loop playsinline preload="auto" class="w-full h-full object-cover block">
+        <source src="https://www.image2url.com/r2/default/videos/1794571156474-18403b42-fdde-459e-a8f3-1611d01943d7.mp4" type="video/mp4">
+    </video>
+    <span class="pointer-events-none absolute bottom-2.5 right-3 bg-black/70 text-white text-[10px] font-medium px-2.5 py-0.5 rounded-full" data-i18n="photoSource">Nguồn: Internet</span>
+</div>
 </section>
 
     <!-- 0. DU LỊCH XANH (NGAY SAU VIDEO ĐẦU WEB) -->
